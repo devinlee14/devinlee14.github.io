@@ -6,6 +6,7 @@ Data analyst in Jakarta with 3+ years in operational, commercial and performance
 
 | Project | Data | What it shows |
 |---|---|---|
+| [SAP S/4HANA data migration simulation](projects/sap-data-migration) | Simulated, 9,326 legacy records | Python + SQL: profiling, mapping workbook, cleansing and dedup, two mock loads, count/amount/record-level reconciliation, issue register, cutover plan. **41% → 97% migrated; IDR 50.4 bn silent error caught by reconciliation.** |
 | [Heavy equipment spare parts procurement analytics](projects/procurement-spend-analytics) | Simulated, USD 51M spend | SQL + Python: spend and ABC analysis, supplier scorecard (OTIF, lead-time variability, rejects), cost of urgent and off-contract buying, 3-way match, safety stock. **~USD 522k/year savings identified.** |
 | [Hotel utility data pipeline & ESG reporting](projects/hotel-esg-data-pipeline) | Simulated, 40 hotels | Python data-quality pipeline: validation, bill reconciliation (incl. offset billing cycles), gap-filling, audit logs, Scope 1 & 2 emissions. Scored against a hidden answer key: **99.5% of errors caught, 0 false corrections**. |
 | [E-commerce growth & customer retention](projects/ecommerce-customer-analytics) | Real, Olist (98k orders) | SQL (DuckDB): window-function KPIs, cohort retention, RFM, category Pareto, repeat-purchase drivers with a significance test. |
@@ -14,7 +15,9 @@ Data analyst in Jakarta with 3+ years in operational, commercial and performance
 
 ## Reproduce
 ```bash
-pip install pandas numpy duckdb statsmodels
+pip install pandas numpy duckdb statsmodels openpyxl
+# SAP data migration
+cd projects/sap-data-migration && python src/generate_legacy.py && python src/pipeline.py && python src/issues.py && python src/build_docs.py && python src/run_sql.py && python src/build_site_data.py
 # Procurement
 cd projects/procurement-spend-analytics && python src/generate_data.py && python src/run_analysis.py && python src/analysis.py
 # Hotel ESG

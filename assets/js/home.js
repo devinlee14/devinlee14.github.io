@@ -4,6 +4,26 @@
   const base = "assets/data/";
   const axisPct = { ticks: { callback: (v) => v + "%" } };
 
+  whenVisible(document.getElementById("mini-sap"), async () => {
+    const d = await load(base + "sap-migration.json");
+    const objs = ["Supplier", "AP open item", "Employee"];
+    const pct = (o, m) => d.funnel.find((r) => r.object === o && r.mock === m).migrated_pct_of_in_scope;
+    new Chart(document.getElementById("mini-sap"), {
+      type: "bar",
+      data: { labels: objs, datasets: [
+        { label: "Mock 1", data: objs.map((o) => pct(o, "Mock 1")), backgroundColor: "#56697a", maxBarThickness: 40 },
+        { label: "Mock 2", data: objs.map((o) => pct(o, "Mock 2")), backgroundColor: c.teal, maxBarThickness: 40 }] },
+      options: {
+        interaction: { mode: "index", intersect: false },
+        scales: { x: { grid: { display: false }, ticks: { color: "#b0c0cb" } }, y: { min: 0, max: 100, grid: { color: c.grid }, ticks: { callback: (v) => v + "%" } } },
+        plugins: {
+          legend: { display: true, position: "bottom", labels: { usePointStyle: true, pointStyle: "rectRounded", boxWidth: 10, boxHeight: 10, color: "#b0c0cb", padding: 14 } },
+          tooltip: { callbacks: { label: (i) => ` ${i.dataset.label}: ${i.raw}%` } },
+        },
+      },
+    });
+  });
+
   whenVisible(document.getElementById("mini-proc"), async () => {
     const d = await load(base + "procurement.json");
     const col = { "OEM": c.blue, "Authorised distributor": c.teal, "Aftermarket": c.amber };

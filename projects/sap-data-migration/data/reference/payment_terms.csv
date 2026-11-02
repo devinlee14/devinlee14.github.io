@@ -1,0 +1,7 @@
+payment_terms,description,days
+Z000,Due immediately,0
+Z014,14 days net,14
+Z030,30 days net,30
+Z045,45 days net,45
+Z060,60 days net,60
+Z090,90 days net,90

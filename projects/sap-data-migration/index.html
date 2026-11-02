@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>SAP S/4HANA Data Migration Simulation | Devin Lee</title>
+<meta content="End-to-end SAP S/4HANA data migration simulation: legacy HR and finance data profiling, mapping workbook, cleansing and transformation in Python and SQL, two mock loads, reconciliation, issue register and cutover plan." name="description"/>
+<meta content="#0c1620" name="theme-color"/>
+<link href="../../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link as="font" crossorigin="" href="../../assets/fonts/bricolage-grotesque.woff2" rel="preload" type="font/woff2"/>
+<link href="../../assets/css/style.css" rel="stylesheet"/>
+</head>
+<body class="case">
+<header class="nav">
+<div class="wrap">
+<a aria-label="Home" class="brand" href="../../">DL<span>.</span></a>
+<button aria-controls="nav-links" aria-expanded="false" class="menu-btn">Menu</button>
+<nav aria-label="Main" class="nav-links" id="nav-links">
+<a data-id="Project" href="../../#projects">Projects</a>
+<a data-id="Kode" href="https://github.com/devinlee14/devinlee14.github.io/tree/main/projects/sap-data-migration" rel="noopener" target="_blank">Code</a>
+<button aria-label="Ganti bahasa ke Bahasa Indonesia" class="lang-toggle" type="button"><span class="on">EN</span><span>ID</span></button>
+<a class="cta" data-id="Kontak" href="../../#contact">Contact</a>
+</nav>
+</div>
+</header>
+<main>
+<div class="case-hero">
+<div class="wrap">
+<a class="back" data-id='&lt;svg aria-hidden="true" fill="none" viewbox="0 0 16 16"&gt;&lt;path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"&gt;&lt;/path&gt;&lt;/svg&gt;Semua project' href="../../#projects"><svg aria-hidden="true" fill="none" viewbox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>All projects</a>
+<h1 class="fade-in" data-id="Migrasi data SAP S/4HANA: data HR dan keuangan lama ke S/4HANA dalam dua kali mock run">SAP S/4HANA data migration: legacy HR and finance data to S/4HANA in two mock runs</h1>
+<p class="lede fade-in" data-id="Sebuah grup manufaktur dengan dua company code pindah dari ERP lama dan spreadsheet HR ke SAP S/4HANA per 1 Januari 2026. Saya menjalankan migrasi data untuk tiga objek (supplier, open item utang usaha, dan master karyawan) seperti yang dilakukan di proyek migrasi: profiling data lama, menyepakati mapping workbook, cleansing dan transformasi dengan Python dan SQL, validasi, load, rekonsiliasi setiap record dan setiap rupiah, mencatat setiap issue beserta pemiliknya, memperbaiki, lalu load ulang. Mock 1 memigrasikan 41% record. Mock 2 memigrasikan 97%, tanpa penolakan sistem dan dengan saldo AP yang cocok sampai ke rupiah.">A manufacturing group with two company codes is moving from a legacy ERP and HR spreadsheets to SAP S/4HANA on 1 January 2026. I ran the data migration for three objects (suppliers, open accounts-payable items and the employee master) the way a migration project runs it: profile the legacy data, agree a mapping workbook, cleanse and transform with Python and SQL, validate, load, reconcile every record and every rupiah, log each issue with an owner, fix, and load again. Mock 1 migrated 41% of records. Mock 2 migrated 97%, with zero system rejections and an AP balance that reconciles to the rupiah.</p>
+<dl class="facts fade-in">
+<div><dt>Data</dt><dd data-id="Simulasi ekstrak sistem lama: 1.450 supplier, 6.660 open item AP, 1.216 karyawan">Simulated legacy extract: 1,450 suppliers, 6,660 open AP items, 1,216 employees</dd></div>
+<div><dt>Tools</dt><dd data-id="Python (pandas), SQL (DuckDB), mapping workbook Excel">Python (pandas), SQL (DuckDB), Excel mapping workbook</dd></div>
+<div><dt data-id="Metode">Methods</dt><dd data-id="Data profiling, field dan value mapping, cleansing, deduplikasi, validasi, mock load, rekonsiliasi, manajemen issue, perencanaan cutover">Data profiling, field and value mapping, cleansing, deduplication, validation, mock loads, reconciliation, issue management, cutover planning</dd></div>
+<div><dt data-id="Latar belakang">Background</dt><dd data-id="Berdasarkan pengalaman saya dengan kualitas data ERP dan operasional, validasi, serta rekonsiliasi">Built on my experience with ERP and operational data quality, validation and reconciliation</dd></div>
+</dl>
+</div>
+</div>
+<section aria-label="Key numbers">
+<div class="wrap">
+<div class="kpis">
+<div class="kpi reveal"><b class="num" id="k-rec">9,326</b><span data-id="record lama diekstrak dari tiga objek migrasi">legacy records extracted across three migration objects</span></div>
+<div class="kpi reveal"><b class="num"><span id="k-m1">40.5</span>% → <span id="k-m2">97.2</span>%</b><span data-id="record in scope yang termigrasi, dari mock 1 ke mock 2">of in-scope records migrated, mock 1 to mock 2</span></div>
+<div class="kpi reveal"><b class="num" id="k-iss">27</b><span data-id='issue dicatat lengkap dengan pemilik dan akar masalah, &lt;span id="k-closed"&gt;19&lt;/span&gt; ditutup setelah mock 2'>issues logged with owner and root cause, <span id="k-closed">19</span> closed after mock 2</span></div>
+<div class="kpi accent reveal"><b class="num">IDR <span id="k-gap">50.4</span> bn</b><span data-id="kesalahan nominal diam-diam di mock 1, hanya tertangkap lewat rekonsiliasi">silent amount error in mock 1, caught only by reconciliation</span></div>
+</div>
+<p class="note reveal" data-id="Data HR dan keuangan bersifat rahasia, jadi perusahaan dan seluruh datanya adalah simulasi. Datanya sengaja dibuat berantakan seperti data lama yang sebenarnya: duplikat, satu nilai ditulis dengan banyak ejaan, angka dalam format Indonesia dan Inggris, field wajib yang kosong, dan departemen yang sudah berganti nama. Layout target mengikuti template migrasi S/4HANA (business partner, open item AP, infotype HCM), dan pengecekan di sisi target meniru error yang dimunculkan sistem saat import. Pipeline tidak pernah melihat kunci jawaban; kunci itu hanya dipakai untuk membuktikan bahwa aturannya bekerja.">Legacy HR and finance data is confidential, so the company and all its data are simulated. The data is deliberately messy in the ways real legacy data is: duplicates, several spellings of the same value, numbers in Indonesian and English formats, empty mandatory fields and departments that were renamed. The target layout follows the S/4HANA migration templates (business partner, AP open items, HCM infotypes), and the target checks mirror the errors the system raises on import. The pipeline never looks at the answer key; it is used only to prove the rules work.</p>
+</div>
+</section>
+<section aria-labelledby="scope">
+<div class="wrap">
+<div class="split">
+<div class="prose reveal from-left">
+<h2 data-id="Scope, urutan, dan pendekatan" id="scope">Scope, sequence and approach</h2>
+<p data-id="Migrasi data lebih sering gagal karena dependensi, definisi, dan kepemilikan daripada karena kode. Sebelum menulis satu baris kode, saya menetapkan tiga hal: apa yang masuk scope, urutan load setiap objek, dan siapa yang memberi sign-off untuk masing-masing.">A data migration fails less often on code than on <strong>dependencies, definitions and ownership</strong>. Before writing a line of code I fixed three things: what is in scope, in which order objects load, and who signs off each one.</p>
+<p data-id="&lt;strong&gt;Objek dan urutan load.&lt;/strong&gt; Konfigurasi (cost centre, bank, termin pembayaran, akun rekonsiliasi) harus ada lebih dulu. Supplier di-load berikutnya, karena setiap open item AP merujuk ke nomor supplier yang baru ada setelah suppliernya di-load. Karyawan hanya bergantung pada cost centre dan bank, jadi di-load paralel dengan supplier."><strong>Objects and load sequence.</strong> Configuration (cost centres, banks, payment terms, reconciliation accounts) has to exist first. Suppliers load next, because every open AP item points to a supplier number that only exists after the supplier is loaded. Employees depend only on cost centres and banks, so they load in parallel with suppliers.</p>
+<p data-id="&lt;strong&gt;Cut-off.&lt;/strong&gt; Open item dimigrasikan sebesar saldonya per 31 Desember 2025, diposting pada tanggal itu ke akun clearing migrasi data, dengan tanggal dokumen asli disimpan sebagai baseline date agar tanggal jatuh tempo tidak berubah."><strong>Cut-off.</strong> Open items are migrated at their balance on 31 December 2025, posted on that date against a data-migration clearing account, with the original document date kept as baseline date so due dates do not change.</p>
+<p data-id="&lt;strong&gt;Siklusnya.&lt;/strong&gt; Setiap mock run melewati langkah yang sama, dan setiap record harus berakhir di tepat satu tempat: ter-load, di luar scope, digabung sebagai duplikat, dihentikan oleh validasi, atau ditolak sistem. Tidak boleh ada yang hilang."><strong>The cycle.</strong> Each mock run goes through the same steps, and every record must end in exactly one place: loaded, out of scope, merged as a duplicate, stopped by validation or rejected by the system. Nothing is allowed to disappear.</p>
+</div>
+<div class="reveal from-right">
+<ol class="steps">
+<li><div><h3 data-id="Profiling data lama">Profile the legacy data</h3><p data-id="Kelengkapan, kesesuaian format, dan berapa banyak ejaan untuk setiap nilai, dengan SQL.">Completeness, format conformity and how many ways each value is spelled, in SQL.</p></div></li>
+<li><div><h3 data-id="Mapping ke template S/4HANA">Map to the S/4HANA templates</h3><p data-id="Field mapping, value mapping, dan aturan transformasi dalam mapping workbook, disepakati dengan pemilik data.">Field mapping, value mapping and transformation rules in a mapping workbook, agreed with the data owners.</p></div></li>
+<li><div><h3 data-id="Cleansing, transformasi, deduplikasi">Cleanse, transform, deduplicate</h3><p data-id="Aturan Python yang masing-masing punya ID; setiap nilai yang berubah dicatat di cleansing log.">Python rules with an ID each; every changed value written to a cleansing log.</p></div></li>
+<li><div><h3 data-id="Validasi sebelum load">Validate before load</h3><p data-id="Pengecekan yang sama dengan yang dijalankan sistem, diterapkan sebelum load, sehingga masalah diperbaiki di sumbernya.">The same checks the system runs, applied before load, so problems are fixed at the source.</p></div></li>
+<li><div><h3 data-id="Load dan rekonsiliasi">Load and reconcile</h3><p data-id="Jumlah record, nominal terhadap AP aging report sistem lama, dan perbandingan per field dengan apa yang tersimpan di sistem.">Counts, amounts against the legacy AP aging report, and field-by-field comparison with what the system stored.</p></div></li>
+<li><div><h3 data-id="Catat, perbaiki, ulangi">Log, fix, repeat</h3><p data-id="Issue register dengan akar masalah dan pemilik; aturan naik ke v2; mock 2 membuktikan perbaikannya.">Issue register with root cause and owner; rules move to v2; mock 2 proves the fixes.</p></div></li>
+</ol>
+</div>
+</div>
+<div class="chart-card reveal" style="margin-top:18px">
+<h3 data-id="Objek migrasi dan dependensinya">Migration objects and dependencies</h3>
+<p class="sub" data-id="Urutan load mengikuti dependensi. Jumlah record mock 2.">Load order follows the dependencies. Mock 2 record counts.</p>
+<div class="table-wrap"><table class="data"><thead><tr><th>#</th><th data-id="Objek">Object</th><th data-id="Sumber">Source</th><th data-id="Target S/4HANA">S/4HANA target</th><th data-id="Bergantung pada">Depends on</th><th data-id="Pemilik data">Data owner</th><th class="r" data-id="Record">Records</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Configuration</td><td>Set up by functional consultants</td><td>Cost centres, bank master, payment terms, reconciliation accounts</td><td>–</td><td>Functional consultants</td><td class="r">–</td></tr>
+<tr><td>2</td><td>Supplier (business partner)</td><td>Legacy ERP vendor master</td><td>General, tax, bank and company-code data</td><td>Configuration</td><td>Procurement, Tax, AP</td><td class="r">1,450</td></tr>
+<tr><td>3</td><td>AP open items</td><td>Legacy AP subledger at 31.12.2025</td><td>Open item per invoice and credit memo</td><td>Suppliers</td><td>Finance</td><td class="r">6,660</td></tr>
+<tr><td>4</td><td>Employee master</td><td>HR spreadsheets</td><td>Org. assignment, personal data, IDs, tax, bank, communication</td><td>Configuration</td><td>HR, Payroll</td><td class="r">1,216</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</section>
+<section aria-labelledby="profile">
+<div class="wrap">
+<h2 class="reveal" data-id="Profiling: seperti apa sebenarnya data lama" id="profile">Profiling: what the legacy data really looks like</h2>
+<div class="split">
+<div class="chart-card reveal from-left">
+<h3 data-id="Master supplier: terisi vs siap untuk S/4HANA">Supplier master: complete vs ready for S/4HANA</h3>
+<p class="sub" data-id="Supplier aktif, persentase record per field, sesuai yang dikirim sistem lama">Active suppliers, share of records per field, as delivered by the legacy system</p>
+<div class="legend"><span data-id='&lt;i style="background:var(--c3)"&gt;&lt;/i&gt;Terisi'><i style="background:var(--c3)"></i>Filled in</span><span data-id='&lt;i style="background:var(--c1)"&gt;&lt;/i&gt;Sudah dalam format S/4HANA'><i style="background:var(--c1)"></i>Already in the S/4HANA format</span></div>
+<div class="chart-box"><canvas id="c-profile"></canvas></div>
+<p class="takeaway" data-id='Sebuah field bisa &lt;strong&gt;95% terisi tapi 0% bisa dipakai&lt;/strong&gt;. Termin pembayaran hampir selalu terisi, tetapi sebagai teks bebas ("NET 30", "30 hari", "N30") yang tidak bisa dibaca S/4HANA. Hanya 10% NPWP yang sudah dalam format 16 digit yang diminta sistem.'>A field can be <strong>95% complete and 0% usable</strong>. Payment terms are almost always filled in, but as free text ("NET 30", "30 hari", "N30") that S/4HANA cannot read. Only 10% of tax numbers are in the 16-digit NPWP format the system expects.</p>
+</div>
+<div class="prose reveal from-right">
+<p data-id="Profiling dilakukan pertama karena menentukan seberapa besar pekerjaannya. Saya memprofiling setiap tabel lama dengan SQL dalam tiga level:">Profiling comes first because it decides the size of the job. I profiled each legacy table in SQL on three levels:</p>
+<p data-id="&lt;strong&gt;Kelengkapan:&lt;/strong&gt; apakah field-nya terisi? Field wajib di S/4HANA, seperti NPWP, rekening bank, dan kode pos, dulu opsional di sistem lama, sehingga 5–8% kosong."><strong>Completeness:</strong> is the field filled in? Mandatory fields in S/4HANA, such as tax number, bank account and postal code, were optional in the legacy system, so 5–8% are empty.</p>
+<p data-id='&lt;strong&gt;Kesesuaian:&lt;/strong&gt; apakah nilainya sudah dalam format target? Di sinilah sebagian besar pekerjaan tersembunyi: nama negara alih-alih kode ISO, NPWP dengan titik dan strip, kode pos yang diubah Excel menjadi "14160.0".'><strong>Conformity:</strong> is the value already in the target format? This is where most of the work is hiding: country names instead of ISO codes, NPWP with dots and dashes, postal codes that Excel turned into "14160.0".</p>
+<p data-id="&lt;strong&gt;Varian:&lt;/strong&gt; berapa banyak ejaan berbeda untuk satu nilai? Setiap ejaan butuh satu baris di tabel value mapping, jadi angka ini menjadi input untuk workshop mapping."><strong>Variants:</strong> how many different spellings does one value have? Each spelling needs a line in a value-mapping table, so this count is the input for the mapping workshops.</p>
+<div class="code-head" style="margin-top:18px"><span>01_profile_suppliers.sql</span><a data-id="File lengkap di GitHub" href="https://github.com/devinlee14/devinlee14.github.io/blob/main/projects/sap-data-migration/sql/01_profile_suppliers.sql" rel="noopener" target="_blank">Full file on GitHub</a></div>
+<pre class="code"><code><span class="k">SELECT</span> <span class="s">'Tax number (NPWP)'</span> <span class="k">AS</span> field,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> records,
+       <span class="f">SUM</span>(<span class="k">CASE WHEN</span> <span class="f">coalesce</span>(npwp, <span class="s">''</span>) = <span class="s">''</span>
+                <span class="k">THEN</span> 1 <span class="k">ELSE</span> 0 <span class="k">END</span>) <span class="k">AS</span> blank,
+<span class="c">       -- conforms = already 16 digits, no punctuation</span>
+       <span class="f">SUM</span>(<span class="k">CASE WHEN</span> <span class="f">regexp_full_match</span>(npwp, <span class="s">'\d{16}'</span>)
+                <span class="k">THEN</span> 1 <span class="k">ELSE</span> 0 <span class="k">END</span>) <span class="k">AS</span> conforms
+<span class="k">FROM</span> legacy_vendors
+<span class="k">WHERE</span> status = <span class="s">'Active'</span>
+  <span class="k">AND</span> country <span class="k">NOT IN</span> (<span class="s">'SG'</span>, <span class="s">'CN'</span>, <span class="s">'JP'</span>, <span class="s">'DE'</span>)</code></pre>
+</div>
+</div>
+<div class="grid-2" style="margin-top:18px">
+<div class="chart-card reveal">
+<h3 data-id="Satu nilai, banyak ejaan">One value, many spellings</h3>
+<p class="sub" data-id="Jumlah ejaan berbeda di sistem lama vs nilai valid di S/4HANA">Distinct legacy spellings vs valid values in S/4HANA</p>
+<div class="legend"><span data-id='&lt;i style="background:var(--c2)"&gt;&lt;/i&gt;Ejaan di sistem lama'><i style="background:var(--c2)"></i>Legacy spellings</span><span data-id='&lt;i style="background:var(--c1)"&gt;&lt;/i&gt;Nilai valid S/4HANA'><i style="background:var(--c1)"></i>Valid S/4HANA values</span></div>
+<div class="chart-box"><canvas id="c-variants"></canvas></div>
+<p class="takeaway" data-id='11 bank ditulis dengan &lt;strong&gt;32 cara berbeda&lt;/strong&gt; ("BCA", "B.C.A.", "PT Bank Central Asia Tbk"), dan jenis kelamin dengan 11 cara untuk 2 nilai, termasuk "L" (laki-laki) dan "P" (perempuan).'>11 banks are written in <strong>32 different ways</strong> ("BCA", "B.C.A.", "PT Bank Central Asia Tbk"), and gender in 11 ways for 2 values, including the Indonesian "L" (laki-laki) and "P" (perempuan).</p>
+</div>
+<div class="chart-card reveal">
+<h3 data-id="Format di ekstrak AP">Formats in the AP extract</h3>
+<p class="sub" data-id="Setiap pola butuh aturan parsing sendiri. Open item, ekstrak mock 1.">Each pattern needs its own parsing rule. Open items, mock 1 extract.</p>
+<h4 class="mini-h">Amounts</h4>
+<ul class="bars" id="c-amt-fmt" style="margin:10px 0 18px"></ul>
+<h4 class="mini-h">Document dates</h4>
+<ul class="bars" id="c-date-fmt" style="margin:10px 0 6px"></ul>
+<p class="takeaway" data-id='"1.250.000,00" dan "1,250,000.00" adalah nominal yang sama dalam notasi Indonesia dan Inggris. Parser yang hanya mengenal salah satunya akan salah membaca yang lain hingga seribu kali lipat, atau lebih parah lagi, seperti yang terlihat di mock 1.'>"1.250.000,00" and "1,250,000.00" are the same amount in Indonesian and English notation. A parser that assumes one of them gets the other wrong by a factor of a thousand, or worse, as mock 1 showed.</p>
+</div>
+</div>
+</div>
+</section>
+<section aria-labelledby="mapping">
+<div class="wrap">
+<h2 class="reveal" data-id="Mapping workbook dan aturan transformasi" id="mapping">Mapping workbook and transformation rules</h2>
+<div class="split">
+<div class="prose reveal from-left">
+<p data-id="Mapping workbook adalah kontrak antara bisnis, functional consultant, dan migration developer. Untuk setiap field target, workbook ini menyebutkan dari mana nilainya berasal, apakah wajib, dan aturan persis yang mengubah nilai lama menjadi nilai S/4HANA. Setiap aturan punya ID (R-SUP-06, A-03, E-04 ...) yang muncul lagi di kode, cleansing log, dan issue register, sehingga setiap nilai di S/4HANA bisa ditelusuri kembali ke sumber lamanya dan aturan yang mengubahnya.">The mapping workbook is the contract between business, functional consultants and the migration developer. For every target field it states where the value comes from, whether it is required, and the exact rule that turns the legacy value into the S/4HANA value. Each rule has an ID (R-SUP-06, A-03, E-04 ...) that appears again in the code, the cleansing log and the issue register, so any value in S/4HANA can be traced back to its legacy source and the rule that changed it.</p>
+<p data-id="Workbook ini berisi delapan sheet: objek dan urutan load, field mapping untuk tiga objek, &lt;strong&gt;value mapping&lt;/strong&gt; (negara, bank, termin pembayaran, mata uang, jenis kelamin, departemen ke cost centre), aturan transformasi dengan &lt;strong&gt;versi v1 dan v2&lt;/strong&gt;, serta daftar pengecekan validasi.">The workbook has eight sheets: objects and load sequence, field mappings for the three objects, <strong>value mappings</strong> (country, bank, payment terms, currency, gender, department to cost centre), transformation rules with their <strong>v1 and v2 versions</strong>, and the validation checks.</p>
+<p data-id="Beberapa aturan memuat keputusan bisnis yang nyata. Indonesia beralih ke &lt;strong&gt;NPWP 16 digit&lt;/strong&gt; pada 2024, jadi NPWP lama 15 digit dikonversi dengan menambahkan angka nol di depan. Termin pembayaran kosong baru diisi &lt;strong&gt;Z030&lt;/strong&gt; setelah finance controller menyetujuinya sebagai default. Karyawan yang keluar selama 2025 tetap masuk scope karena payroll masih membutuhkan mereka untuk &lt;strong&gt;bukti potong pajak akhir tahun&lt;/strong&gt;.">A few rules carry real domain decisions. Indonesia moved to a <strong>16-digit NPWP</strong> in 2024, so 15-digit legacy tax numbers are converted by adding a leading zero. Blank payment terms became <strong>Z030</strong> only after the finance controller approved it as the default. Employees who left during 2025 stay in scope because payroll still needs them for the <strong>year-end tax form</strong>.</p>
+<div class="project-links" style="margin-top:22px">
+<a class="btn primary" data-id="Unduh mapping workbook (.xlsx)" download="" href="docs/mapping_workbook.xlsx">Download mapping workbook (.xlsx)</a>
+<a class="btn" download="" href="docs/issue_register.xlsx">Issue register (.xlsx)</a>
+</div>
+</div>
+<div class="chart-card reveal from-right">
+<h3 data-id="Field mapping supplier (cuplikan)">Supplier field mapping (excerpt)</h3>
+<p class="sub" data-id="Field lama → field S/4HANA, beserta aturan yang diterapkan">Legacy field → S/4HANA field, with the rule applied</p>
+<div class="table-wrap"><table class="data" id="t-map"><thead><tr><th data-id="Field target">Target field</th><th data-id="Field lama">Legacy field</th><th data-id="Aturan">Rule</th><th data-id="Transformasi">Transformation</th></tr></thead>
+<tbody>
+<tr><td>NAME_ORG1/2</td><td>vendor_name</td><td>R-SUP-01/02</td><td>Legal form first ("X, PT" → "PT X"), proper case, split at 40 characters</td></tr>
+<tr><td>COUNTRY</td><td>country</td><td>R-SUP-04</td><td>Indonesia, INDO, IDN → ID</td></tr>
+<tr><td>POST_CODE1</td><td>postal_code</td><td>R-SUP-05</td><td>Text, 5 digits; remove ".0" added by Excel</td></tr>
+<tr><td>TAXNUM</td><td>npwp</td><td>R-SUP-06</td><td>Digits only; 15 digits → 16 (new NPWP)</td></tr>
+<tr><td>BANKL</td><td>bank_name</td><td>R-SUP-07</td><td>Free-text bank name → bank key, normalised match</td></tr>
+<tr><td>BANKN</td><td>bank_account</td><td>R-SUP-08</td><td>Digits only</td></tr>
+<tr><td>ZTERM</td><td>payment_terms</td><td>R-SUP-09</td><td>Text → Z000…Z090; blank → Z030 (approved)</td></tr>
+<tr><td>AKONT</td><td>(derived)</td><td>R-SUP-12</td><td>21100000 domestic, 21200000 foreign payables</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="chart-card reveal" style="margin-top:18px">
+<h3 data-id="Sebelum dan sesudah: satu record melewati aturan">Before and after: one record through the rules</h3>
+<p class="sub" data-id="Pilih sebuah record untuk melihat nilai lamanya, nilai yang dikirim ke S/4HANA di mock 2, dan aturan yang mengubah masing-masing. Field yang berubah diberi warna.">Pick a record to see its legacy values, the values sent to S/4HANA in mock 2 and the rule that changed each one. Changed fields are highlighted.</p>
+<div class="chips" id="ex-chips" style="margin-bottom:16px"></div>
+<div class="table-wrap"><table class="data ba" id="t-ex"><thead><tr><th data-id="Field S/4HANA">S/4HANA field</th><th data-id="Deskripsi">Description</th><th data-id="Nilai lama">Legacy value</th><th data-id="Dikirim ke S/4HANA">Sent to S/4HANA</th><th data-id="Aturan">Rule</th></tr></thead><tbody></tbody></table></div>
+</div>
+</div>
+</section>
+<section aria-labelledby="dups">
+<div class="wrap">
+<h2 class="reveal" data-id="Duplikat dan survivorship" id="dups">Duplicates and survivorship</h2>
+<div class="split">
+<div class="prose reveal from-left">
+<p data-id="Supplier yang sama sering diinput lebih dari sekali: oleh buyer yang berbeda, dengan ejaan berbeda, kadang tanpa NPWP. Me-load kedua salinan akan membuat dua supplier di S/4HANA, memecah riwayat pembelian, dan membuka peluang membayar invoice yang sama dua kali.">The same supplier was often keyed more than once: by a different buyer, under a different spelling, sometimes without a tax number. Loading both copies creates two suppliers in S/4HANA, splits the purchase history and opens the door to paying the same invoice twice.</p>
+<p data-id="&lt;strong&gt;v1 (mock 1)&lt;/strong&gt; hanya mencocokkan nama yang persis sama dan menggabungkan 32 record. 15 pasang duplikat tetap masuk ke S/4HANA sebagai supplier terpisah, dan baru ditemukan bisnis saat mereview hasil load mock 1."><strong>v1 (mock 1)</strong> matched on exact name only and merged 32 records. 15 duplicate pairs still reached S/4HANA as separate suppliers, which the business found when reviewing the mock 1 load.</p>
+<p data-id="&lt;strong&gt;v2 (mock 2)&lt;/strong&gt; mencocokkan dalam dua tahap: NPWP yang sama setelah tanda baca dihapus, atau kemiripan nama minimal 92% di kota yang sama (setelah bentuk badan usaha dan tanda baca dihapus), yang menangkap salinan tanpa NPWP. &lt;strong&gt;Record tertua yang dipertahankan&lt;/strong&gt;, field kosong diisi dari duplikatnya, dan setiap kode lama masuk ke &lt;strong&gt;key mapping&lt;/strong&gt;, sehingga invoice terbuka yang tercatat di duplikat dialihkan ke supplier yang dipertahankan."><strong>v2 (mock 2)</strong> matches in two passes: the same NPWP once punctuation is removed, or a name similarity of at least 92% in the same city (after removing the legal form and punctuation), which catches the copies typed without a tax number. The <strong>oldest record survives</strong>, blank fields are filled from its duplicates, and every legacy code goes into the <strong>key mapping</strong>, so open invoices booked on a duplicate are re-pointed to the surviving supplier.</p>
+<p data-id="Hasilnya: &lt;strong&gt;92 record duplikat digabung&lt;/strong&gt;. Dibandingkan kunci jawaban, itu 92 dari 94, tanpa satu pun supplier yang salah digabung. 2 sisanya adalah nama yang sangat mirip tapi ditulis cukup berbeda sehingga perlu keputusan manusia, itulah sebabnya laporan pencocokan direview procurement sebelum load.">Result: <strong>92 duplicate records merged</strong>. Against the planted answer key that is 92 of 94, with no wrongly merged suppliers. The 2 that remain are near-identical names typed differently enough to need a human decision, which is why the matching report is reviewed by procurement before load.</p>
+</div>
+<div class="chart-card reveal from-right">
+<h3 data-id="Duplikat yang ditemukan, v1 vs v2">Duplicates found, v1 vs v2</h3>
+<p class="sub" data-id="Record supplier duplikat yang ditanam di data lama: 94 (kunci jawaban, hanya untuk penilaian)">Duplicate supplier records planted in the legacy data: 94 (answer key, used only for scoring)</p>
+<ul class="bars" id="c-dup" style="margin:22px 0 18px"></ul>
+<div class="sim-out" style="grid-template-columns:1fr 1fr">
+<div><b id="d-wrong">0</b><span data-id="supplier yang salah digabung, di kedua mock">suppliers wrongly merged, in either mock</span></div>
+<div><b id="d-repoint">325</b><span data-id="open item AP dialihkan ke supplier yang dipertahankan">open AP items re-pointed to the surviving supplier</span></div>
+</div>
+</div>
+</div>
+<div class="grid-2" style="margin-top:18px">
+<div class="chart-card reveal">
+<h3 data-id="Contoh: duplikat ditemukan tanpa NPWP">Example: duplicate found without a tax number</h3>
+<p class="sub" data-id="Dicocokkan dari kemiripan nama di kota yang sama; record tertua dipertahankan">Matched on name similarity in the same city; the oldest record survives</p>
+<div class="table-wrap"><table class="data" id="t-dup1"><thead><tr><th data-id="Kode">Code</th><th data-id="Nama di sistem lama">Name in legacy</th><th>NPWP</th><th data-id="Dibuat">Created</th></tr></thead><tbody></tbody></table></div>
+</div>
+<div class="chart-card reveal">
+<h3 data-id="Contoh: duplikat ditemukan dari NPWP">Example: duplicate found on NPWP</h3>
+<p class="sub" data-id="NPWP yang sama, ditulis dalam dua format">Same tax number, typed in two formats</p>
+<div class="table-wrap"><table class="data" id="t-dup2"><thead><tr><th data-id="Kode">Code</th><th data-id="Nama di sistem lama">Name in legacy</th><th>NPWP</th><th data-id="Dibuat">Created</th></tr></thead><tbody></tbody></table></div>
+</div>
+</div>
+</div>
+</section>
+<section aria-labelledby="mock1">
+<div class="wrap">
+<h2 class="reveal" data-id="Mock 1: apa yang gagal, dan mengapa" id="mock1">Mock 1: what broke, and why</h2>
+<div class="split">
+<div class="prose reveal from-left">
+<p data-id="Mock 1 memakai aturan yang ditulis setelah workshop mapping (v1). Tujuannya memang untuk gagal lebih awal dan murah, dan itu terjadi: hanya &lt;strong&gt;41% record in scope&lt;/strong&gt; yang ter-load, dan sistem menolak &lt;strong&gt;4.786&lt;/strong&gt;.">Mock 1 used the rules as written after the mapping workshops (v1). Its purpose is to fail early and cheaply, and it did: only <strong>41% of in-scope records</strong> loaded, and the system rejected <strong>4,786</strong>.</p>
+<p data-id='&lt;strong&gt;Dependensi melipatgandakan error.&lt;/strong&gt; 701 supplier ditolak, sebagian besar karena nilai yang belum dimapping: negara "INDO", bank "B.C.A.", termin "N30". Setiap supplier yang ditolak ikut menggagalkan semua invoice terbukanya: &lt;strong&gt;3.147 open item AP&lt;/strong&gt; gagal hanya karena suppliernya tidak ada. Memperbaiki satu supplier rata-rata ikut memperbaiki sekitar empat setengah invoice.'><strong>Dependencies multiply errors.</strong> 701 suppliers were rejected, mostly for unmapped values: country "INDO", bank "B.C.A.", payment terms "N30". Each rejected supplier took all its open invoices down with it: <strong>3,147 AP items</strong> failed only because their supplier did not exist. Fixing one supplier fixes about four and a half invoices on average.</p>
+<p data-id='&lt;strong&gt;Celah scope muncul sebagai error dependensi.&lt;/strong&gt; 100 invoice lain gagal karena milik supplier tidak aktif, yang dikeluarkan oleh v1. Padahal supplier tidak aktif masih punya tagihan, jadi aturan scope diubah menjadi "aktif, atau supplier mana pun yang masih punya open item".'><strong>Scope gaps show up as dependency errors.</strong> Another 100 invoices failed because they belonged to inactive suppliers, which v1 had excluded. Inactive suppliers still owed money, so the scope rule became "active, or any supplier with open items".</p>
+<p data-id="&lt;strong&gt;Sebagian kesalahan tidak pernah memunculkan error.&lt;/strong&gt; 73 karyawan yang sudah keluar bertahun-tahun lalu ter-load tanpa masalah, dan 15 supplier duplikat terbentuk. Semua ini ditemukan bisnis saat mereview hasil load, itulah sebabnya sebuah mock baru dianggap selesai setelah validasi bisnis."><strong>Some errors never raise an error.</strong> 73 employees who left years ago loaded without complaint, and 15 duplicate suppliers were created. These were found by the business reviewing the load, which is why a mock is only finished after business validation.</p>
+</div>
+<div class="chart-card reveal from-right">
+<h3 data-id="Issue mock 1 berdasarkan jumlah record terdampak">Mock 1 issues by records affected</h3>
+<p class="sub" data-id="Tidak termasuk 3.147 open item AP yang gagal hanya karena suppliernya gagal (MIG-013)">Excluding the 3,147 AP items that failed only because their supplier failed (MIG-013)</p>
+<div class="chart-box tall"><canvas id="c-err"></canvas></div>
+</div>
+</div>
+</div>
+</section>
+<section aria-labelledby="recon">
+<div class="wrap">
+<h2 class="reveal" data-id="Rekonsiliasi: setiap record dan setiap rupiah" id="recon">Reconciliation: every record and every rupiah</h2>
+<div class="split">
+<div class="prose reveal from-left">
+<p data-id='Log load yang menyebut "2.046 item terposting" tidak membuktikan apa pun tentang apakah nominal yang benar sudah masuk. Saya melakukan rekonsiliasi dalam tiga level, semuanya dengan SQL terhadap output mock:'>A load log that says "2,046 items posted" proves nothing about whether the right amounts arrived. I reconcile on three levels, all in SQL against the mock outputs:</p>
+<p data-id="&lt;strong&gt;1. Jumlah.&lt;/strong&gt; Setiap record yang diekstrak harus berakhir di tepat satu hasil. Di kedua mock selisihnya nol: tidak ada yang hilang antara ekstrak dan load."><strong>1. Counts.</strong> Every extracted record must end in exactly one outcome. In both mocks the difference is zero: nothing was lost between extract and load.</p>
+<p data-id="&lt;strong&gt;2. Nominal.&lt;/strong&gt; Open item AP di S/4HANA, ditambah item yang sengaja tidak di-load, harus sama dengan AP aging report sistem lama, yaitu control total yang diserahkan finance bersama ekstraknya. Selisih yang tersisa dianggap tidak terjelaskan dan menahan go-live."><strong>2. Amounts.</strong> The AP open items in S/4HANA, plus the items deliberately not loaded, must add up to the legacy AP aging report, the control total finance hands over with the extract. Any remaining gap is unexplained and blocks go-live.</p>
+<p data-id="&lt;strong&gt;3. Level record.&lt;/strong&gt; Nilai yang dikirim di file load dibandingkan per field dengan apa yang tersimpan di sistem, yang diunduh setelah load."><strong>3. Record level.</strong> Values sent in the load file are compared field by field with what the system stored, downloaded after the load.</p>
+<p data-id='&lt;strong&gt;Apa yang tertangkap rekonsiliasi.&lt;/strong&gt; Di mock 1, nominal AP &lt;strong&gt;kurang IDR 50,4 miliar&lt;/strong&gt; tanpa satu pun error. Penyebabnya: parser v1 hanya membaca format angka Inggris dan mengubah apa pun yang tidak bisa dibaca menjadi 0, sementara item bernilai nol memang dikeluarkan sesuai desain, sehingga &lt;strong&gt;616 invoice yang ditulis "1.250.000,00" atau "Rp 1.250.000" hilang diam-diam&lt;/strong&gt;. Parser v2 memahami kedua notasi dan langsung memunculkan error alih-alih mengisi 0. Di mock 2 selisih yang tidak terjelaskan adalah &lt;strong&gt;IDR 0&lt;/strong&gt;.'><strong>What reconciliation caught.</strong> In mock 1 the AP amounts were <strong>IDR 50.4 bn short</strong> with no error anywhere. The cause: the v1 parser read only English number formats and turned anything it could not read into 0, and zero-value items are excluded by design, so <strong>616 invoices written as "1.250.000,00" or "Rp 1.250.000" silently disappeared</strong>. The v2 parser understands both notations and fails loudly instead of defaulting to 0. In mock 2 the unexplained difference is <strong>IDR 0</strong>.</p>
+<p data-id="Pengecekan level record menemukan masalah yang lebih halus: &lt;strong&gt;26 nama supplier&lt;/strong&gt; yang lebih dari 40 karakter terpotong oleh sistem. v2 membagi nama panjang ke Name 1 dan Name 2.">The record-level check found a quieter problem: <strong>26 supplier names</strong> longer than 40 characters were cut off by the system. v2 splits long names across Name 1 and Name 2.</p>
+</div>
+<div class="reveal from-right">
+<div class="chart-card">
+<h3 data-id="Rekonsiliasi nominal AP">AP amount reconciliation</h3>
+<p class="sub" data-id="IDR miliar. Aging report lama = ter-load + terjelaskan (item yang sengaja tidak di-load) + tidak terjelaskan.">IDR billion. Legacy aging report = loaded + explained (items not loaded on purpose) + unexplained.</p>
+<div class="table-wrap"><table class="data" id="t-amt"><thead><tr><th>Mock · company</th><th class="r" data-id="Laporan lama">Legacy report</th><th class="r" data-id="Ter-load">Loaded</th><th class="r" data-id="Terjelaskan">Explained</th><th class="r" data-id="Tidak terjelaskan">Unexplained</th></tr></thead><tbody></tbody></table></div>
+</div>
+<div class="chart-card" style="margin-top:14px">
+<div class="code-head"><span>parse_amount (rules.py, v2)</span><a data-id="File lengkap di GitHub" href="https://github.com/devinlee14/devinlee14.github.io/blob/main/projects/sap-data-migration/src/rules.py" rel="noopener" target="_blank">Full file on GitHub</a></div>
+<pre class="code"><code><span class="k">def</span> <span class="f">parse_amount_v2</span>(s):
+    t = s.<span class="f">strip</span>()
+        <span class="c"># "(1,250,000.00)" = credit memo</span>
+    neg = t.<span class="f">startswith</span>(<span class="s">"("</span>) <span class="k">and</span> t.<span class="f">endswith</span>(<span class="s">")"</span>)
+    t = re.<span class="f">sub</span>(<span class="s">r"(?i)rp|us\$|[()\s]"</span>, <span class="s">""</span>, t)
+    <span class="c"># both separators: the last one = decimals</span>
+    <span class="k">if</span> <span class="s">","</span> <span class="k">in</span> t <span class="k">and</span> <span class="s">"."</span> <span class="k">in</span> t:
+        <span class="k">if</span> t.<span class="f">rfind</span>(<span class="s">","</span>) &gt; t.<span class="f">rfind</span>(<span class="s">"."</span>):
+            t = t.<span class="f">replace</span>(<span class="s">"."</span>, <span class="s">""</span>).<span class="f">replace</span>(<span class="s">","</span>, <span class="s">"."</span>)
+        <span class="k">else</span>:
+            t = t.<span class="f">replace</span>(<span class="s">","</span>, <span class="s">""</span>)
+    <span class="k">elif</span> re.<span class="f">fullmatch</span>(<span class="s">r"\d{1,3}(\.\d{3})+"</span>, t):  <span class="c"># 1.250.000</span>
+        t = t.<span class="f">replace</span>(<span class="s">"."</span>, <span class="s">""</span>)
+    x = <span class="f">float</span>(t)   <span class="c"># unreadable: error, never 0</span>
+    <span class="k">return</span> -x <span class="k">if</span> neg <span class="k">else</span> x</code></pre>
+</div>
+</div>
+</div>
+<div class="chart-card reveal" style="margin-top:18px">
+<h3 data-id="Rekonsiliasi jumlah: ke mana setiap record yang diekstrak berakhir">Count reconciliation: where every extracted record ended up</h3>
+<p class="sub" data-id="Persentase record yang diekstrak per hasil. Arahkan kursor untuk melihat jumlahnya.">Share of extracted records per outcome. Hover for counts.</p>
+<div class="legend"><span data-id='&lt;i style="background:var(--c1)"&gt;&lt;/i&gt;Ter-load'><i style="background:var(--c1)"></i>Loaded</span><span data-id='&lt;i style="background:var(--c4)"&gt;&lt;/i&gt;Ditolak S/4HANA'><i style="background:var(--c4)"></i>Rejected by S/4HANA</span><span data-id='&lt;i style="background:var(--c2)"&gt;&lt;/i&gt;Dihentikan validasi kami'><i style="background:var(--c2)"></i>Stopped by our validation</span><span data-id='&lt;i style="background:var(--c3)"&gt;&lt;/i&gt;Duplikat digabung / dihapus'><i style="background:var(--c3)"></i>Merged / removed duplicate</span><span data-id='&lt;i style="background:#56697a"&gt;&lt;/i&gt;Di luar scope'><i style="background:#56697a"></i>Out of scope</span></div>
+<div class="chart-box"><canvas id="c-funnel"></canvas></div>
+<p class="takeaway" data-id='Segmen abu-abu besar di AP mock 1 adalah jebakannya: 616 item "di luar scope" itu sebenarnya invoice yang diam-diam dinolkan parser. Jumlah record seimbang sempurna, dan hanya rekonsiliasi nominal yang menunjukkan ada yang salah.'>Mock 1's large grey AP segment is the trap: 616 of those "out of scope" items were the invoices the parser silently zeroed. The counts balanced perfectly, and only the amount reconciliation showed that something was wrong.</p>
+</div>
+</div>
+</section>
+<section aria-labelledby="mock2">
+<div class="wrap">
+<h2 class="reveal" data-id="Mock 2: perbaikan dan hasil" id="mock2">Mock 2: fixes and results</h2>
+<div class="split">
+<div class="chart-card reveal from-left">
+<h3 data-id="Persentase record in scope yang termigrasi">Share of in-scope records migrated</h3>
+<p class="sub" data-id="Mock 1 (aturan v1) vs mock 2 (aturan v2, data yang sudah dikoreksi)">Mock 1 (rules v1) vs mock 2 (rules v2, corrected data)</p>
+<div class="legend"><span><i style="background:#56697a"></i>Mock 1</span><span><i style="background:var(--c1)"></i>Mock 2</span></div>
+<div class="chart-box"><canvas id="c-compare"></canvas></div>
+</div>
+<div class="prose reveal from-right">
+<p data-id="Di antara kedua mock, ada tiga jenis perbaikan:">Between the mocks, three kinds of fixes went in:</p>
+<p data-id="&lt;strong&gt;Perbaikan aturan (tim migrasi):&lt;/strong&gt; value mapping yang lengkap, pencocokan bank yang dinormalisasi, parser nominal yang mengenali format lokal, format tanggal keempat, pemecahan nama, pencocokan duplikat, dan aturan karyawan yang dipekerjakan kembali. Setiap perubahan dicatat di sheet Rules bersama issue penyebabnya."><strong>Rule fixes (migration team):</strong> complete value mappings, normalised bank matching, the locale-aware amount parser, a fourth date format, name splitting, duplicate matching and the rehire rule. Every change is listed in the Rules sheet against the issue that caused it.</p>
+<p data-id="&lt;strong&gt;Perbaikan data (pemilik data bisnis):&lt;/strong&gt; tim pajak, AP, procurement, HR, dan payroll menyerahkan 294 koreksi untuk NPWP, rekening bank, kode pos, dan NIK yang kosong. Koreksi ini diterapkan sebagai langkah terpisah yang tercatat (BUS-01), tidak pernah dengan mengedit ekstraknya."><strong>Data fixes (business data owners):</strong> tax, AP, procurement, HR and payroll teams supplied 294 corrections for missing NPWP, bank accounts, postal codes and NIK numbers. These are applied as a separate, logged step (BUS-01), never by editing the extract.</p>
+<p data-id="&lt;strong&gt;Validasi lebih awal (shift-left):&lt;/strong&gt; v2 menjalankan pengecekan sistem sebelum load. Record yang akan gagal dihentikan dengan alasan yang jelas dan dikembalikan ke pemiliknya, sehingga sistem menolak &lt;strong&gt;nol&lt;/strong&gt; record di mock 2, dibanding 4.786 di mock 1."><strong>Shift-left validation:</strong> v2 runs the system's own checks before load. Records that would fail are stopped with a clear reason and sent back to their owner, so the system rejected <strong>zero</strong> records in mock 2, compared with 4,786 in mock 1.</p>
+<p data-id="Ekstrak untuk mock 2 juga berisi record yang dibuat setelah mock 1. Empat di antaranya datang dengan masalah lama yang sama, dan itulah alasan perlunya &lt;strong&gt;master-data freeze&lt;/strong&gt; sebelum cutover.">The extract for mock 2 also contained records created after mock 1. Four of them arrived with the same old problems, which is the argument for a <strong>master-data freeze</strong> before cutover.</p>
+</div>
+</div>
+<div class="chart-card reveal" style="margin-top:18px">
+<h3>Issue register</h3>
+<p class="sub" data-id="27 issue dari kedua mock. Filter berdasarkan status atau objek; setiap baris menunjukkan bagaimana issue ditemukan, akar masalah, dan penyelesaiannya.">27 issues from both mocks. Filter by status or object; each row shows how the issue was found, its root cause and resolution.</p>
+<div class="chips" id="iss-filter" style="margin-bottom:14px">
+<button class="chip on" data-f="all" data-id="Semua" type="button">All</button>
+<button class="chip" data-f="open" data-id="Terbuka" type="button">Open</button>
+<button class="chip" data-f="closed" data-id="Ditutup" type="button">Closed</button>
+<button class="chip" data-f="Supplier" type="button">Supplier</button>
+<button class="chip" data-f="AP" data-id="Open item AP" type="button">AP open item</button>
+<button class="chip" data-f="Employee" data-id="Karyawan" type="button">Employee</button>
+</div>
+<div class="table-wrap scroll-y" data-lenis-prevent=""><table class="data issues" id="t-iss"><thead><tr><th>ID</th><th data-id="Isu">Issue</th><th class="r">Mock 1</th><th class="r">Mock 2</th><th data-id="Pemilik">Owner</th><th data-id="Tingkat">Severity</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+</div>
+</div>
+</section>
+<section aria-labelledby="cutover">
+<div class="wrap">
+<h2 class="reveal" data-id="Rencana cutover dan go/no-go" id="cutover">Cutover plan and go/no-go</h2>
+<div class="split">
+<div class="prose reveal from-left">
+<p data-id="Mock 2 juga dipakai untuk melatih urutan cutover. Rencana di bawah dimulai saat periode AP di sistem lama ditutup pada 31 Desember pukul 18:00. Karyawan di-load paralel dengan supplier karena keduanya tidak saling bergantung; open item AP menunggu sign-off supplier.">Mock 2 was also used to rehearse the cutover sequence. The plan below starts when the legacy AP period closes on 31 December at 18:00. Employees load in parallel with suppliers because they do not depend on each other; AP items wait for the supplier sign-off.</p>
+<p data-id="Setiap langkah load punya rekonsiliasi dan sign-off bisnis sebelum objek berikutnya dimulai. Pengecekan teknis terakhir adalah memastikan &lt;strong&gt;akun clearing migrasi data bersaldo nol&lt;/strong&gt;: apa yang diposting ke akun itu untuk open item harus diimbangi oleh saldo awal.">Every load step has a reconciliation and a business sign-off before the next object starts. The last technical check is that the <strong>data-migration clearing account balances to zero</strong>: what was posted against it for the open items must be offset by the opening balances.</p>
+</div>
+<div class="prose reveal from-right">
+<p data-id="&lt;strong&gt;Rekomendasi saya setelah mock 2 adalah belum go-live.&lt;/strong&gt; Kriteria teknisnya sudah terpenuhi: tidak ada selisih yang tidak terjelaskan, tidak ada penolakan sistem, semua record tercatat. Tetapi 37 supplier, 22 karyawan, dan open item senilai IDR 13,4 miliar masih menunggu data dari pemiliknya. Saya akan menjadwalkan gladi bersih terakhir (mock 3) setelah issue MIG-003/004/020/024 ditutup, dengan master-data freeze mulai 10 hari sebelum cutover."><strong>My recommendation after mock 2 is not to go live yet.</strong> The technical criteria are met: zero unexplained difference, zero system rejections, every record accounted for. But 37 suppliers, 22 employees and IDR 13.4 bn of open items are still waiting for data from their owners. I would schedule a final dress rehearsal (mock 3) once issues MIG-003/004/020/024 are closed, with a master-data freeze from 10 days before cutover.</p>
+</div>
+</div>
+<div class="chart-card reveal" style="margin-top:18px">
+<h3 data-id="Kriteria go/no-go setelah mock 2">Go/no-go criteria after mock 2</h3>
+<p class="sub" data-id="Ambang batas yang disepakati dengan finance, HR, dan project lead">Thresholds agreed with finance, HR and the project lead</p>
+<div class="table-wrap"><table class="data" id="t-go"><thead><tr><th data-id="Kriteria">Criterion</th><th class="r">Target</th><th class="r">Mock 2</th><th></th></tr></thead><tbody></tbody></table></div>
+</div>
+<div class="chart-card reveal" style="margin-top:18px">
+<h3 data-id="Runbook cutover">Cutover runbook</h3>
+<p class="sub" data-id="Jam sejak 31 Desember 18:00. Warna = tim yang bertanggung jawab.">Hours from 31 December 18:00. Colour = responsible team.</p>
+<div class="legend" id="gantt-legend"></div>
+<div class="chart-box tall"><canvas id="c-gantt"></canvas></div>
+</div>
+</div>
+</section>
+<section aria-labelledby="recs">
+<div class="wrap">
+<h2 class="reveal" data-id="Pelajaran untuk migrasi sungguhan" id="recs">Lessons for a real migration</h2>
+<ul class="recs">
+<li class="reveal"><h3 data-id="Rekonsiliasi nominal, bukan hanya jumlah">Reconcile amounts, not just counts</h3><p data-id="Kesalahan paling mahal di project ini tidak memunculkan pesan error dan seimbang di jumlah record. Hanya control total dari aging report lama yang mengungkapnya. Jangan pernah mengisi nilai yang tidak terbaca dengan nol.">The most expensive error in this project produced no error message and balanced on counts. Only the control total from the legacy aging report exposed it. Never default an unreadable value to zero.</p></li>
+<li class="reveal"><h3 data-id="Validasi sebelum sistem melakukannya">Validate before the system does</h3><p data-id="Menjalankan pengecekan target sebelum load mengubah 4.786 penolakan sistem menjadi daftar pendek record, masing-masing dengan alasan dan pemiliknya.">Running the target checks before load turned 4,786 system rejections into a short list of records, each with a reason and an owner.</p></li>
+<li class="reveal"><h3 data-id="Berikan pemilik untuk setiap celah data">Give every data gap an owner</h3><p data-id="NPWP, rekening bank, dan NIK yang kosong tidak bisa diperbaiki dengan kode. Issue register memperjelas siapa yang harus bertindak, dan kriteria go/no-go memperjelas tenggat waktunya.">Missing tax numbers, bank accounts and NIKs cannot be fixed by code. The issue register makes clear who must act, and the go/no-go criteria make clear by when.</p></li>
+<li class="reveal"><h3 data-id="Telusuri setiap nilai">Trace every value</h3><p data-id="ID aturan menghubungkan mapping workbook, kode, cleansing log, dan issue register, sehingga auditor dan pemilik data bisa melihat mengapa setiap nilai di S/4HANA seperti itu.">Rule IDs link the mapping workbook, the code, the cleansing log and the issue register, so auditors and data owners can see why any value in S/4HANA looks the way it does.</p></li>
+</ul>
+<div class="split" style="margin-top:42px">
+<div class="prose reveal from-left">
+<h3 data-id="Kaitannya dengan proyek SAP sungguhan" style="font-size:var(--step-1);margin-bottom:10px">How this maps to a real SAP project</h3>
+<p data-id="Di proyek S/4HANA sungguhan, file load akan masuk ke &lt;strong&gt;Migration Cockpit&lt;/strong&gt; melalui staging table atau template migrasi, dan simulation run milik sistem akan menggantikan target tiruan yang dipakai di sini. Pekerjaan di sekitarnya tetap sama: profiling, mapping workbook, cleansing, mock load, rekonsiliasi, pelacakan issue, dan perencanaan cutover.">In a real S/4HANA project the load files would go into the <strong>Migration Cockpit</strong> through staging tables or migration templates, and the system's own simulation run would replace the target stand-in used here. The work around it is the same: profiling, mapping workbook, cleansing, mock loads, reconciliation, issue tracking and cutover planning.</p>
+</div>
+<div class="prose reveal from-right">
+<h3 data-id="Deliverable di repository" style="font-size:var(--step-1);margin-bottom:10px">Deliverables in the repository</h3>
+<p data-id="Mapping workbook, issue register, dan laporan rekonsiliasi (Excel); pipeline dan aturan Python; tujuh script SQL DuckDB untuk profiling dan rekonsiliasi; file load, cleansing log, key mapping, dan daftar error untuk kedua mock.">Mapping workbook, issue register and reconciliation report (Excel); Python pipeline and rules; seven DuckDB SQL scripts for profiling and reconciliation; load files, cleansing logs, key mappings and error lists for both mocks.</p>
+</div>
+</div>
+<a class="next-case reveal" href="../procurement-spend-analytics/">
+<div><small data-id="Project berikutnya">Next project</small><strong data-id="Analitik procurement suku cadang alat berat">Heavy equipment spare parts procurement analytics</strong></div>
+<svg aria-hidden="true" fill="none" viewbox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"></path></svg>
+</a>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Devin Lee</span><a data-id="Kode dan README di GitHub" href="https://github.com/devinlee14/devinlee14.github.io/tree/main/projects/sap-data-migration" rel="noopener" target="_blank">Code and README on GitHub</a></div></footer>
+<script src="../../assets/vendor/lenis.min.js"></script>
+<script src="../../assets/vendor/chart.umd.min.js"></script>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/sap-migration.js"></script>
+</body>
+</html>

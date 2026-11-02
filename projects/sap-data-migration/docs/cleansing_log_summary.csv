@@ -1,0 +1,25 @@
+object,rule,mock1,mock2
+AP open item,A-02 supplier via key mapping (merged duplicate),48,325
+AP open item,A-03 amount parsing,6226,6607
+AP open item,A-05 date parsing,4179,4934
+Employee,E-01 name cleansing,88,80
+Employee,E-02 gender key,289,432
+Employee,E-03 date parsing,1927,1751
+Employee,E-04 department to cost centre,1202,1098
+Employee,E-06 PTKP tax status,238,288
+Employee,E-07 bank name to bank key,1202,1098
+Supplier,D-SUP-02 filled from duplicate,4,7
+Supplier,R-SUP-01 name cleansing,122,176
+Supplier,R-SUP-04 country to ISO code,747,892
+Supplier,R-SUP-06 NPWP to 16 digits,974,1031
+Supplier,R-SUP-07 bank name to bank key,1273,1337
+Supplier,R-SUP-09 payment terms mapping,1209,1337
+Supplier,R-SUP-11 phone to +62 format,1273,1337
+AP open item,A-04 currency code,0,272
+Employee,BUS-01 business correction,0,116
+Employee,D-EMP-01 rehire linked to previous number,0,6
+Supplier,BUS-01 business correction,0,178
+Supplier,R-SUP-02 split names over 40 characters,0,60
+Supplier,R-SUP-05 postal code format,0,88
+Supplier,R-SUP-08 bank account digits only,0,97
+Supplier,R-SUP-10 invalid e-mail removed,0,63

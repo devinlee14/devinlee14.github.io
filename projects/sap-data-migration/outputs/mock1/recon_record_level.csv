@@ -1,0 +1,13 @@
+object,field,compared,mismatches
+Supplier,NAME_ORG1,540,26
+Supplier,SORT1,540,0
+Supplier,TAXNUM,540,0
+Supplier,BANKN,540,0
+Supplier,ZTERM,540,0
+AP open item,WRBTR,2059,0
+AP open item,WAERS,2059,0
+AP open item,BLDAT,2059,0
+Employee,ENAME,665,0
+Employee,KOSTL,665,0
+Employee,NIK,665,0
+Employee,BANKN,665,0

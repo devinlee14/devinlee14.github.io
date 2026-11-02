@@ -573,3 +573,208 @@ ID = {
 "Concentrate volume with the top-scoring distributors. Put suppliers below 70% OTIF or above 5% rejects on an improvement plan, and automate the 3-way match before every payment.":
   "Pusatkan volume pada distributor dengan skor tertinggi. Masukkan supplier dengan OTIF di bawah 70% atau reject di atas 5% ke program perbaikan, dan otomatiskan 3-way match sebelum setiap pembayaran.",
 }
+
+# ---------------------------------------------------------------- SAP data migration (home card + case study)
+ID.update({
+"Six end-to-end projects, from raw data to recommendation. Every number on this site is produced by code you can read and rerun on GitHub.":
+  "Enam project end-to-end, dari data mentah sampai rekomendasi. Setiap angka di situs ini dihasilkan oleh kode yang bisa Anda baca dan jalankan ulang di GitHub.",
+"Data migration": "Migrasi data",
+"SAP S/4HANA data migration simulation": "Simulasi migrasi data SAP S/4HANA",
+"Legacy supplier, accounts-payable and employee data moved to S/4HANA the way a migration project does it: profiling, a mapping workbook with value mappings and transformation rules, cleansing and deduplication in Python and SQL, two mock loads, reconciliation of every record and every rupiah, an issue register with owners and a cutover plan with go/no-go criteria.":
+  "Data supplier, utang usaha (AP), dan karyawan dari sistem lama dipindahkan ke S/4HANA seperti di proyek migrasi sungguhan: profiling, mapping workbook dengan value mapping dan aturan transformasi, cleansing dan deduplikasi dengan Python dan SQL, dua kali mock load, rekonsiliasi setiap record dan setiap rupiah, issue register lengkap dengan pemiliknya, serta rencana cutover dengan kriteria go/no-go.",
+"of records migrated from mock 1 to mock 2, with zero system rejections and an IDR 50.4 bn silent error caught by reconciliation":
+  "record berhasil dimigrasikan dari mock 1 ke mock 2, tanpa satu pun penolakan sistem, dan kesalahan diam-diam senilai IDR 50,4 miliar tertangkap lewat rekonsiliasi",
+"Records migrated, mock 1 vs mock 2": "Record termigrasi, mock 1 vs mock 2",
+"% of in scope": "% dari yang in scope",
+
+"SAP S/4HANA data migration: legacy HR and finance data to S/4HANA in two mock runs":
+  "Migrasi data SAP S/4HANA: data HR dan keuangan lama ke S/4HANA dalam dua kali mock run",
+"A manufacturing group with two company codes is moving from a legacy ERP and HR spreadsheets to SAP S/4HANA on 1 January 2026. I ran the data migration for three objects (suppliers, open accounts-payable items and the employee master) the way a migration project runs it: profile the legacy data, agree a mapping workbook, cleanse and transform with Python and SQL, validate, load, reconcile every record and every rupiah, log each issue with an owner, fix, and load again. Mock 1 migrated 41% of records. Mock 2 migrated 97%, with zero system rejections and an AP balance that reconciles to the rupiah.":
+  "Sebuah grup manufaktur dengan dua company code pindah dari ERP lama dan spreadsheet HR ke SAP S/4HANA per 1 Januari 2026. Saya menjalankan migrasi data untuk tiga objek (supplier, open item utang usaha, dan master karyawan) seperti yang dilakukan di proyek migrasi: profiling data lama, menyepakati mapping workbook, cleansing dan transformasi dengan Python dan SQL, validasi, load, rekonsiliasi setiap record dan setiap rupiah, mencatat setiap issue beserta pemiliknya, memperbaiki, lalu load ulang. Mock 1 memigrasikan 41% record. Mock 2 memigrasikan 97%, tanpa penolakan sistem dan dengan saldo AP yang cocok sampai ke rupiah.",
+"Simulated legacy extract: 1,450 suppliers, 6,660 open AP items, 1,216 employees": "Simulasi ekstrak sistem lama: 1.450 supplier, 6.660 open item AP, 1.216 karyawan",
+"Python (pandas), SQL (DuckDB), Excel mapping workbook": "Python (pandas), SQL (DuckDB), mapping workbook Excel",
+"Data profiling, field and value mapping, cleansing, deduplication, validation, mock loads, reconciliation, issue management, cutover planning":
+  "Data profiling, field dan value mapping, cleansing, deduplikasi, validasi, mock load, rekonsiliasi, manajemen issue, perencanaan cutover",
+"Built on my experience with ERP and operational data quality, validation and reconciliation": "Berdasarkan pengalaman saya dengan kualitas data ERP dan operasional, validasi, serta rekonsiliasi",
+"legacy records extracted across three migration objects": "record lama diekstrak dari tiga objek migrasi",
+"of in-scope records migrated, mock 1 to mock 2": "record in scope yang termigrasi, dari mock 1 ke mock 2",
+"issues logged with owner and root cause, 19 closed after mock 2": 'issue dicatat lengkap dengan pemilik dan akar masalah, <span id="k-closed">19</span> ditutup setelah mock 2',
+"silent amount error in mock 1, caught only by reconciliation": "kesalahan nominal diam-diam di mock 1, hanya tertangkap lewat rekonsiliasi",
+"Legacy HR and finance data is confidential, so the company and all its data are simulated. The data is deliberately messy in the ways real legacy data is: duplicates, several spellings of the same value, numbers in Indonesian and English formats, empty mandatory fields and departments that were renamed. The target layout follows the S/4HANA migration templates (business partner, AP open items, HCM infotypes), and the target checks mirror the errors the system raises on import. The pipeline never looks at the answer key; it is used only to prove the rules work.":
+  "Data HR dan keuangan bersifat rahasia, jadi perusahaan dan seluruh datanya adalah simulasi. Datanya sengaja dibuat berantakan seperti data lama yang sebenarnya: duplikat, satu nilai ditulis dengan banyak ejaan, angka dalam format Indonesia dan Inggris, field wajib yang kosong, dan departemen yang sudah berganti nama. Layout target mengikuti template migrasi S/4HANA (business partner, open item AP, infotype HCM), dan pengecekan di sisi target meniru error yang dimunculkan sistem saat import. Pipeline tidak pernah melihat kunci jawaban; kunci itu hanya dipakai untuk membuktikan bahwa aturannya bekerja.",
+"Scope, sequence and approach": "Scope, urutan, dan pendekatan",
+"A data migration fails less often on code than on dependencies, definitions and ownership. Before writing a line of code I fixed three things: what is in scope, in which order objects load, and who signs off each one.":
+  "Migrasi data lebih sering gagal karena dependensi, definisi, dan kepemilikan daripada karena kode. Sebelum menulis satu baris kode, saya menetapkan tiga hal: apa yang masuk scope, urutan load setiap objek, dan siapa yang memberi sign-off untuk masing-masing.",
+"Objects and load sequence. Configuration (cost centres, banks, payment terms, reconciliation accounts) has to exist first. Suppliers load next, because every open AP item points to a supplier number that only exists after the supplier is loaded. Employees depend only on cost centres and banks, so they load in parallel with suppliers.":
+  "<strong>Objek dan urutan load.</strong> Konfigurasi (cost centre, bank, termin pembayaran, akun rekonsiliasi) harus ada lebih dulu. Supplier di-load berikutnya, karena setiap open item AP merujuk ke nomor supplier yang baru ada setelah suppliernya di-load. Karyawan hanya bergantung pada cost centre dan bank, jadi di-load paralel dengan supplier.",
+"Cut-off. Open items are migrated at their balance on 31 December 2025, posted on that date against a data-migration clearing account, with the original document date kept as baseline date so due dates do not change.":
+  "<strong>Cut-off.</strong> Open item dimigrasikan sebesar saldonya per 31 Desember 2025, diposting pada tanggal itu ke akun clearing migrasi data, dengan tanggal dokumen asli disimpan sebagai baseline date agar tanggal jatuh tempo tidak berubah.",
+"The cycle. Each mock run goes through the same steps, and every record must end in exactly one place: loaded, out of scope, merged as a duplicate, stopped by validation or rejected by the system. Nothing is allowed to disappear.":
+  "<strong>Siklusnya.</strong> Setiap mock run melewati langkah yang sama, dan setiap record harus berakhir di tepat satu tempat: ter-load, di luar scope, digabung sebagai duplikat, dihentikan oleh validasi, atau ditolak sistem. Tidak boleh ada yang hilang.",
+"Profile the legacy data": "Profiling data lama",
+"Completeness, format conformity and how many ways each value is spelled, in SQL.": "Kelengkapan, kesesuaian format, dan berapa banyak ejaan untuk setiap nilai, dengan SQL.",
+"Map to the S/4HANA templates": "Mapping ke template S/4HANA",
+"Field mapping, value mapping and transformation rules in a mapping workbook, agreed with the data owners.": "Field mapping, value mapping, dan aturan transformasi dalam mapping workbook, disepakati dengan pemilik data.",
+"Cleanse, transform, deduplicate": "Cleansing, transformasi, deduplikasi",
+"Python rules with an ID each; every changed value written to a cleansing log.": "Aturan Python yang masing-masing punya ID; setiap nilai yang berubah dicatat di cleansing log.",
+"Validate before load": "Validasi sebelum load",
+"The same checks the system runs, applied before load, so problems are fixed at the source.": "Pengecekan yang sama dengan yang dijalankan sistem, diterapkan sebelum load, sehingga masalah diperbaiki di sumbernya.",
+"Load and reconcile": "Load dan rekonsiliasi",
+"Counts, amounts against the legacy AP aging report, and field-by-field comparison with what the system stored.": "Jumlah record, nominal terhadap AP aging report sistem lama, dan perbandingan per field dengan apa yang tersimpan di sistem.",
+"Log, fix, repeat": "Catat, perbaiki, ulangi",
+"Issue register with root cause and owner; rules move to v2; mock 2 proves the fixes.": "Issue register dengan akar masalah dan pemilik; aturan naik ke v2; mock 2 membuktikan perbaikannya.",
+"Migration objects and dependencies": "Objek migrasi dan dependensinya",
+"Load order follows the dependencies. Mock 2 record counts.": "Urutan load mengikuti dependensi. Jumlah record mock 2.",
+"Object": "Objek", "Source": "Sumber", "S/4HANA target": "Target S/4HANA", "Depends on": "Bergantung pada", "Data owner": "Pemilik data", "Records": "Record",
+"Configuration": "Konfigurasi", "Set up by functional consultants": "Disiapkan oleh functional consultant",
+"Profiling: what the legacy data really looks like": "Profiling: seperti apa sebenarnya data lama",
+"Supplier master: complete vs ready for S/4HANA": "Master supplier: terisi vs siap untuk S/4HANA",
+"Active suppliers, share of records per field, as delivered by the legacy system": "Supplier aktif, persentase record per field, sesuai yang dikirim sistem lama",
+"Filled in": "Terisi", "Already in the S/4HANA format": "Sudah dalam format S/4HANA",
+'A field can be 95% complete and 0% usable. Payment terms are almost always filled in, but as free text ("NET 30", "30 hari", "N30") that S/4HANA cannot read. Only 10% of tax numbers are in the 16-digit NPWP format the system expects.':
+  'Sebuah field bisa <strong>95% terisi tapi 0% bisa dipakai</strong>. Termin pembayaran hampir selalu terisi, tetapi sebagai teks bebas ("NET 30", "30 hari", "N30") yang tidak bisa dibaca S/4HANA. Hanya 10% NPWP yang sudah dalam format 16 digit yang diminta sistem.',
+"Profiling comes first because it decides the size of the job. I profiled each legacy table in SQL on three levels:": "Profiling dilakukan pertama karena menentukan seberapa besar pekerjaannya. Saya memprofiling setiap tabel lama dengan SQL dalam tiga level:",
+"Completeness: is the field filled in? Mandatory fields in S/4HANA, such as tax number, bank account and postal code, were optional in the legacy system, so 5–8% are empty.":
+  "<strong>Kelengkapan:</strong> apakah field-nya terisi? Field wajib di S/4HANA, seperti NPWP, rekening bank, dan kode pos, dulu opsional di sistem lama, sehingga 5–8% kosong.",
+'Conformity: is the value already in the target format? This is where most of the work is hiding: country names instead of ISO codes, NPWP with dots and dashes, postal codes that Excel turned into "14160.0".':
+  '<strong>Kesesuaian:</strong> apakah nilainya sudah dalam format target? Di sinilah sebagian besar pekerjaan tersembunyi: nama negara alih-alih kode ISO, NPWP dengan titik dan strip, kode pos yang diubah Excel menjadi "14160.0".',
+"Variants: how many different spellings does one value have? Each spelling needs a line in a value-mapping table, so this count is the input for the mapping workshops.":
+  "<strong>Varian:</strong> berapa banyak ejaan berbeda untuk satu nilai? Setiap ejaan butuh satu baris di tabel value mapping, jadi angka ini menjadi input untuk workshop mapping.",
+"One value, many spellings": "Satu nilai, banyak ejaan",
+"Distinct legacy spellings vs valid values in S/4HANA": "Jumlah ejaan berbeda di sistem lama vs nilai valid di S/4HANA",
+"Legacy spellings": "Ejaan di sistem lama", "Valid S/4HANA values": "Nilai valid S/4HANA",
+'11 banks are written in 32 different ways ("BCA", "B.C.A.", "PT Bank Central Asia Tbk"), and gender in 11 ways for 2 values, including the Indonesian "L" (laki-laki) and "P" (perempuan).':
+  '11 bank ditulis dengan <strong>32 cara berbeda</strong> ("BCA", "B.C.A.", "PT Bank Central Asia Tbk"), dan jenis kelamin dengan 11 cara untuk 2 nilai, termasuk "L" (laki-laki) dan "P" (perempuan).',
+"Formats in the AP extract": "Format di ekstrak AP",
+"Each pattern needs its own parsing rule. Open items, mock 1 extract.": "Setiap pola butuh aturan parsing sendiri. Open item, ekstrak mock 1.",
+"Amounts": "Nominal", "Document dates": "Tanggal dokumen",
+'"1.250.000,00" and "1,250,000.00" are the same amount in Indonesian and English notation. A parser that assumes one of them gets the other wrong by a factor of a thousand, or worse, as mock 1 showed.':
+  '"1.250.000,00" dan "1,250,000.00" adalah nominal yang sama dalam notasi Indonesia dan Inggris. Parser yang hanya mengenal salah satunya akan salah membaca yang lain hingga seribu kali lipat, atau lebih parah lagi, seperti yang terlihat di mock 1.',
+"Mapping workbook and transformation rules": "Mapping workbook dan aturan transformasi",
+"The mapping workbook is the contract between business, functional consultants and the migration developer. For every target field it states where the value comes from, whether it is required, and the exact rule that turns the legacy value into the S/4HANA value. Each rule has an ID (R-SUP-06, A-03, E-04 ...) that appears again in the code, the cleansing log and the issue register, so any value in S/4HANA can be traced back to its legacy source and the rule that changed it.":
+  "Mapping workbook adalah kontrak antara bisnis, functional consultant, dan migration developer. Untuk setiap field target, workbook ini menyebutkan dari mana nilainya berasal, apakah wajib, dan aturan persis yang mengubah nilai lama menjadi nilai S/4HANA. Setiap aturan punya ID (R-SUP-06, A-03, E-04 ...) yang muncul lagi di kode, cleansing log, dan issue register, sehingga setiap nilai di S/4HANA bisa ditelusuri kembali ke sumber lamanya dan aturan yang mengubahnya.",
+"The workbook has eight sheets: objects and load sequence, field mappings for the three objects, value mappings (country, bank, payment terms, currency, gender, department to cost centre), transformation rules with their v1 and v2 versions, and the validation checks.":
+  "Workbook ini berisi delapan sheet: objek dan urutan load, field mapping untuk tiga objek, <strong>value mapping</strong> (negara, bank, termin pembayaran, mata uang, jenis kelamin, departemen ke cost centre), aturan transformasi dengan <strong>versi v1 dan v2</strong>, serta daftar pengecekan validasi.",
+"A few rules carry real domain decisions. Indonesia moved to a 16-digit NPWP in 2024, so 15-digit legacy tax numbers are converted by adding a leading zero. Blank payment terms became Z030 only after the finance controller approved it as the default. Employees who left during 2025 stay in scope because payroll still needs them for the year-end tax form.":
+  "Beberapa aturan memuat keputusan bisnis yang nyata. Indonesia beralih ke <strong>NPWP 16 digit</strong> pada 2024, jadi NPWP lama 15 digit dikonversi dengan menambahkan angka nol di depan. Termin pembayaran kosong baru diisi <strong>Z030</strong> setelah finance controller menyetujuinya sebagai default. Karyawan yang keluar selama 2025 tetap masuk scope karena payroll masih membutuhkan mereka untuk <strong>bukti potong pajak akhir tahun</strong>.",
+"Download mapping workbook (.xlsx)": "Unduh mapping workbook (.xlsx)",
+"Issue register (.xlsx)": "Issue register (.xlsx)",
+"Supplier field mapping (excerpt)": "Field mapping supplier (cuplikan)",
+"Legacy field → S/4HANA field, with the rule applied": "Field lama → field S/4HANA, beserta aturan yang diterapkan",
+"Target field": "Field target", "Legacy field": "Field lama", "Transformation": "Transformasi",
+"Before and after: one record through the rules": "Sebelum dan sesudah: satu record melewati aturan",
+"Pick a record to see its legacy values, the values sent to S/4HANA in mock 2 and the rule that changed each one. Changed fields are highlighted.":
+  "Pilih sebuah record untuk melihat nilai lamanya, nilai yang dikirim ke S/4HANA di mock 2, dan aturan yang mengubah masing-masing. Field yang berubah diberi warna.",
+"S/4HANA field": "Field S/4HANA", "Description": "Deskripsi", "Legacy value": "Nilai lama", "Sent to S/4HANA": "Dikirim ke S/4HANA",
+"Duplicates and survivorship": "Duplikat dan survivorship",
+"The same supplier was often keyed more than once: by a different buyer, under a different spelling, sometimes without a tax number. Loading both copies creates two suppliers in S/4HANA, splits the purchase history and opens the door to paying the same invoice twice.":
+  "Supplier yang sama sering diinput lebih dari sekali: oleh buyer yang berbeda, dengan ejaan berbeda, kadang tanpa NPWP. Me-load kedua salinan akan membuat dua supplier di S/4HANA, memecah riwayat pembelian, dan membuka peluang membayar invoice yang sama dua kali.",
+"v1 (mock 1) matched on exact name only and merged 32 records. 15 duplicate pairs still reached S/4HANA as separate suppliers, which the business found when reviewing the mock 1 load.":
+  "<strong>v1 (mock 1)</strong> hanya mencocokkan nama yang persis sama dan menggabungkan 32 record. 15 pasang duplikat tetap masuk ke S/4HANA sebagai supplier terpisah, dan baru ditemukan bisnis saat mereview hasil load mock 1.",
+"v2 (mock 2) matches in two passes: the same NPWP once punctuation is removed, or a name similarity of at least 92% in the same city (after removing the legal form and punctuation), which catches the copies typed without a tax number. The oldest record survives, blank fields are filled from its duplicates, and every legacy code goes into the key mapping, so open invoices booked on a duplicate are re-pointed to the surviving supplier.":
+  "<strong>v2 (mock 2)</strong> mencocokkan dalam dua tahap: NPWP yang sama setelah tanda baca dihapus, atau kemiripan nama minimal 92% di kota yang sama (setelah bentuk badan usaha dan tanda baca dihapus), yang menangkap salinan tanpa NPWP. <strong>Record tertua yang dipertahankan</strong>, field kosong diisi dari duplikatnya, dan setiap kode lama masuk ke <strong>key mapping</strong>, sehingga invoice terbuka yang tercatat di duplikat dialihkan ke supplier yang dipertahankan.",
+"Result: 92 duplicate records merged. Against the planted answer key that is 92 of 94, with no wrongly merged suppliers. The 2 that remain are near-identical names typed differently enough to need a human decision, which is why the matching report is reviewed by procurement before load.":
+  "Hasilnya: <strong>92 record duplikat digabung</strong>. Dibandingkan kunci jawaban, itu 92 dari 94, tanpa satu pun supplier yang salah digabung. 2 sisanya adalah nama yang sangat mirip tapi ditulis cukup berbeda sehingga perlu keputusan manusia, itulah sebabnya laporan pencocokan direview procurement sebelum load.",
+"Duplicates found, v1 vs v2": "Duplikat yang ditemukan, v1 vs v2",
+"Duplicate supplier records planted in the legacy data: 94 (answer key, used only for scoring)": "Record supplier duplikat yang ditanam di data lama: 94 (kunci jawaban, hanya untuk penilaian)",
+"suppliers wrongly merged, in either mock": "supplier yang salah digabung, di kedua mock",
+"open AP items re-pointed to the surviving supplier": "open item AP dialihkan ke supplier yang dipertahankan",
+"Example: duplicate found without a tax number": "Contoh: duplikat ditemukan tanpa NPWP",
+"Matched on name similarity in the same city; the oldest record survives": "Dicocokkan dari kemiripan nama di kota yang sama; record tertua dipertahankan",
+"Name in legacy": "Nama di sistem lama", "Created": "Dibuat",
+"Example: duplicate found on NPWP": "Contoh: duplikat ditemukan dari NPWP",
+"Same tax number, typed in two formats": "NPWP yang sama, ditulis dalam dua format",
+"Mock 1: what broke, and why": "Mock 1: apa yang gagal, dan mengapa",
+"Mock 1 used the rules as written after the mapping workshops (v1). Its purpose is to fail early and cheaply, and it did: only 41% of in-scope records loaded, and the system rejected 4,786.":
+  "Mock 1 memakai aturan yang ditulis setelah workshop mapping (v1). Tujuannya memang untuk gagal lebih awal dan murah, dan itu terjadi: hanya <strong>41% record in scope</strong> yang ter-load, dan sistem menolak <strong>4.786</strong>.",
+'Dependencies multiply errors. 701 suppliers were rejected, mostly for unmapped values: country "INDO", bank "B.C.A.", payment terms "N30". Each rejected supplier took all its open invoices down with it: 3,147 AP items failed only because their supplier did not exist. Fixing one supplier fixes about four and a half invoices on average.':
+  '<strong>Dependensi melipatgandakan error.</strong> 701 supplier ditolak, sebagian besar karena nilai yang belum dimapping: negara "INDO", bank "B.C.A.", termin "N30". Setiap supplier yang ditolak ikut menggagalkan semua invoice terbukanya: <strong>3.147 open item AP</strong> gagal hanya karena suppliernya tidak ada. Memperbaiki satu supplier rata-rata ikut memperbaiki sekitar empat setengah invoice.',
+'Scope gaps show up as dependency errors. Another 100 invoices failed because they belonged to inactive suppliers, which v1 had excluded. Inactive suppliers still owed money, so the scope rule became "active, or any supplier with open items".':
+  '<strong>Celah scope muncul sebagai error dependensi.</strong> 100 invoice lain gagal karena milik supplier tidak aktif, yang dikeluarkan oleh v1. Padahal supplier tidak aktif masih punya tagihan, jadi aturan scope diubah menjadi "aktif, atau supplier mana pun yang masih punya open item".',
+"Some errors never raise an error. 73 employees who left years ago loaded without complaint, and 15 duplicate suppliers were created. These were found by the business reviewing the load, which is why a mock is only finished after business validation.":
+  "<strong>Sebagian kesalahan tidak pernah memunculkan error.</strong> 73 karyawan yang sudah keluar bertahun-tahun lalu ter-load tanpa masalah, dan 15 supplier duplikat terbentuk. Semua ini ditemukan bisnis saat mereview hasil load, itulah sebabnya sebuah mock baru dianggap selesai setelah validasi bisnis.",
+"Mock 1 issues by records affected": "Issue mock 1 berdasarkan jumlah record terdampak",
+"Excluding the 3,147 AP items that failed only because their supplier failed (MIG-013)": "Tidak termasuk 3.147 open item AP yang gagal hanya karena suppliernya gagal (MIG-013)",
+"Reconciliation: every record and every rupiah": "Rekonsiliasi: setiap record dan setiap rupiah",
+'A load log that says "2,046 items posted" proves nothing about whether the right amounts arrived. I reconcile on three levels, all in SQL against the mock outputs:':
+  'Log load yang menyebut "2.046 item terposting" tidak membuktikan apa pun tentang apakah nominal yang benar sudah masuk. Saya melakukan rekonsiliasi dalam tiga level, semuanya dengan SQL terhadap output mock:',
+"1. Counts. Every extracted record must end in exactly one outcome. In both mocks the difference is zero: nothing was lost between extract and load.":
+  "<strong>1. Jumlah.</strong> Setiap record yang diekstrak harus berakhir di tepat satu hasil. Di kedua mock selisihnya nol: tidak ada yang hilang antara ekstrak dan load.",
+"2. Amounts. The AP open items in S/4HANA, plus the items deliberately not loaded, must add up to the legacy AP aging report, the control total finance hands over with the extract. Any remaining gap is unexplained and blocks go-live.":
+  "<strong>2. Nominal.</strong> Open item AP di S/4HANA, ditambah item yang sengaja tidak di-load, harus sama dengan AP aging report sistem lama, yaitu control total yang diserahkan finance bersama ekstraknya. Selisih yang tersisa dianggap tidak terjelaskan dan menahan go-live.",
+"3. Record level. Values sent in the load file are compared field by field with what the system stored, downloaded after the load.":
+  "<strong>3. Level record.</strong> Nilai yang dikirim di file load dibandingkan per field dengan apa yang tersimpan di sistem, yang diunduh setelah load.",
+'What reconciliation caught. In mock 1 the AP amounts were IDR 50.4 bn short with no error anywhere. The cause: the v1 parser read only English number formats and turned anything it could not read into 0, and zero-value items are excluded by design, so 616 invoices written as "1.250.000,00" or "Rp 1.250.000" silently disappeared. The v2 parser understands both notations and fails loudly instead of defaulting to 0. In mock 2 the unexplained difference is IDR 0.':
+  '<strong>Apa yang tertangkap rekonsiliasi.</strong> Di mock 1, nominal AP <strong>kurang IDR 50,4 miliar</strong> tanpa satu pun error. Penyebabnya: parser v1 hanya membaca format angka Inggris dan mengubah apa pun yang tidak bisa dibaca menjadi 0, sementara item bernilai nol memang dikeluarkan sesuai desain, sehingga <strong>616 invoice yang ditulis "1.250.000,00" atau "Rp 1.250.000" hilang diam-diam</strong>. Parser v2 memahami kedua notasi dan langsung memunculkan error alih-alih mengisi 0. Di mock 2 selisih yang tidak terjelaskan adalah <strong>IDR 0</strong>.',
+"The record-level check found a quieter problem: 26 supplier names longer than 40 characters were cut off by the system. v2 splits long names across Name 1 and Name 2.":
+  "Pengecekan level record menemukan masalah yang lebih halus: <strong>26 nama supplier</strong> yang lebih dari 40 karakter terpotong oleh sistem. v2 membagi nama panjang ke Name 1 dan Name 2.",
+"AP amount reconciliation": "Rekonsiliasi nominal AP",
+"IDR billion. Legacy aging report = loaded + explained (items not loaded on purpose) + unexplained.": "IDR miliar. Aging report lama = ter-load + terjelaskan (item yang sengaja tidak di-load) + tidak terjelaskan.",
+"Mock · company": "Mock · company", "Legacy report": "Laporan lama", "Loaded": "Ter-load", "Explained": "Terjelaskan", "Unexplained": "Tidak terjelaskan",
+"Count reconciliation: where every extracted record ended up": "Rekonsiliasi jumlah: ke mana setiap record yang diekstrak berakhir",
+"Share of extracted records per outcome. Hover for counts.": "Persentase record yang diekstrak per hasil. Arahkan kursor untuk melihat jumlahnya.",
+"Rejected by S/4HANA": "Ditolak S/4HANA", "Stopped by our validation": "Dihentikan validasi kami", "Merged / removed duplicate": "Duplikat digabung / dihapus", "Out of scope": "Di luar scope",
+"Mock 1's large grey AP segment is the trap: 616 of those \"out of scope\" items were the invoices the parser silently zeroed. The counts balanced perfectly, and only the amount reconciliation showed that something was wrong.":
+  "Segmen abu-abu besar di AP mock 1 adalah jebakannya: 616 item \"di luar scope\" itu sebenarnya invoice yang diam-diam dinolkan parser. Jumlah record seimbang sempurna, dan hanya rekonsiliasi nominal yang menunjukkan ada yang salah.",
+"Mock 2: fixes and results": "Mock 2: perbaikan dan hasil",
+"Share of in-scope records migrated": "Persentase record in scope yang termigrasi",
+"Mock 1 (rules v1) vs mock 2 (rules v2, corrected data)": "Mock 1 (aturan v1) vs mock 2 (aturan v2, data yang sudah dikoreksi)",
+"Between the mocks, three kinds of fixes went in:": "Di antara kedua mock, ada tiga jenis perbaikan:",
+"Rule fixes (migration team): complete value mappings, normalised bank matching, the locale-aware amount parser, a fourth date format, name splitting, duplicate matching and the rehire rule. Every change is listed in the Rules sheet against the issue that caused it.":
+  "<strong>Perbaikan aturan (tim migrasi):</strong> value mapping yang lengkap, pencocokan bank yang dinormalisasi, parser nominal yang mengenali format lokal, format tanggal keempat, pemecahan nama, pencocokan duplikat, dan aturan karyawan yang dipekerjakan kembali. Setiap perubahan dicatat di sheet Rules bersama issue penyebabnya.",
+"Data fixes (business data owners): tax, AP, procurement, HR and payroll teams supplied 294 corrections for missing NPWP, bank accounts, postal codes and NIK numbers. These are applied as a separate, logged step (BUS-01), never by editing the extract.":
+  "<strong>Perbaikan data (pemilik data bisnis):</strong> tim pajak, AP, procurement, HR, dan payroll menyerahkan 294 koreksi untuk NPWP, rekening bank, kode pos, dan NIK yang kosong. Koreksi ini diterapkan sebagai langkah terpisah yang tercatat (BUS-01), tidak pernah dengan mengedit ekstraknya.",
+"Shift-left validation: v2 runs the system's own checks before load. Records that would fail are stopped with a clear reason and sent back to their owner, so the system rejected zero records in mock 2, compared with 4,786 in mock 1.":
+  "<strong>Validasi lebih awal (shift-left):</strong> v2 menjalankan pengecekan sistem sebelum load. Record yang akan gagal dihentikan dengan alasan yang jelas dan dikembalikan ke pemiliknya, sehingga sistem menolak <strong>nol</strong> record di mock 2, dibanding 4.786 di mock 1.",
+"The extract for mock 2 also contained records created after mock 1. Four of them arrived with the same old problems, which is the argument for a master-data freeze before cutover.":
+  "Ekstrak untuk mock 2 juga berisi record yang dibuat setelah mock 1. Empat di antaranya datang dengan masalah lama yang sama, dan itulah alasan perlunya <strong>master-data freeze</strong> sebelum cutover.",
+"Issue register": "Issue register",
+"27 issues from both mocks. Filter by status or object; each row shows how the issue was found, its root cause and resolution.": "27 issue dari kedua mock. Filter berdasarkan status atau objek; setiap baris menunjukkan bagaimana issue ditemukan, akar masalah, dan penyelesaiannya.",
+"All": "Semua", "Open": "Terbuka", "Closed": "Ditutup", "AP open item": "Open item AP", "Employee": "Karyawan",
+"Owner": "Pemilik", "Severity": "Tingkat", "Status": "Status",
+"Cutover plan and go/no-go": "Rencana cutover dan go/no-go",
+"Mock 2 was also used to rehearse the cutover sequence. The plan below starts when the legacy AP period closes on 31 December at 18:00. Employees load in parallel with suppliers because they do not depend on each other; AP items wait for the supplier sign-off.":
+  "Mock 2 juga dipakai untuk melatih urutan cutover. Rencana di bawah dimulai saat periode AP di sistem lama ditutup pada 31 Desember pukul 18:00. Karyawan di-load paralel dengan supplier karena keduanya tidak saling bergantung; open item AP menunggu sign-off supplier.",
+"Every load step has a reconciliation and a business sign-off before the next object starts. The last technical check is that the data-migration clearing account balances to zero: what was posted against it for the open items must be offset by the opening balances.":
+  "Setiap langkah load punya rekonsiliasi dan sign-off bisnis sebelum objek berikutnya dimulai. Pengecekan teknis terakhir adalah memastikan <strong>akun clearing migrasi data bersaldo nol</strong>: apa yang diposting ke akun itu untuk open item harus diimbangi oleh saldo awal.",
+"My recommendation after mock 2 is not to go live yet. The technical criteria are met: zero unexplained difference, zero system rejections, every record accounted for. But 37 suppliers, 22 employees and IDR 13.4 bn of open items are still waiting for data from their owners. I would schedule a final dress rehearsal (mock 3) once issues MIG-003/004/020/024 are closed, with a master-data freeze from 10 days before cutover.":
+  "<strong>Rekomendasi saya setelah mock 2 adalah belum go-live.</strong> Kriteria teknisnya sudah terpenuhi: tidak ada selisih yang tidak terjelaskan, tidak ada penolakan sistem, semua record tercatat. Tetapi 37 supplier, 22 karyawan, dan open item senilai IDR 13,4 miliar masih menunggu data dari pemiliknya. Saya akan menjadwalkan gladi bersih terakhir (mock 3) setelah issue MIG-003/004/020/024 ditutup, dengan master-data freeze mulai 10 hari sebelum cutover.",
+"Go/no-go criteria after mock 2": "Kriteria go/no-go setelah mock 2",
+"Thresholds agreed with finance, HR and the project lead": "Ambang batas yang disepakati dengan finance, HR, dan project lead",
+"Criterion": "Kriteria", "Target": "Target",
+"Cutover runbook": "Runbook cutover",
+"Hours from 31 December 18:00. Colour = responsible team.": "Jam sejak 31 Desember 18:00. Warna = tim yang bertanggung jawab.",
+"Lessons for a real migration": "Pelajaran untuk migrasi sungguhan",
+"Reconcile amounts, not just counts": "Rekonsiliasi nominal, bukan hanya jumlah",
+"The most expensive error in this project produced no error message and balanced on counts. Only the control total from the legacy aging report exposed it. Never default an unreadable value to zero.":
+  "Kesalahan paling mahal di project ini tidak memunculkan pesan error dan seimbang di jumlah record. Hanya control total dari aging report lama yang mengungkapnya. Jangan pernah mengisi nilai yang tidak terbaca dengan nol.",
+"Validate before the system does": "Validasi sebelum sistem melakukannya",
+"Running the target checks before load turned 4,786 system rejections into a short list of records, each with a reason and an owner.":
+  "Menjalankan pengecekan target sebelum load mengubah 4.786 penolakan sistem menjadi daftar pendek record, masing-masing dengan alasan dan pemiliknya.",
+"Give every data gap an owner": "Berikan pemilik untuk setiap celah data",
+"Missing tax numbers, bank accounts and NIKs cannot be fixed by code. The issue register makes clear who must act, and the go/no-go criteria make clear by when.":
+  "NPWP, rekening bank, dan NIK yang kosong tidak bisa diperbaiki dengan kode. Issue register memperjelas siapa yang harus bertindak, dan kriteria go/no-go memperjelas tenggat waktunya.",
+"Trace every value": "Telusuri setiap nilai",
+"Rule IDs link the mapping workbook, the code, the cleansing log and the issue register, so auditors and data owners can see why any value in S/4HANA looks the way it does.":
+  "ID aturan menghubungkan mapping workbook, kode, cleansing log, dan issue register, sehingga auditor dan pemilik data bisa melihat mengapa setiap nilai di S/4HANA seperti itu.",
+"How this maps to a real SAP project": "Kaitannya dengan proyek SAP sungguhan",
+"In a real S/4HANA project the load files would go into the Migration Cockpit through staging tables or migration templates, and the system's own simulation run would replace the target stand-in used here. The work around it is the same: profiling, mapping workbook, cleansing, mock loads, reconciliation, issue tracking and cutover planning.":
+  "Di proyek S/4HANA sungguhan, file load akan masuk ke <strong>Migration Cockpit</strong> melalui staging table atau template migrasi, dan simulation run milik sistem akan menggantikan target tiruan yang dipakai di sini. Pekerjaan di sekitarnya tetap sama: profiling, mapping workbook, cleansing, mock load, rekonsiliasi, pelacakan issue, dan perencanaan cutover.",
+"Deliverables in the repository": "Deliverable di repository",
+"Mapping workbook, issue register and reconciliation report (Excel); Python pipeline and rules; seven DuckDB SQL scripts for profiling and reconciliation; load files, cleansing logs, key mappings and error lists for both mocks.":
+  "Mapping workbook, issue register, dan laporan rekonsiliasi (Excel); pipeline dan aturan Python; tujuh script SQL DuckDB untuk profiling dan rekonsiliasi; file load, cleansing log, key mapping, dan daftar error untuk kedua mock.",
+"Supplier (business partner)": "Supplier (business partner)",
+"Legacy ERP vendor master": "Master vendor ERP lama",
+"General, tax, bank and company-code data": "Data umum, pajak, bank, dan company code",
+"Procurement, Tax, AP": "Procurement, Pajak, AP",
+"AP open items": "Open item AP",
+"Legacy AP subledger at 31.12.2025": "Subledger AP lama per 31.12.2025",
+"Open item per invoice and credit memo": "Open item per invoice dan nota kredit",
+"Suppliers": "Supplier",
+"Employee master": "Master karyawan",
+"HR spreadsheets": "Spreadsheet HR",
+"Org. assignment, personal data, IDs, tax, bank, communication": "Penugasan organisasi, data pribadi, identitas, pajak, bank, komunikasi",
+"HR, Payroll": "HR, Payroll",
+"Functional consultants": "Functional consultant",
+"Cost centres, bank master, payment terms, reconciliation accounts": "Cost centre, master bank, termin pembayaran, akun rekonsiliasi",
+})

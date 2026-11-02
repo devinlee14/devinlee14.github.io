@@ -1,0 +1,10 @@
+field,pattern,records
+Amount,"1,250,000.00 (English)",4283
+Amount,1250000 (no separators),1335
+Amount,"1.250.000,00 (Indonesian)",439
+Amount,Rp 1.250.000,167
+Amount,other,13
+Document date,dd/mm/yyyy,3428
+Document date,yyyy-mm-dd,1583
+Document date,dd-Mon-yyyy,737
+Document date,yyyy.mm.dd,489

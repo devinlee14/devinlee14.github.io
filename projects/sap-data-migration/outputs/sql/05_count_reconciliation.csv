@@ -1,0 +1,7 @@
+mock,object,extracted,out_of_scope,duplicates,stopped_before_load,rejected_by_target,loaded,migrated_pct_of_in_scope
+Mock 1,AP open item,6237,643,0,0,3548,2046,36.6
+Mock 2,AP open item,6660,27,40,187,0,6406,97.2
+Mock 1,Employee,1202,0,0,0,537,665,55.3
+Mock 2,Employee,1216,118,6,22,0,1070,98.0
+Mock 1,Supplier,1414,141,32,0,701,540,43.5
+Mock 2,Supplier,1450,113,92,37,0,1208,97.0

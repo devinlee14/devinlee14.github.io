@@ -1,0 +1,5 @@
+company_code,recon_account,description
+ID10,21100000,Trade payables - domestic
+ID10,21200000,Trade payables - foreign
+ID20,21100000,Trade payables - domestic
+ID20,21200000,Trade payables - foreign

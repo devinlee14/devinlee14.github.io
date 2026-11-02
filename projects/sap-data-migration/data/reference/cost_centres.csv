@@ -1,0 +1,13 @@
+company_code,cost_centre,name
+ID10,1010100,Production Line 1
+ID10,1010200,Production Line 2
+ID10,1020100,Quality Control
+ID10,1030100,Maintenance
+ID10,1040100,Procurement
+ID10,1050100,Finance & Accounting
+ID10,1060100,Human Resources
+ID10,1070100,Information Technology
+ID20,2010100,Logistics & Warehouse
+ID20,2020100,Transport
+ID20,2030100,Sales Administration
+ID20,2040100,General Affairs

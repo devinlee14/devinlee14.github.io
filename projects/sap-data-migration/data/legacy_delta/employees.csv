@@ -1,0 +1,15 @@
+emp_no,full_name,gender,birth_date,hire_date,status,termination_date,department,position,nik_ktp,npwp,tax_status,bank_name,bank_account,email,mobile
+125001,Agus Halim,Male,09/10/1970,05/12/2025,Active,,PROD LINE 2,Technician,3376623782846918,064472430597233,K/3,Bank Mandiri,9485062682,agus.halim37@nkgroup.co.id,0857-7335-1899
+125002,Fitri Wibowo,Female,1988.10.20,02/12/2025,Active,,Logistics,Officer,3166646919133998,68.413.392.3-231.456,TK/0,Mandiri,1903130336,fitri.wibowo25@nkgroup.co.id,0857-7087-5777
+125003,Eko Kurniawan,M,09/04/1981,11/12/2025,Active,,Engineering,Manager,3674245560198237,,TK-0,Bank BNI,9608631842,eko.kurniawan23@nkgroup.co.id,0857-6666-3384
+125004,Joko Rahmawati,M,11/11/1972,03/12/2025,Active,,Production 2,Manager,3986865926488116,,K/3,BCA,7430013262,joko.rahmawati88@nkgroup.co.id,0857-8155-5165
+125005,Eko Wibowo,M,26/11/1988,2025-12-09,Active,,Umum,Operator,3814889875393040,167429344368577,K/1,BRI,1268351053,eko.wibowo76@nkgroup.co.id,0857-2827-6920
+125006,Ratna Saputra,F,2002-10-31,07/12/2025,Active,,PROD LINE 1,Supervisor,3255616053613063,,K/1,BRI,3058565325,ratna.saputra50@nkgroup.co.id,081270444811
+125007,Eko Halim,M,09/12/1996,12/12/2025,Active,,Personalia,Officer,3858449344833238,,K/2,B.C.A.,4366142149,eko.halim85@nkgroup.co.id,0857-1588-9773
+125008,Indah Utami,P,1976.08.22,23/12/2025,Terminated,2025-01-24,Logistics & Warehouse,Staff,3231885864753735,,TK/0,BNI,2209042079,indah.utami54@nkgroup.co.id,+6281335516493
+125009,Irfan Wijaya,L,30/01/1971,20/12/2025,Active,,Fleet,Technician,3953448566530284,0520595085572665,K-2,CIMB Niaga,6568287079,irfan.wijaya86@nkgroup.co.id,081282769864
+125010,Eko Saputra,M,31/08/1991,2025-12-07,Active,,General Affair,Staff,369273070627530,46 406 285 6 439 104,K/1,BCA,6009530915,eko.saputra56@nkgroup.co.id,0857-3405-3540
+125011,Wahyu Kurniawan,M,15/07/1967,08/12/2025,Active,,General Affair,Officer,3784812581971627,12.334.196.7-998.301,TK/0,Danamon,7946150288,wahyu.kurniawan75@nkgroup.co.id,081288490699
+125012,Yuni Rahmawati,F,05-Jul-2001,04/12/2025,Active,,Produksi 1,Assistant Manager,3896994688393344,84.226.708.4-740.196,K0,Bank Central Asia,3550474430,yuni.rahmawati96@nkgroup.co.id,+6281375361314
+125013,Wahyu Wibowo,Male,21/02/1992,2025-12-11,Active,,Quality,Manager,3786265955086810,55.628.821.7-336.038,K/3,BNI,9540185772,wahyu.wibowo40@nkgroup.co.id,0857-7453-5837
+125014,Sari Nugroho,Female,16/09/1967,2025.12.03,Active,,Production 1,Manager,3669232830978665,298795671219059,K/0,BCA,4117228239,sari.nugroho3@nkgroup.co.id,081252295399

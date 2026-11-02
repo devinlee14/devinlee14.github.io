@@ -1,0 +1,2109 @@
+object,legacy_key,issue
+Supplier,V10001,Name casing / whitespace
+Supplier,V10001,Obsolete (out of scope unless open items)
+Supplier,V10003,Postal code stored as number
+Supplier,V10004,Name casing / whitespace
+Supplier,V10006,Missing tax number (NPWP)
+Supplier,V10006,Obsolete (out of scope unless open items)
+Supplier,V10008,Missing payment terms
+Supplier,V10010,Bank account with separators
+Supplier,V10011,Missing tax number (NPWP)
+Supplier,V10013,Invalid email
+Supplier,V10014,Postal code stored as number
+Supplier,V10014,Name casing / whitespace
+Supplier,V10014,Obsolete (out of scope unless open items)
+Supplier,V10018,Missing tax number (NPWP)
+Supplier,V10019,Missing bank account
+Supplier,V10023,Postal code stored as number
+Supplier,V10025,Name casing / whitespace
+Supplier,V10028,Postal code stored as number
+Supplier,V10028,Obsolete (out of scope unless open items)
+Supplier,V10030,Invalid email
+Supplier,V10032,Obsolete (out of scope unless open items)
+Supplier,V10033,Missing bank account
+Supplier,V10035,Name casing / whitespace
+Supplier,V10035,Missing payment terms
+Supplier,V10036,Missing tax number (NPWP)
+Supplier,V10036,Bank account with separators
+Supplier,V10037,Missing payment terms
+Supplier,V10038,Obsolete (out of scope unless open items)
+Supplier,V10039,Bank account with separators
+Supplier,V10040,Missing tax number (NPWP)
+Supplier,V10040,Obsolete (out of scope unless open items)
+Supplier,V10042,Missing payment terms
+Supplier,V10049,Missing bank account
+Supplier,V10050,Bank account with separators
+Supplier,V10050,Postal code stored as number
+Supplier,V10052,Bank account with separators
+Supplier,V10054,Obsolete (out of scope unless open items)
+Supplier,V10058,Postal code stored as number
+Supplier,V10059,Postal code stored as number
+Supplier,V10065,Postal code stored as number
+Supplier,V10074,Obsolete (out of scope unless open items)
+Supplier,V10077,Postal code stored as number
+Supplier,V10077,Name casing / whitespace
+Supplier,V10080,Bank account with separators
+Supplier,V10080,Postal code stored as number
+Supplier,V10080,Missing payment terms
+Supplier,V10085,Postal code stored as number
+Supplier,V10085,Obsolete (out of scope unless open items)
+Supplier,V10088,Postal code stored as number
+Supplier,V10088,Obsolete (out of scope unless open items)
+Supplier,V10089,Bank account with separators
+Supplier,V10090,Invalid tax number length
+Supplier,V10090,Invalid email
+Supplier,V10094,Bank account with separators
+Supplier,V10095,Name casing / whitespace
+Supplier,V10096,Missing tax number (NPWP)
+Supplier,V10097,Name casing / whitespace
+Supplier,V10099,Bank account with separators
+Supplier,V10100,Name casing / whitespace
+Supplier,V10101,Obsolete (out of scope unless open items)
+Supplier,V10102,Missing postal code
+Supplier,V10107,Missing postal code
+Supplier,V10109,Name casing / whitespace
+Supplier,V10113,Postal code stored as number
+Supplier,V10116,Obsolete (out of scope unless open items)
+Supplier,V10117,Missing tax number (NPWP)
+Supplier,V10120,Bank account with separators
+Supplier,V10123,Invalid email
+Supplier,V10125,Missing tax number (NPWP)
+Supplier,V10131,Missing postal code
+Supplier,V10132,Bank account with separators
+Supplier,V10132,Missing payment terms
+Supplier,V10134,Bank account with separators
+Supplier,V10135,Name casing / whitespace
+Supplier,V10141,Missing payment terms
+Supplier,V10144,Missing postal code
+Supplier,V10150,Bank account with separators
+Supplier,V10151,Bank account with separators
+Supplier,V10151,Postal code stored as number
+Supplier,V10152,Name casing / whitespace
+Supplier,V10154,Bank account with separators
+Supplier,V10156,Missing tax number (NPWP)
+Supplier,V10156,Name casing / whitespace
+Supplier,V10157,Obsolete (out of scope unless open items)
+Supplier,V10160,Postal code stored as number
+Supplier,V10164,Missing bank account
+Supplier,V10167,Missing postal code
+Supplier,V10167,Missing payment terms
+Supplier,V10168,Bank account with separators
+Supplier,V10175,Bank account with separators
+Supplier,V10176,Name casing / whitespace
+Supplier,V10178,Missing postal code
+Supplier,V10178,Obsolete (out of scope unless open items)
+Supplier,V10179,Bank account with separators
+Supplier,V10179,Name casing / whitespace
+Supplier,V10180,Invalid email
+Supplier,V10185,Bank account with separators
+Supplier,V10186,Missing tax number (NPWP)
+Supplier,V10186,Missing postal code
+Supplier,V10187,Obsolete (out of scope unless open items)
+Supplier,V10188,Obsolete (out of scope unless open items)
+Supplier,V10191,Postal code stored as number
+Supplier,V10193,Name casing / whitespace
+Supplier,V10198,Name casing / whitespace
+Supplier,V10199,Bank account with separators
+Supplier,V10201,Missing postal code
+Supplier,V10202,Missing tax number (NPWP)
+Supplier,V10203,Postal code stored as number
+Supplier,V10205,Name casing / whitespace
+Supplier,V10207,Name casing / whitespace
+Supplier,V10207,Missing payment terms
+Supplier,V10210,Bank account with separators
+Supplier,V10211,Missing postal code
+Supplier,V10212,Missing tax number (NPWP)
+Supplier,V10215,Invalid email
+Supplier,V10217,Obsolete (out of scope unless open items)
+Supplier,V10219,Obsolete (out of scope unless open items)
+Supplier,V10224,Name casing / whitespace
+Supplier,V10226,Postal code stored as number
+Supplier,V10232,Postal code stored as number
+Supplier,V10238,Bank account with separators
+Supplier,V10240,Postal code stored as number
+Supplier,V10244,Name casing / whitespace
+Supplier,V10246,Bank account with separators
+Supplier,V10246,Missing payment terms
+Supplier,V10247,Missing bank account
+Supplier,V10248,Bank account with separators
+Supplier,V10250,Missing postal code
+Supplier,V10250,Missing payment terms
+Supplier,V10253,Missing bank account
+Supplier,V10265,Bank account with separators
+Supplier,V10267,Name casing / whitespace
+Supplier,V10268,Name casing / whitespace
+Supplier,V10271,Missing postal code
+Supplier,V10273,Bank account with separators
+Supplier,V10273,Name casing / whitespace
+Supplier,V10273,Missing payment terms
+Supplier,V10276,Missing tax number (NPWP)
+Supplier,V10277,Obsolete (out of scope unless open items)
+Supplier,V10278,Invalid tax number length
+Supplier,V10278,Missing payment terms
+Supplier,V10280,Bank account with separators
+Supplier,V10281,Missing payment terms
+Supplier,V10282,Missing tax number (NPWP)
+Supplier,V10283,Missing bank account
+Supplier,V10284,Missing bank account
+Supplier,V10286,Invalid email
+Supplier,V10289,Invalid tax number length
+Supplier,V10290,Missing tax number (NPWP)
+Supplier,V10292,Bank account with separators
+Supplier,V10293,Name casing / whitespace
+Supplier,V10296,Missing bank account
+Supplier,V10298,Missing payment terms
+Supplier,V10301,Obsolete (out of scope unless open items)
+Supplier,V10303,Bank account with separators
+Supplier,V10303,Missing payment terms
+Supplier,V10304,Missing postal code
+Supplier,V10306,Name casing / whitespace
+Supplier,V10306,Obsolete (out of scope unless open items)
+Supplier,V10308,Postal code stored as number
+Supplier,V10310,Name casing / whitespace
+Supplier,V10311,Missing tax number (NPWP)
+Supplier,V10311,Missing postal code
+Supplier,V10312,Missing bank account
+Supplier,V10313,Name casing / whitespace
+Supplier,V10315,Missing bank account
+Supplier,V10317,Bank account with separators
+Supplier,V10317,Postal code stored as number
+Supplier,V10318,Missing postal code
+Supplier,V10319,Invalid email
+Supplier,V10319,Obsolete (out of scope unless open items)
+Supplier,V10320,Missing payment terms
+Supplier,V10321,Missing bank account
+Supplier,V10322,Missing postal code
+Supplier,V10323,Name casing / whitespace
+Supplier,V10323,Missing payment terms
+Supplier,V10323,Obsolete (out of scope unless open items)
+Supplier,V10326,Postal code stored as number
+Supplier,V10327,Name casing / whitespace
+Supplier,V10329,Missing payment terms
+Supplier,V10330,Bank account with separators
+Supplier,V10332,Bank account with separators
+Supplier,V10333,Invalid email
+Supplier,V10333,Obsolete (out of scope unless open items)
+Supplier,V10335,Postal code stored as number
+Supplier,V10336,Missing postal code
+Supplier,V10336,Obsolete (out of scope unless open items)
+Supplier,V10337,Invalid email
+Supplier,V10337,Obsolete (out of scope unless open items)
+Supplier,V10339,Postal code stored as number
+Supplier,V10340,Name casing / whitespace
+Supplier,V10343,Name casing / whitespace
+Supplier,V10343,Obsolete (out of scope unless open items)
+Supplier,V10345,Missing tax number (NPWP)
+Supplier,V10345,Postal code stored as number
+Supplier,V10346,Missing bank account
+Supplier,V10346,Missing postal code
+Supplier,V10347,Obsolete (out of scope unless open items)
+Supplier,V10352,Name casing / whitespace
+Supplier,V10355,Missing postal code
+Supplier,V10357,Missing postal code
+Supplier,V10359,Obsolete (out of scope unless open items)
+Supplier,V10362,Obsolete (out of scope unless open items)
+Supplier,V10363,Name casing / whitespace
+Supplier,V10373,Name casing / whitespace
+Supplier,V10375,Postal code stored as number
+Supplier,V10379,Bank account with separators
+Supplier,V10379,Obsolete (out of scope unless open items)
+Supplier,V10380,Invalid email
+Supplier,V10383,Missing bank account
+Supplier,V10383,Obsolete (out of scope unless open items)
+Supplier,V10384,Name casing / whitespace
+Supplier,V10387,Postal code stored as number
+Supplier,V10387,Obsolete (out of scope unless open items)
+Supplier,V10388,Postal code stored as number
+Supplier,V10391,Missing payment terms
+Supplier,V10392,Missing tax number (NPWP)
+Supplier,V10393,Missing bank account
+Supplier,V10395,Obsolete (out of scope unless open items)
+Supplier,V10398,Missing tax number (NPWP)
+Supplier,V10398,Missing payment terms
+Supplier,V10401,Postal code stored as number
+Supplier,V10401,Missing payment terms
+Supplier,V10402,Name casing / whitespace
+Supplier,V10405,Missing bank account
+Supplier,V10406,Bank account with separators
+Supplier,V10406,Obsolete (out of scope unless open items)
+Supplier,V10408,Postal code stored as number
+Supplier,V10412,Name casing / whitespace
+Supplier,V10417,Obsolete (out of scope unless open items)
+Supplier,V10418,Missing bank account
+Supplier,V10419,Name casing / whitespace
+Supplier,V10424,Obsolete (out of scope unless open items)
+Supplier,V10426,Postal code stored as number
+Supplier,V10428,Invalid tax number length
+Supplier,V10432,Missing tax number (NPWP)
+Supplier,V10435,Bank account with separators
+Supplier,V10437,Missing tax number (NPWP)
+Supplier,V10440,Name casing / whitespace
+Supplier,V10440,Obsolete (out of scope unless open items)
+Supplier,V10445,Missing postal code
+Supplier,V10449,Invalid email
+Supplier,V10450,Missing tax number (NPWP)
+Supplier,V10451,Invalid email
+Supplier,V10452,Bank account with separators
+Supplier,V10452,Missing payment terms
+Supplier,V10454,Missing tax number (NPWP)
+Supplier,V10458,Bank account with separators
+Supplier,V10458,Missing postal code
+Supplier,V10460,Missing postal code
+Supplier,V10461,Missing tax number (NPWP)
+Supplier,V10465,Bank account with separators
+Supplier,V10467,Postal code stored as number
+Supplier,V10469,Bank account with separators
+Supplier,V10470,Missing tax number (NPWP)
+Supplier,V10473,Missing postal code
+Supplier,V10474,Obsolete (out of scope unless open items)
+Supplier,V10475,Postal code stored as number
+Supplier,V10476,Missing bank account
+Supplier,V10477,Missing postal code
+Supplier,V10482,Name casing / whitespace
+Supplier,V10483,Missing payment terms
+Supplier,V10484,Missing postal code
+Supplier,V10486,Postal code stored as number
+Supplier,V10487,Obsolete (out of scope unless open items)
+Supplier,V10488,Missing tax number (NPWP)
+Supplier,V10491,Bank account with separators
+Supplier,V10491,Obsolete (out of scope unless open items)
+Supplier,V10493,Name casing / whitespace
+Supplier,V10494,Name casing / whitespace
+Supplier,V10501,Name casing / whitespace
+Supplier,V10502,Missing bank account
+Supplier,V10502,Missing payment terms
+Supplier,V10502,Obsolete (out of scope unless open items)
+Supplier,V10503,Missing bank account
+Supplier,V10504,Postal code stored as number
+Supplier,V10505,Bank account with separators
+Supplier,V10510,Invalid tax number length
+Supplier,V10510,Bank account with separators
+Supplier,V10511,Postal code stored as number
+Supplier,V10512,Name casing / whitespace
+Supplier,V10517,Missing bank account
+Supplier,V10518,Name casing / whitespace
+Supplier,V10518,Missing payment terms
+Supplier,V10519,Postal code stored as number
+Supplier,V10519,Obsolete (out of scope unless open items)
+Supplier,V10520,Missing payment terms
+Supplier,V10521,Invalid email
+Supplier,V10529,Missing tax number (NPWP)
+Supplier,V10529,Missing postal code
+Supplier,V10530,Name casing / whitespace
+Supplier,V10532,Missing payment terms
+Supplier,V10533,Postal code stored as number
+Supplier,V10535,Missing tax number (NPWP)
+Supplier,V10535,Obsolete (out of scope unless open items)
+Supplier,V10536,Obsolete (out of scope unless open items)
+Supplier,V10539,Bank account with separators
+Supplier,V10540,Missing tax number (NPWP)
+Supplier,V10542,Obsolete (out of scope unless open items)
+Supplier,V10543,Missing postal code
+Supplier,V10545,Missing postal code
+Supplier,V10548,Postal code stored as number
+Supplier,V10550,Bank account with separators
+Supplier,V10554,Missing postal code
+Supplier,V10558,Missing tax number (NPWP)
+Supplier,V10559,Missing tax number (NPWP)
+Supplier,V10559,Obsolete (out of scope unless open items)
+Supplier,V10562,Bank account with separators
+Supplier,V10567,Missing payment terms
+Supplier,V10568,Missing payment terms
+Supplier,V10568,Invalid email
+Supplier,V10568,Obsolete (out of scope unless open items)
+Supplier,V10571,Missing tax number (NPWP)
+Supplier,V10574,Missing payment terms
+Supplier,V10574,Obsolete (out of scope unless open items)
+Supplier,V10576,Invalid tax number length
+Supplier,V10576,Missing bank account
+Supplier,V10578,Missing payment terms
+Supplier,V10584,Postal code stored as number
+Supplier,V10584,Invalid email
+Supplier,V10590,Obsolete (out of scope unless open items)
+Supplier,V10593,Missing bank account
+Supplier,V10593,Obsolete (out of scope unless open items)
+Supplier,V10595,Missing postal code
+Supplier,V10596,Missing tax number (NPWP)
+Supplier,V10596,Postal code stored as number
+Supplier,V10600,Postal code stored as number
+Supplier,V10605,Missing postal code
+Supplier,V10605,Name casing / whitespace
+Supplier,V10608,Obsolete (out of scope unless open items)
+Supplier,V10610,Missing tax number (NPWP)
+Supplier,V10610,Name casing / whitespace
+Supplier,V10611,Postal code stored as number
+Supplier,V10611,Obsolete (out of scope unless open items)
+Supplier,V10615,Name casing / whitespace
+Supplier,V10620,Missing tax number (NPWP)
+Supplier,V10624,Name casing / whitespace
+Supplier,V10624,Obsolete (out of scope unless open items)
+Supplier,V10625,Invalid email
+Supplier,V10627,Bank account with separators
+Supplier,V10628,Obsolete (out of scope unless open items)
+Supplier,V10629,Missing postal code
+Supplier,V10631,Invalid email
+Supplier,V10633,Postal code stored as number
+Supplier,V10633,Name casing / whitespace
+Supplier,V10636,Postal code stored as number
+Supplier,V10637,Bank account with separators
+Supplier,V10637,Obsolete (out of scope unless open items)
+Supplier,V10641,Name casing / whitespace
+Supplier,V10641,Obsolete (out of scope unless open items)
+Supplier,V10642,Name casing / whitespace
+Supplier,V10645,Missing bank account
+Supplier,V10647,Bank account with separators
+Supplier,V10647,Name casing / whitespace
+Supplier,V10648,Missing tax number (NPWP)
+Supplier,V10649,Missing tax number (NPWP)
+Supplier,V10649,Missing postal code
+Supplier,V10650,Missing tax number (NPWP)
+Supplier,V10650,Missing postal code
+Supplier,V10651,Postal code stored as number
+Supplier,V10652,Obsolete (out of scope unless open items)
+Supplier,V10654,Invalid email
+Supplier,V10656,Postal code stored as number
+Supplier,V10658,Postal code stored as number
+Supplier,V10660,Missing bank account
+Supplier,V10662,Obsolete (out of scope unless open items)
+Supplier,V10663,Obsolete (out of scope unless open items)
+Supplier,V10664,Postal code stored as number
+Supplier,V10665,Bank account with separators
+Supplier,V10667,Name casing / whitespace
+Supplier,V10667,Obsolete (out of scope unless open items)
+Supplier,V10668,Invalid email
+Supplier,V10672,Name casing / whitespace
+Supplier,V10673,Missing bank account
+Supplier,V10673,Name casing / whitespace
+Supplier,V10677,Name casing / whitespace
+Supplier,V10678,Missing payment terms
+Supplier,V10679,Missing tax number (NPWP)
+Supplier,V10684,Bank account with separators
+Supplier,V10687,Missing postal code
+Supplier,V10688,Missing bank account
+Supplier,V10693,Name casing / whitespace
+Supplier,V10694,Invalid tax number length
+Supplier,V10695,Missing tax number (NPWP)
+Supplier,V10696,Missing postal code
+Supplier,V10697,Missing postal code
+Supplier,V10701,Bank account with separators
+Supplier,V10702,Missing bank account
+Supplier,V10702,Name casing / whitespace
+Supplier,V10703,Missing tax number (NPWP)
+Supplier,V10707,Postal code stored as number
+Supplier,V10708,Name casing / whitespace
+Supplier,V10710,Missing tax number (NPWP)
+Supplier,V10710,Bank account with separators
+Supplier,V10710,Name casing / whitespace
+Supplier,V10710,Obsolete (out of scope unless open items)
+Supplier,V10712,Name casing / whitespace
+Supplier,V10712,Obsolete (out of scope unless open items)
+Supplier,V10714,Missing payment terms
+Supplier,V10715,Bank account with separators
+Supplier,V10715,Postal code stored as number
+Supplier,V10716,Name casing / whitespace
+Supplier,V10717,Postal code stored as number
+Supplier,V10717,Obsolete (out of scope unless open items)
+Supplier,V10725,Bank account with separators
+Supplier,V10726,Obsolete (out of scope unless open items)
+Supplier,V10728,Missing payment terms
+Supplier,V10731,Missing bank account
+Supplier,V10732,Missing tax number (NPWP)
+Supplier,V10733,Bank account with separators
+Supplier,V10741,Name casing / whitespace
+Supplier,V10744,Name casing / whitespace
+Supplier,V10744,Obsolete (out of scope unless open items)
+Supplier,V10749,Postal code stored as number
+Supplier,V10749,Name casing / whitespace
+Supplier,V10749,Missing payment terms
+Supplier,V10750,Postal code stored as number
+Supplier,V10751,Missing tax number (NPWP)
+Supplier,V10751,Bank account with separators
+Supplier,V10752,Postal code stored as number
+Supplier,V10752,Name casing / whitespace
+Supplier,V10753,Name casing / whitespace
+Supplier,V10755,Obsolete (out of scope unless open items)
+Supplier,V10756,Missing bank account
+Supplier,V10756,Missing postal code
+Supplier,V10759,Obsolete (out of scope unless open items)
+Supplier,V10760,Missing postal code
+Supplier,V10760,Name casing / whitespace
+Supplier,V10761,Missing payment terms
+Supplier,V10762,Bank account with separators
+Supplier,V10762,Obsolete (out of scope unless open items)
+Supplier,V10766,Postal code stored as number
+Supplier,V10767,Missing payment terms
+Supplier,V10767,Obsolete (out of scope unless open items)
+Supplier,V10768,Name casing / whitespace
+Supplier,V10769,Bank account with separators
+Supplier,V10774,Missing tax number (NPWP)
+Supplier,V10776,Postal code stored as number
+Supplier,V10777,Bank account with separators
+Supplier,V10777,Postal code stored as number
+Supplier,V10779,Missing bank account
+Supplier,V10780,Obsolete (out of scope unless open items)
+Supplier,V10782,Missing payment terms
+Supplier,V10784,Postal code stored as number
+Supplier,V10786,Obsolete (out of scope unless open items)
+Supplier,V10787,Bank account with separators
+Supplier,V10787,Postal code stored as number
+Supplier,V10788,Name casing / whitespace
+Supplier,V10788,Obsolete (out of scope unless open items)
+Supplier,V10789,Obsolete (out of scope unless open items)
+Supplier,V10790,Missing bank account
+Supplier,V10791,Missing postal code
+Supplier,V10793,Missing payment terms
+Supplier,V10794,Name casing / whitespace
+Supplier,V10796,Name casing / whitespace
+Supplier,V10797,Obsolete (out of scope unless open items)
+Supplier,V10799,Postal code stored as number
+Supplier,V10800,Postal code stored as number
+Supplier,V10801,Missing bank account
+Supplier,V10805,Missing tax number (NPWP)
+Supplier,V10805,Postal code stored as number
+Supplier,V10806,Missing postal code
+Supplier,V10808,Invalid tax number length
+Supplier,V10811,Obsolete (out of scope unless open items)
+Supplier,V10813,Invalid email
+Supplier,V10815,Missing tax number (NPWP)
+Supplier,V10816,Postal code stored as number
+Supplier,V10816,Obsolete (out of scope unless open items)
+Supplier,V10817,Missing payment terms
+Supplier,V10818,Postal code stored as number
+Supplier,V10820,Name casing / whitespace
+Supplier,V10820,Obsolete (out of scope unless open items)
+Supplier,V10823,Obsolete (out of scope unless open items)
+Supplier,V10825,Missing payment terms
+Supplier,V10826,Obsolete (out of scope unless open items)
+Supplier,V10831,Missing tax number (NPWP)
+Supplier,V10831,Missing postal code
+Supplier,V10835,Missing postal code
+Supplier,V10836,Invalid email
+Supplier,V10836,Obsolete (out of scope unless open items)
+Supplier,V10838,Invalid tax number length
+Supplier,V10840,Obsolete (out of scope unless open items)
+Supplier,V10841,Missing payment terms
+Supplier,V10842,Invalid email
+Supplier,V10846,Missing bank account
+Supplier,V10851,Postal code stored as number
+Supplier,V10853,Invalid tax number length
+Supplier,V10853,Postal code stored as number
+Supplier,V10854,Bank account with separators
+Supplier,V10856,Missing payment terms
+Supplier,V10857,Missing postal code
+Supplier,V10857,Name casing / whitespace
+Supplier,V10859,Missing postal code
+Supplier,V10861,Missing bank account
+Supplier,V10862,Obsolete (out of scope unless open items)
+Supplier,V10863,Missing bank account
+Supplier,V10865,Missing payment terms
+Supplier,V10867,Missing postal code
+Supplier,V10867,Name casing / whitespace
+Supplier,V10867,Invalid email
+Supplier,V10868,Missing tax number (NPWP)
+Supplier,V10869,Missing postal code
+Supplier,V10869,Invalid email
+Supplier,V10871,Name casing / whitespace
+Supplier,V10873,Bank account with separators
+Supplier,V10874,Missing bank account
+Supplier,V10877,Missing bank account
+Supplier,V10878,Missing tax number (NPWP)
+Supplier,V10879,Missing tax number (NPWP)
+Supplier,V10881,Postal code stored as number
+Supplier,V10884,Bank account with separators
+Supplier,V10885,Missing bank account
+Supplier,V10887,Invalid email
+Supplier,V10891,Obsolete (out of scope unless open items)
+Supplier,V10892,Missing postal code
+Supplier,V10892,Name casing / whitespace
+Supplier,V10894,Missing postal code
+Supplier,V10895,Missing tax number (NPWP)
+Supplier,V10897,Name casing / whitespace
+Supplier,V10898,Postal code stored as number
+Supplier,V10898,Missing payment terms
+Supplier,V10907,Missing tax number (NPWP)
+Supplier,V10909,Obsolete (out of scope unless open items)
+Supplier,V10913,Postal code stored as number
+Supplier,V10914,Name casing / whitespace
+Supplier,V10914,Obsolete (out of scope unless open items)
+Supplier,V10916,Missing postal code
+Supplier,V10916,Name casing / whitespace
+Supplier,V10918,Missing payment terms
+Supplier,V10919,Obsolete (out of scope unless open items)
+Supplier,V10923,Postal code stored as number
+Supplier,V10925,Name casing / whitespace
+Supplier,V10926,Obsolete (out of scope unless open items)
+Supplier,V10930,Bank account with separators
+Supplier,V10936,Bank account with separators
+Supplier,V10937,Obsolete (out of scope unless open items)
+Supplier,V10938,Bank account with separators
+Supplier,V10939,Obsolete (out of scope unless open items)
+Supplier,V10943,Missing postal code
+Supplier,V10943,Name casing / whitespace
+Supplier,V10943,Obsolete (out of scope unless open items)
+Supplier,V10944,Obsolete (out of scope unless open items)
+Supplier,V10945,Postal code stored as number
+Supplier,V10952,Invalid tax number length
+Supplier,V10955,Obsolete (out of scope unless open items)
+Supplier,V10957,Obsolete (out of scope unless open items)
+Supplier,V10962,Bank account with separators
+Supplier,V10965,Missing bank account
+Supplier,V10967,Obsolete (out of scope unless open items)
+Supplier,V10968,Missing tax number (NPWP)
+Supplier,V10970,Missing bank account
+Supplier,V10976,Bank account with separators
+Supplier,V10978,Invalid email
+Supplier,V10980,Missing tax number (NPWP)
+Supplier,V10981,Missing postal code
+Supplier,V10981,Obsolete (out of scope unless open items)
+Supplier,V10983,Postal code stored as number
+Supplier,V10984,Missing tax number (NPWP)
+Supplier,V10984,Name casing / whitespace
+Supplier,V10985,Invalid email
+Supplier,V10985,Obsolete (out of scope unless open items)
+Supplier,V10988,Missing postal code
+Supplier,V10991,Postal code stored as number
+Supplier,V10991,Obsolete (out of scope unless open items)
+Supplier,V10992,Missing bank account
+Supplier,V10992,Invalid email
+Supplier,V10993,Obsolete (out of scope unless open items)
+Supplier,V10994,Name casing / whitespace
+Supplier,V10995,Bank account with separators
+Supplier,V10995,Postal code stored as number
+Supplier,V10996,Obsolete (out of scope unless open items)
+Supplier,V11001,Bank account with separators
+Supplier,V11003,Name casing / whitespace
+Supplier,V11006,Missing tax number (NPWP)
+Supplier,V11008,Missing postal code
+Supplier,V11008,Obsolete (out of scope unless open items)
+Supplier,V11011,Invalid email
+Supplier,V11011,Obsolete (out of scope unless open items)
+Supplier,V11012,Bank account with separators
+Supplier,V11012,Invalid email
+Supplier,V11014,Bank account with separators
+Supplier,V11015,Invalid email
+Supplier,V11016,Obsolete (out of scope unless open items)
+Supplier,V11017,Missing payment terms
+Supplier,V11019,Missing tax number (NPWP)
+Supplier,V11019,Name casing / whitespace
+Supplier,V11020,Missing postal code
+Supplier,V11023,Bank account with separators
+Supplier,V11023,Missing payment terms
+Supplier,V11024,Obsolete (out of scope unless open items)
+Supplier,V11026,Name casing / whitespace
+Supplier,V11027,Bank account with separators
+Supplier,V11030,Postal code stored as number
+Supplier,V11030,Name casing / whitespace
+Supplier,V11034,Missing postal code
+Supplier,V11034,Obsolete (out of scope unless open items)
+Supplier,V11035,Name casing / whitespace
+Supplier,V11035,Obsolete (out of scope unless open items)
+Supplier,V11036,Missing payment terms
+Supplier,V11037,Obsolete (out of scope unless open items)
+Supplier,V11039,Invalid email
+Supplier,V11041,Postal code stored as number
+Supplier,V11042,Missing postal code
+Supplier,V11043,Bank account with separators
+Supplier,V11044,Invalid tax number length
+Supplier,V11044,Missing payment terms
+Supplier,V11045,Obsolete (out of scope unless open items)
+Supplier,V11047,Name casing / whitespace
+Supplier,V11048,Missing postal code
+Supplier,V11049,Missing bank account
+Supplier,V11050,Missing bank account
+Supplier,V11054,Missing bank account
+Supplier,V11055,Obsolete (out of scope unless open items)
+Supplier,V11058,Bank account with separators
+Supplier,V11059,Invalid email
+Supplier,V11064,Obsolete (out of scope unless open items)
+Supplier,V11066,Name casing / whitespace
+Supplier,V11066,Obsolete (out of scope unless open items)
+Supplier,V11067,Name casing / whitespace
+Supplier,V11069,Missing bank account
+Supplier,V11069,Missing postal code
+Supplier,V11070,Bank account with separators
+Supplier,V11072,Missing payment terms
+Supplier,V11073,Obsolete (out of scope unless open items)
+Supplier,V11075,Missing bank account
+Supplier,V11077,Name casing / whitespace
+Supplier,V11077,Missing payment terms
+Supplier,V11078,Missing payment terms
+Supplier,V11078,Obsolete (out of scope unless open items)
+Supplier,V11080,Postal code stored as number
+Supplier,V11084,Invalid email
+Supplier,V11086,Missing bank account
+Supplier,V11086,Obsolete (out of scope unless open items)
+Supplier,V11091,Obsolete (out of scope unless open items)
+Supplier,V11094,Missing tax number (NPWP)
+Supplier,V11095,Missing payment terms
+Supplier,V11096,Missing payment terms
+Supplier,V11098,Invalid tax number length
+Supplier,V11099,Invalid tax number length
+Supplier,V11099,Obsolete (out of scope unless open items)
+Supplier,V11100,Invalid email
+Supplier,V11101,Name casing / whitespace
+Supplier,V11101,Missing payment terms
+Supplier,V11106,Missing payment terms
+Supplier,V11106,Obsolete (out of scope unless open items)
+Supplier,V11107,Obsolete (out of scope unless open items)
+Supplier,V11111,Invalid tax number length
+Supplier,V11111,Missing payment terms
+Supplier,V11112,Invalid email
+Supplier,V11113,Missing tax number (NPWP)
+Supplier,V11113,Obsolete (out of scope unless open items)
+Supplier,V11114,Name casing / whitespace
+Supplier,V11116,Obsolete (out of scope unless open items)
+Supplier,V11119,Bank account with separators
+Supplier,V11120,Invalid email
+Supplier,V11127,Missing tax number (NPWP)
+Supplier,V11127,Name casing / whitespace
+Supplier,V11132,Missing payment terms
+Supplier,V11134,Obsolete (out of scope unless open items)
+Supplier,V11136,Missing bank account
+Supplier,V11138,Name casing / whitespace
+Supplier,V11139,Obsolete (out of scope unless open items)
+Supplier,V11142,Missing payment terms
+Supplier,V11144,Missing bank account
+Supplier,V11144,Missing postal code
+Supplier,V11145,Bank account with separators
+Supplier,V11152,Missing payment terms
+Supplier,V11152,Obsolete (out of scope unless open items)
+Supplier,V11153,Missing bank account
+Supplier,V11155,Bank account with separators
+Supplier,V11156,Missing postal code
+Supplier,V11156,Invalid email
+Supplier,V11162,Missing tax number (NPWP)
+Supplier,V11162,Missing bank account
+Supplier,V11163,Bank account with separators
+Supplier,V11163,Invalid email
+Supplier,V11166,Name casing / whitespace
+Supplier,V11169,Bank account with separators
+Supplier,V11171,Obsolete (out of scope unless open items)
+Supplier,V11172,Missing bank account
+Supplier,V11181,Missing tax number (NPWP)
+Supplier,V11181,Obsolete (out of scope unless open items)
+Supplier,V11182,Bank account with separators
+Supplier,V11187,Missing postal code
+Supplier,V11190,Missing payment terms
+Supplier,V11193,Postal code stored as number
+Supplier,V11194,Missing bank account
+Supplier,V11199,Bank account with separators
+Supplier,V11199,Invalid email
+Supplier,V11200,Postal code stored as number
+Supplier,V11201,Missing payment terms
+Supplier,V11203,Missing bank account
+Supplier,V11203,Invalid email
+Supplier,V11204,Missing bank account
+Supplier,V11205,Postal code stored as number
+Supplier,V11207,Bank account with separators
+Supplier,V11207,Name casing / whitespace
+Supplier,V11208,Obsolete (out of scope unless open items)
+Supplier,V11209,Missing postal code
+Supplier,V11211,Missing payment terms
+Supplier,V11212,Missing payment terms
+Supplier,V11214,Obsolete (out of scope unless open items)
+Supplier,V11219,Invalid tax number length
+Supplier,V11222,Bank account with separators
+Supplier,V11225,Missing payment terms
+Supplier,V11229,Missing payment terms
+Supplier,V11229,Obsolete (out of scope unless open items)
+Supplier,V11233,Missing payment terms
+Supplier,V11234,Missing bank account
+Supplier,V11234,Obsolete (out of scope unless open items)
+Supplier,V11235,Obsolete (out of scope unless open items)
+Supplier,V11236,Obsolete (out of scope unless open items)
+Supplier,V11239,Bank account with separators
+Supplier,V11241,Name casing / whitespace
+Supplier,V11245,Missing payment terms
+Supplier,V11246,Name casing / whitespace
+Supplier,V11247,Bank account with separators
+Supplier,V11248,Postal code stored as number
+Supplier,V11249,Missing bank account
+Supplier,V11249,Name casing / whitespace
+Supplier,V11259,Missing bank account
+Supplier,V11261,Bank account with separators
+Supplier,V11261,Name casing / whitespace
+Supplier,V11266,Obsolete (out of scope unless open items)
+Supplier,V11273,Obsolete (out of scope unless open items)
+Supplier,V11275,Missing bank account
+Supplier,V11275,Invalid email
+Supplier,V11277,Bank account with separators
+Supplier,V11277,Name casing / whitespace
+Supplier,V11277,Obsolete (out of scope unless open items)
+Supplier,V11282,Missing postal code
+Supplier,V11283,Missing postal code
+Supplier,V11285,Missing tax number (NPWP)
+Supplier,V11286,Invalid email
+Supplier,V11288,Invalid email
+Supplier,V11289,Name casing / whitespace
+Supplier,V11294,Missing tax number (NPWP)
+Supplier,V11294,Missing bank account
+Supplier,V11296,Obsolete (out of scope unless open items)
+Supplier,V11297,Missing bank account
+Supplier,V11298,Invalid email
+Supplier,V11300,Obsolete (out of scope unless open items)
+Supplier,V11302,Obsolete (out of scope unless open items)
+Supplier,V11303,Name casing / whitespace
+Supplier,V11304,Invalid tax number length
+Supplier,V11304,Name casing / whitespace
+Supplier,V11306,Obsolete (out of scope unless open items)
+Supplier,V11307,Obsolete (out of scope unless open items)
+Supplier,V11308,Bank account with separators
+Supplier,V11311,Missing bank account
+Supplier,V11312,Postal code stored as number
+Supplier,V11313,Missing tax number (NPWP)
+Supplier,V11316,Obsolete (out of scope unless open items)
+Supplier,V11317,Name casing / whitespace
+Supplier,V90000,Duplicate of V10613
+Supplier,V90001,Duplicate of V11258
+Supplier,V90002,Duplicate of V10691
+Supplier,V90003,Duplicate of V11075
+Supplier,V90004,Duplicate of V11257
+Supplier,V90005,Duplicate of V10331
+Supplier,V90006,Duplicate of V11018
+Supplier,V90007,Duplicate of V10997
+Supplier,V90008,Duplicate of V10190
+Supplier,V90009,Duplicate of V10757
+Supplier,V90010,Duplicate of V10311
+Supplier,V90011,Duplicate of V10124
+Supplier,V90012,Duplicate of V10081
+Supplier,V90013,Duplicate of V10596
+Supplier,V90014,Duplicate of V11132
+Supplier,V90015,Duplicate of V11268
+Supplier,V90016,Duplicate of V10621
+Supplier,V90017,Duplicate of V10431
+Supplier,V90018,Duplicate of V10140
+Supplier,V90019,Duplicate of V10126
+Supplier,V90020,Duplicate of V11047
+Supplier,V90021,Duplicate of V10952
+Supplier,V90022,Duplicate of V10106
+Supplier,V90023,Duplicate of V10623
+Supplier,V90024,Duplicate of V10654
+Supplier,V90025,Duplicate of V11151
+Supplier,V90026,Duplicate of V11067
+Supplier,V90027,Duplicate of V11195
+Supplier,V90028,Duplicate of V11286
+Supplier,V90029,Duplicate of V11012
+Supplier,V90030,Duplicate of V10976
+Supplier,V90031,Duplicate of V10262
+Supplier,V90032,Duplicate of V10995
+Supplier,V90033,Duplicate of V10489
+Supplier,V90034,Duplicate of V11233
+Supplier,V90035,Duplicate of V10506
+Supplier,V90036,Duplicate of V10956
+Supplier,V90037,Duplicate of V10077
+Supplier,V90038,Duplicate of V11095
+Supplier,V90039,Duplicate of V10280
+Supplier,V90040,Duplicate of V10493
+Supplier,V90041,Duplicate of V10335
+Supplier,V90042,Duplicate of V11137
+Supplier,V90043,Duplicate of V10696
+Supplier,V90044,Duplicate of V10834
+Supplier,V90045,Duplicate of V10570
+Supplier,V90046,Duplicate of V11301
+Supplier,V90047,Duplicate of V11154
+Supplier,V90048,Duplicate of V10517
+Supplier,V90049,Duplicate of V10314
+Supplier,V90050,Duplicate of V10268
+Supplier,V90051,Duplicate of V10510
+Supplier,V90052,Duplicate of V10162
+Supplier,V90053,Duplicate of V10790
+Supplier,V90054,Duplicate of V11243
+Supplier,V90055,Duplicate of V10548
+Supplier,V90056,Duplicate of V11046
+Supplier,V90057,Duplicate of V10289
+Supplier,V90058,Duplicate of V10148
+Supplier,V90059,Duplicate of V10853
+Supplier,V90060,Duplicate of V10854
+Supplier,V90061,Duplicate of V10805
+Supplier,V90062,Duplicate of V11088
+Supplier,V90063,Duplicate of V10924
+Supplier,V90064,Duplicate of V10707
+Supplier,V90065,Duplicate of V10888
+Supplier,V90066,Duplicate of V10118
+Supplier,V90067,Duplicate of V10625
+Supplier,V90068,Duplicate of V10384
+Supplier,V90069,Duplicate of V11065
+Supplier,V90070,Duplicate of V10260
+Supplier,V90071,Duplicate of V11262
+Supplier,V90072,Duplicate of V10492
+Supplier,V90073,Duplicate of V10009
+Supplier,V90074,Duplicate of V10541
+Supplier,V90075,Duplicate of V10612
+Supplier,V90076,Duplicate of V10170
+Supplier,V90077,Duplicate of V11126
+Supplier,V90078,Duplicate of V10048
+Supplier,V90079,Duplicate of V10089
+Supplier,V90080,Duplicate of V10555
+Supplier,V90081,Duplicate of V10171
+Supplier,V90082,Duplicate of V10978
+Supplier,V90083,Duplicate of V10177
+Supplier,V90084,Duplicate of V10928
+Supplier,V90085,Duplicate of V10936
+Supplier,V90086,Duplicate of V11213
+Supplier,V90087,Duplicate of V10776
+Supplier,V90088,Duplicate of V11122
+Supplier,V90089,Duplicate of V10507
+Supplier,V90090,Duplicate of V10270
+Supplier,V90091,Duplicate of V10463
+Supplier,V90092,Duplicate of V10366
+Supplier,V90093,Duplicate of V11240
+AP open item,290004807,Zero amount
+AP open item,190001625,Zero amount
+AP open item,190000519,Zero amount
+AP open item,290005955,Zero amount
+AP open item,190002167,Zero amount
+AP open item,190003216,Zero amount
+AP open item,290003526,Zero amount
+AP open item,190000630,Zero amount
+AP open item,190003126,Zero amount
+AP open item,190001368,Zero amount
+AP open item,190000648,Zero amount
+AP open item,190000191,Zero amount
+AP open item,190005763,Zero amount
+AP open item,190005765,Zero amount
+AP open item,290005657,Zero amount
+AP open item,190002896,Zero amount
+AP open item,290001614,Zero amount
+AP open item,190005884,Zero amount
+AP open item,290003297,Zero amount
+AP open item,190000734,Zero amount
+AP open item,290000408,Zero amount
+AP open item,190005212,Zero amount
+AP open item,190002370,Zero amount
+AP open item,190002954,Zero amount
+AP open item,190002063,Zero amount
+AP open item,190000006,Non-standard currency code
+AP open item,190000008,Amount in Indonesian number format
+AP open item,190000013,Amount in Indonesian number format
+AP open item,190000020,Non-standard currency code
+AP open item,190000021,Amount in Indonesian number format
+AP open item,190000028,Non-standard currency code
+AP open item,190000046,Amount in Indonesian number format
+AP open item,290000060,Non-standard currency code
+AP open item,190000062,Amount in Indonesian number format
+AP open item,190000068,Amount in Indonesian number format
+AP open item,190000108,Amount in Indonesian number format
+AP open item,290000110,Amount in Indonesian number format
+AP open item,190000111,Non-standard currency code
+AP open item,190000116,Amount in Indonesian number format
+AP open item,190000145,Amount in Indonesian number format
+AP open item,190000154,Non-standard currency code
+AP open item,290000167,Amount in Indonesian number format
+AP open item,190000173,Amount in Indonesian number format
+AP open item,190000186,Amount in Indonesian number format
+AP open item,190000203,Non-standard currency code
+AP open item,290000212,Amount in Indonesian number format
+AP open item,190000233,Amount in Indonesian number format
+AP open item,190000254,Amount in Indonesian number format
+AP open item,290000267,Amount in Indonesian number format
+AP open item,190000275,Amount in Indonesian number format
+AP open item,190000276,Non-standard currency code
+AP open item,190000280,Amount in Indonesian number format
+AP open item,190000287,Amount in Indonesian number format
+AP open item,190000287,Non-standard currency code
+AP open item,190000293,Amount in Indonesian number format
+AP open item,190000301,Amount in Indonesian number format
+AP open item,190000305,Amount in Indonesian number format
+AP open item,290000329,Non-standard currency code
+AP open item,190000337,Amount in Indonesian number format
+AP open item,190000339,Non-standard currency code
+AP open item,290000341,Amount in Indonesian number format
+AP open item,290000341,Non-standard currency code
+AP open item,190000356,Amount in Indonesian number format
+AP open item,190000359,Amount in Indonesian number format
+AP open item,190000362,Amount in Indonesian number format
+AP open item,190000368,Amount in Indonesian number format
+AP open item,290000371,Non-standard currency code
+AP open item,290000379,Non-standard currency code
+AP open item,190000393,Amount in Indonesian number format
+AP open item,190000418,Amount in Indonesian number format
+AP open item,190000430,Amount in Indonesian number format
+AP open item,190000430,Non-standard currency code
+AP open item,190000431,Non-standard currency code
+AP open item,190000432,Amount in Indonesian number format
+AP open item,290000448,Non-standard currency code
+AP open item,190000452,Amount in Indonesian number format
+AP open item,190000459,Non-standard currency code
+AP open item,190000467,Amount in Indonesian number format
+AP open item,190000473,Non-standard currency code
+AP open item,290000497,Non-standard currency code
+AP open item,290000513,Amount in Indonesian number format
+AP open item,290000513,Non-standard currency code
+AP open item,290000520,Non-standard currency code
+AP open item,190000522,Amount in Indonesian number format
+AP open item,190000547,Amount in Indonesian number format
+AP open item,190000556,Amount in Indonesian number format
+AP open item,190000557,Non-standard currency code
+AP open item,190000561,Non-standard currency code
+AP open item,290000563,Non-standard currency code
+AP open item,290000564,Amount in Indonesian number format
+AP open item,190000584,Amount in Indonesian number format
+AP open item,190000586,Amount in Indonesian number format
+AP open item,290000595,Amount in Indonesian number format
+AP open item,190000603,Amount in Indonesian number format
+AP open item,190000607,Non-standard currency code
+AP open item,190000618,Amount in Indonesian number format
+AP open item,190000644,Non-standard currency code
+AP open item,290000645,Amount in Indonesian number format
+AP open item,190000646,Amount in Indonesian number format
+AP open item,190000660,Non-standard currency code
+AP open item,190000665,Amount in Indonesian number format
+AP open item,190000710,Amount in Indonesian number format
+AP open item,190000734,Non-standard currency code
+AP open item,190000753,Non-standard currency code
+AP open item,190000756,Amount in Indonesian number format
+AP open item,190000779,Non-standard currency code
+AP open item,190000784,Amount in Indonesian number format
+AP open item,290000787,Amount in Indonesian number format
+AP open item,290000825,Amount in Indonesian number format
+AP open item,190000829,Amount in Indonesian number format
+AP open item,190000846,Amount in Indonesian number format
+AP open item,190000855,Amount in Indonesian number format
+AP open item,190000859,Amount in Indonesian number format
+AP open item,290000872,Amount in Indonesian number format
+AP open item,190000877,Amount in Indonesian number format
+AP open item,290000898,Amount in Indonesian number format
+AP open item,190000900,Amount in Indonesian number format
+AP open item,190000905,Non-standard currency code
+AP open item,190000913,Amount in Indonesian number format
+AP open item,290000914,Amount in Indonesian number format
+AP open item,190000922,Amount in Indonesian number format
+AP open item,190000924,Amount in Indonesian number format
+AP open item,190000929,Amount in Indonesian number format
+AP open item,190000933,Amount in Indonesian number format
+AP open item,190000935,Amount in Indonesian number format
+AP open item,190000937,Amount in Indonesian number format
+AP open item,190000938,Non-standard currency code
+AP open item,290000945,Non-standard currency code
+AP open item,190000980,Amount in Indonesian number format
+AP open item,190000992,Amount in Indonesian number format
+AP open item,190001001,Amount in Indonesian number format
+AP open item,290001002,Amount in Indonesian number format
+AP open item,190001009,Amount in Indonesian number format
+AP open item,190001024,Amount in Indonesian number format
+AP open item,190001037,Non-standard currency code
+AP open item,190001039,Amount in Indonesian number format
+AP open item,290001048,Amount in Indonesian number format
+AP open item,190001049,Amount in Indonesian number format
+AP open item,190001055,Amount in Indonesian number format
+AP open item,290001067,Amount in Indonesian number format
+AP open item,190001068,Non-standard currency code
+AP open item,290001085,Non-standard currency code
+AP open item,290001091,Non-standard currency code
+AP open item,190001092,Non-standard currency code
+AP open item,290001106,Amount in Indonesian number format
+AP open item,190001112,Non-standard currency code
+AP open item,190001128,Amount in Indonesian number format
+AP open item,190001134,Amount in Indonesian number format
+AP open item,290001137,Amount in Indonesian number format
+AP open item,290001138,Amount in Indonesian number format
+AP open item,190001157,Amount in Indonesian number format
+AP open item,290001159,Non-standard currency code
+AP open item,190001171,Amount in Indonesian number format
+AP open item,190001173,Amount in Indonesian number format
+AP open item,190001195,Amount in Indonesian number format
+AP open item,190001196,Amount in Indonesian number format
+AP open item,290001204,Amount in Indonesian number format
+AP open item,290001213,Amount in Indonesian number format
+AP open item,190001215,Non-standard currency code
+AP open item,190001219,Amount in Indonesian number format
+AP open item,190001220,Amount in Indonesian number format
+AP open item,190001225,Non-standard currency code
+AP open item,290001230,Non-standard currency code
+AP open item,190001235,Amount in Indonesian number format
+AP open item,290001256,Non-standard currency code
+AP open item,190001261,Non-standard currency code
+AP open item,290001265,Non-standard currency code
+AP open item,290001268,Amount in Indonesian number format
+AP open item,190001269,Non-standard currency code
+AP open item,190001278,Amount in Indonesian number format
+AP open item,290001281,Amount in Indonesian number format
+AP open item,190001287,Amount in Indonesian number format
+AP open item,190001292,Amount in Indonesian number format
+AP open item,190001297,Amount in Indonesian number format
+AP open item,190001302,Non-standard currency code
+AP open item,190001304,Amount in Indonesian number format
+AP open item,190001342,Amount in Indonesian number format
+AP open item,190001350,Amount in Indonesian number format
+AP open item,190001352,Amount in Indonesian number format
+AP open item,190001353,Amount in Indonesian number format
+AP open item,190001359,Amount in Indonesian number format
+AP open item,190001359,Non-standard currency code
+AP open item,190001361,Non-standard currency code
+AP open item,290001366,Non-standard currency code
+AP open item,190001372,Amount in Indonesian number format
+AP open item,290001384,Non-standard currency code
+AP open item,190001393,Amount in Indonesian number format
+AP open item,190001398,Non-standard currency code
+AP open item,190001402,Amount in Indonesian number format
+AP open item,190001411,Non-standard currency code
+AP open item,190001419,Amount in Indonesian number format
+AP open item,190001420,Amount in Indonesian number format
+AP open item,190001429,Non-standard currency code
+AP open item,190001448,Non-standard currency code
+AP open item,190001453,Amount in Indonesian number format
+AP open item,190001486,Non-standard currency code
+AP open item,190001508,Amount in Indonesian number format
+AP open item,190001518,Amount in Indonesian number format
+AP open item,190001553,Amount in Indonesian number format
+AP open item,290001574,Amount in Indonesian number format
+AP open item,190001584,Amount in Indonesian number format
+AP open item,190001597,Amount in Indonesian number format
+AP open item,190001602,Amount in Indonesian number format
+AP open item,290001605,Amount in Indonesian number format
+AP open item,290001609,Amount in Indonesian number format
+AP open item,190001611,Amount in Indonesian number format
+AP open item,190001624,Amount in Indonesian number format
+AP open item,190001640,Amount in Indonesian number format
+AP open item,190001644,Amount in Indonesian number format
+AP open item,190001656,Non-standard currency code
+AP open item,190001672,Amount in Indonesian number format
+AP open item,190001672,Non-standard currency code
+AP open item,190001673,Non-standard currency code
+AP open item,190001689,Non-standard currency code
+AP open item,190001699,Non-standard currency code
+AP open item,290001710,Amount in Indonesian number format
+AP open item,190001713,Amount in Indonesian number format
+AP open item,190001741,Non-standard currency code
+AP open item,290001753,Non-standard currency code
+AP open item,190001755,Amount in Indonesian number format
+AP open item,190001755,Non-standard currency code
+AP open item,290001762,Amount in Indonesian number format
+AP open item,290001768,Amount in Indonesian number format
+AP open item,190001802,Amount in Indonesian number format
+AP open item,190001821,Amount in Indonesian number format
+AP open item,290001850,Amount in Indonesian number format
+AP open item,290001860,Non-standard currency code
+AP open item,190001867,Non-standard currency code
+AP open item,190001869,Non-standard currency code
+AP open item,190001921,Non-standard currency code
+AP open item,290001928,Amount in Indonesian number format
+AP open item,290001931,Amount in Indonesian number format
+AP open item,190001933,Amount in Indonesian number format
+AP open item,190001951,Amount in Indonesian number format
+AP open item,190001969,Non-standard currency code
+AP open item,190001973,Amount in Indonesian number format
+AP open item,290001990,Amount in Indonesian number format
+AP open item,290002001,Non-standard currency code
+AP open item,290002006,Amount in Indonesian number format
+AP open item,190002007,Amount in Indonesian number format
+AP open item,290002009,Non-standard currency code
+AP open item,190002033,Non-standard currency code
+AP open item,190002034,Amount in Indonesian number format
+AP open item,190002053,Amount in Indonesian number format
+AP open item,190002064,Amount in Indonesian number format
+AP open item,190002068,Amount in Indonesian number format
+AP open item,290002070,Non-standard currency code
+AP open item,190002075,Amount in Indonesian number format
+AP open item,190002082,Amount in Indonesian number format
+AP open item,290002084,Non-standard currency code
+AP open item,190002089,Non-standard currency code
+AP open item,190002091,Non-standard currency code
+AP open item,290002098,Non-standard currency code
+AP open item,190002131,Non-standard currency code
+AP open item,190002133,Non-standard currency code
+AP open item,190002145,Amount in Indonesian number format
+AP open item,190002147,Non-standard currency code
+AP open item,190002153,Non-standard currency code
+AP open item,190002178,Amount in Indonesian number format
+AP open item,190002183,Amount in Indonesian number format
+AP open item,290002210,Amount in Indonesian number format
+AP open item,190002220,Amount in Indonesian number format
+AP open item,190002253,Amount in Indonesian number format
+AP open item,190002259,Amount in Indonesian number format
+AP open item,190002262,Non-standard currency code
+AP open item,190002268,Non-standard currency code
+AP open item,190002280,Non-standard currency code
+AP open item,290002283,Non-standard currency code
+AP open item,290002297,Non-standard currency code
+AP open item,190002301,Amount in Indonesian number format
+AP open item,190002302,Amount in Indonesian number format
+AP open item,190002318,Amount in Indonesian number format
+AP open item,290002323,Amount in Indonesian number format
+AP open item,190002324,Non-standard currency code
+AP open item,290002331,Non-standard currency code
+AP open item,190002336,Amount in Indonesian number format
+AP open item,190002340,Amount in Indonesian number format
+AP open item,190002373,Non-standard currency code
+AP open item,190002385,Amount in Indonesian number format
+AP open item,290002386,Amount in Indonesian number format
+AP open item,190002389,Amount in Indonesian number format
+AP open item,290002396,Amount in Indonesian number format
+AP open item,190002398,Amount in Indonesian number format
+AP open item,190002404,Amount in Indonesian number format
+AP open item,290002406,Non-standard currency code
+AP open item,190002413,Amount in Indonesian number format
+AP open item,290002422,Amount in Indonesian number format
+AP open item,290002427,Amount in Indonesian number format
+AP open item,190002439,Amount in Indonesian number format
+AP open item,290002449,Non-standard currency code
+AP open item,290002450,Non-standard currency code
+AP open item,190002468,Non-standard currency code
+AP open item,190002482,Amount in Indonesian number format
+AP open item,190002486,Non-standard currency code
+AP open item,290002503,Amount in Indonesian number format
+AP open item,190002509,Amount in Indonesian number format
+AP open item,190002518,Amount in Indonesian number format
+AP open item,190002522,Amount in Indonesian number format
+AP open item,190002524,Non-standard currency code
+AP open item,290002547,Amount in Indonesian number format
+AP open item,190002551,Amount in Indonesian number format
+AP open item,190002561,Non-standard currency code
+AP open item,190002563,Non-standard currency code
+AP open item,190002565,Non-standard currency code
+AP open item,190002568,Non-standard currency code
+AP open item,190002571,Amount in Indonesian number format
+AP open item,290002594,Amount in Indonesian number format
+AP open item,290002594,Non-standard currency code
+AP open item,290002609,Amount in Indonesian number format
+AP open item,190002614,Amount in Indonesian number format
+AP open item,190002626,Non-standard currency code
+AP open item,290002632,Non-standard currency code
+AP open item,190002659,Amount in Indonesian number format
+AP open item,190002664,Amount in Indonesian number format
+AP open item,190002668,Amount in Indonesian number format
+AP open item,190002674,Amount in Indonesian number format
+AP open item,190002686,Amount in Indonesian number format
+AP open item,190002691,Amount in Indonesian number format
+AP open item,190002700,Amount in Indonesian number format
+AP open item,190002700,Non-standard currency code
+AP open item,190002714,Non-standard currency code
+AP open item,290002745,Amount in Indonesian number format
+AP open item,190002750,Amount in Indonesian number format
+AP open item,290002785,Amount in Indonesian number format
+AP open item,190002788,Non-standard currency code
+AP open item,190002790,Amount in Indonesian number format
+AP open item,190002797,Amount in Indonesian number format
+AP open item,190002802,Amount in Indonesian number format
+AP open item,190002808,Amount in Indonesian number format
+AP open item,190002810,Non-standard currency code
+AP open item,190002812,Amount in Indonesian number format
+AP open item,190002836,Amount in Indonesian number format
+AP open item,190002848,Non-standard currency code
+AP open item,190002857,Non-standard currency code
+AP open item,290002859,Non-standard currency code
+AP open item,290002863,Amount in Indonesian number format
+AP open item,190002877,Amount in Indonesian number format
+AP open item,190002907,Amount in Indonesian number format
+AP open item,290002918,Amount in Indonesian number format
+AP open item,190002919,Non-standard currency code
+AP open item,190002929,Non-standard currency code
+AP open item,290002933,Amount in Indonesian number format
+AP open item,190002934,Non-standard currency code
+AP open item,190002949,Amount in Indonesian number format
+AP open item,190002952,Amount in Indonesian number format
+AP open item,290002959,Amount in Indonesian number format
+AP open item,190002971,Amount in Indonesian number format
+AP open item,190002980,Amount in Indonesian number format
+AP open item,290002981,Non-standard currency code
+AP open item,290002987,Amount in Indonesian number format
+AP open item,190002995,Non-standard currency code
+AP open item,190002998,Amount in Indonesian number format
+AP open item,190003001,Amount in Indonesian number format
+AP open item,190003002,Amount in Indonesian number format
+AP open item,190003006,Amount in Indonesian number format
+AP open item,190003018,Non-standard currency code
+AP open item,190003023,Non-standard currency code
+AP open item,190003046,Amount in Indonesian number format
+AP open item,190003053,Amount in Indonesian number format
+AP open item,190003054,Amount in Indonesian number format
+AP open item,290003065,Amount in Indonesian number format
+AP open item,190003083,Non-standard currency code
+AP open item,190003085,Amount in Indonesian number format
+AP open item,290003092,Amount in Indonesian number format
+AP open item,290003092,Non-standard currency code
+AP open item,190003118,Non-standard currency code
+AP open item,190003121,Non-standard currency code
+AP open item,190003124,Amount in Indonesian number format
+AP open item,190003133,Amount in Indonesian number format
+AP open item,190003151,Amount in Indonesian number format
+AP open item,190003155,Amount in Indonesian number format
+AP open item,190003158,Amount in Indonesian number format
+AP open item,290003159,Amount in Indonesian number format
+AP open item,290003165,Amount in Indonesian number format
+AP open item,190003176,Amount in Indonesian number format
+AP open item,190003180,Amount in Indonesian number format
+AP open item,290003184,Non-standard currency code
+AP open item,290003192,Amount in Indonesian number format
+AP open item,290003207,Amount in Indonesian number format
+AP open item,190003219,Amount in Indonesian number format
+AP open item,190003226,Amount in Indonesian number format
+AP open item,290003227,Amount in Indonesian number format
+AP open item,190003228,Amount in Indonesian number format
+AP open item,290003230,Non-standard currency code
+AP open item,190003232,Non-standard currency code
+AP open item,190003246,Amount in Indonesian number format
+AP open item,190003251,Amount in Indonesian number format
+AP open item,190003253,Amount in Indonesian number format
+AP open item,190003253,Non-standard currency code
+AP open item,190003257,Amount in Indonesian number format
+AP open item,190003258,Amount in Indonesian number format
+AP open item,290003271,Amount in Indonesian number format
+AP open item,190003283,Non-standard currency code
+AP open item,290003287,Amount in Indonesian number format
+AP open item,190003294,Amount in Indonesian number format
+AP open item,190003296,Amount in Indonesian number format
+AP open item,190003305,Amount in Indonesian number format
+AP open item,190003320,Amount in Indonesian number format
+AP open item,190003331,Amount in Indonesian number format
+AP open item,190003347,Non-standard currency code
+AP open item,190003376,Amount in Indonesian number format
+AP open item,190003379,Amount in Indonesian number format
+AP open item,190003383,Amount in Indonesian number format
+AP open item,290003391,Amount in Indonesian number format
+AP open item,190003400,Amount in Indonesian number format
+AP open item,190003416,Amount in Indonesian number format
+AP open item,190003420,Non-standard currency code
+AP open item,290003424,Amount in Indonesian number format
+AP open item,190003429,Amount in Indonesian number format
+AP open item,190003447,Non-standard currency code
+AP open item,290003449,Non-standard currency code
+AP open item,190003473,Amount in Indonesian number format
+AP open item,190003480,Amount in Indonesian number format
+AP open item,190003499,Non-standard currency code
+AP open item,190003516,Amount in Indonesian number format
+AP open item,190003517,Non-standard currency code
+AP open item,190003518,Amount in Indonesian number format
+AP open item,190003524,Amount in Indonesian number format
+AP open item,290003525,Amount in Indonesian number format
+AP open item,190003535,Non-standard currency code
+AP open item,190003546,Non-standard currency code
+AP open item,190003556,Amount in Indonesian number format
+AP open item,190003557,Non-standard currency code
+AP open item,290003560,Non-standard currency code
+AP open item,290003565,Amount in Indonesian number format
+AP open item,290003565,Non-standard currency code
+AP open item,190003567,Amount in Indonesian number format
+AP open item,190003569,Amount in Indonesian number format
+AP open item,190003574,Amount in Indonesian number format
+AP open item,290003576,Amount in Indonesian number format
+AP open item,190003577,Amount in Indonesian number format
+AP open item,190003582,Amount in Indonesian number format
+AP open item,290003591,Non-standard currency code
+AP open item,190003594,Amount in Indonesian number format
+AP open item,190003597,Amount in Indonesian number format
+AP open item,190003599,Amount in Indonesian number format
+AP open item,190003603,Non-standard currency code
+AP open item,290003605,Amount in Indonesian number format
+AP open item,290003615,Amount in Indonesian number format
+AP open item,290003619,Amount in Indonesian number format
+AP open item,190003634,Amount in Indonesian number format
+AP open item,290003636,Amount in Indonesian number format
+AP open item,290003647,Amount in Indonesian number format
+AP open item,290003650,Non-standard currency code
+AP open item,290003664,Amount in Indonesian number format
+AP open item,190003668,Amount in Indonesian number format
+AP open item,190003670,Non-standard currency code
+AP open item,190003697,Non-standard currency code
+AP open item,190003712,Non-standard currency code
+AP open item,290003729,Non-standard currency code
+AP open item,290003734,Amount in Indonesian number format
+AP open item,190003737,Amount in Indonesian number format
+AP open item,190003750,Amount in Indonesian number format
+AP open item,190003750,Non-standard currency code
+AP open item,190003768,Amount in Indonesian number format
+AP open item,190003771,Amount in Indonesian number format
+AP open item,290003775,Amount in Indonesian number format
+AP open item,190003779,Non-standard currency code
+AP open item,190003786,Non-standard currency code
+AP open item,290003788,Amount in Indonesian number format
+AP open item,290003803,Amount in Indonesian number format
+AP open item,190003805,Amount in Indonesian number format
+AP open item,190003822,Amount in Indonesian number format
+AP open item,190003837,Amount in Indonesian number format
+AP open item,190003840,Amount in Indonesian number format
+AP open item,190003845,Amount in Indonesian number format
+AP open item,190003850,Non-standard currency code
+AP open item,290003862,Non-standard currency code
+AP open item,290003882,Amount in Indonesian number format
+AP open item,290003888,Non-standard currency code
+AP open item,290003893,Non-standard currency code
+AP open item,190003904,Non-standard currency code
+AP open item,190003925,Amount in Indonesian number format
+AP open item,290003932,Non-standard currency code
+AP open item,190003934,Non-standard currency code
+AP open item,190003935,Non-standard currency code
+AP open item,190003944,Non-standard currency code
+AP open item,290003950,Non-standard currency code
+AP open item,190003977,Non-standard currency code
+AP open item,190003980,Amount in Indonesian number format
+AP open item,290003991,Amount in Indonesian number format
+AP open item,190004004,Non-standard currency code
+AP open item,290004016,Amount in Indonesian number format
+AP open item,290004034,Non-standard currency code
+AP open item,290004054,Amount in Indonesian number format
+AP open item,190004055,Amount in Indonesian number format
+AP open item,190004067,Amount in Indonesian number format
+AP open item,190004069,Amount in Indonesian number format
+AP open item,290004086,Non-standard currency code
+AP open item,190004106,Amount in Indonesian number format
+AP open item,190004121,Non-standard currency code
+AP open item,290004126,Amount in Indonesian number format
+AP open item,190004132,Amount in Indonesian number format
+AP open item,290004133,Amount in Indonesian number format
+AP open item,190004142,Non-standard currency code
+AP open item,290004143,Amount in Indonesian number format
+AP open item,190004145,Amount in Indonesian number format
+AP open item,190004155,Non-standard currency code
+AP open item,290004164,Amount in Indonesian number format
+AP open item,290004167,Amount in Indonesian number format
+AP open item,290004168,Amount in Indonesian number format
+AP open item,190004170,Amount in Indonesian number format
+AP open item,290004173,Amount in Indonesian number format
+AP open item,190004206,Non-standard currency code
+AP open item,190004235,Amount in Indonesian number format
+AP open item,290004238,Amount in Indonesian number format
+AP open item,290004253,Amount in Indonesian number format
+AP open item,290004255,Amount in Indonesian number format
+AP open item,290004256,Non-standard currency code
+AP open item,190004259,Amount in Indonesian number format
+AP open item,190004284,Amount in Indonesian number format
+AP open item,190004292,Amount in Indonesian number format
+AP open item,190004302,Amount in Indonesian number format
+AP open item,290004304,Amount in Indonesian number format
+AP open item,290004326,Amount in Indonesian number format
+AP open item,290004326,Non-standard currency code
+AP open item,190004327,Amount in Indonesian number format
+AP open item,190004346,Amount in Indonesian number format
+AP open item,190004360,Non-standard currency code
+AP open item,190004363,Non-standard currency code
+AP open item,190004367,Non-standard currency code
+AP open item,190004371,Non-standard currency code
+AP open item,190004373,Amount in Indonesian number format
+AP open item,190004373,Non-standard currency code
+AP open item,290004386,Non-standard currency code
+AP open item,290004392,Non-standard currency code
+AP open item,190004396,Non-standard currency code
+AP open item,190004405,Non-standard currency code
+AP open item,190004406,Non-standard currency code
+AP open item,190004407,Non-standard currency code
+AP open item,190004420,Amount in Indonesian number format
+AP open item,290004421,Non-standard currency code
+AP open item,290004434,Non-standard currency code
+AP open item,190004439,Non-standard currency code
+AP open item,190004466,Amount in Indonesian number format
+AP open item,190004467,Non-standard currency code
+AP open item,290004478,Amount in Indonesian number format
+AP open item,190004483,Amount in Indonesian number format
+AP open item,290004484,Amount in Indonesian number format
+AP open item,190004494,Amount in Indonesian number format
+AP open item,190004498,Non-standard currency code
+AP open item,190004515,Amount in Indonesian number format
+AP open item,190004537,Non-standard currency code
+AP open item,190004540,Non-standard currency code
+AP open item,290004554,Amount in Indonesian number format
+AP open item,190004558,Amount in Indonesian number format
+AP open item,190004562,Amount in Indonesian number format
+AP open item,190004574,Non-standard currency code
+AP open item,190004593,Non-standard currency code
+AP open item,190004596,Amount in Indonesian number format
+AP open item,190004599,Amount in Indonesian number format
+AP open item,190004603,Amount in Indonesian number format
+AP open item,190004603,Non-standard currency code
+AP open item,190004624,Amount in Indonesian number format
+AP open item,190004626,Amount in Indonesian number format
+AP open item,290004633,Non-standard currency code
+AP open item,190004635,Amount in Indonesian number format
+AP open item,290004641,Amount in Indonesian number format
+AP open item,290004642,Non-standard currency code
+AP open item,190004644,Amount in Indonesian number format
+AP open item,190004651,Amount in Indonesian number format
+AP open item,190004657,Amount in Indonesian number format
+AP open item,190004662,Amount in Indonesian number format
+AP open item,290004670,Amount in Indonesian number format
+AP open item,190004688,Amount in Indonesian number format
+AP open item,190004691,Amount in Indonesian number format
+AP open item,290004710,Non-standard currency code
+AP open item,290004715,Non-standard currency code
+AP open item,190004722,Amount in Indonesian number format
+AP open item,190004758,Amount in Indonesian number format
+AP open item,190004776,Amount in Indonesian number format
+AP open item,190004784,Non-standard currency code
+AP open item,190004788,Amount in Indonesian number format
+AP open item,290004804,Amount in Indonesian number format
+AP open item,190004813,Non-standard currency code
+AP open item,190004817,Non-standard currency code
+AP open item,290004830,Non-standard currency code
+AP open item,290004840,Non-standard currency code
+AP open item,190004874,Amount in Indonesian number format
+AP open item,190004878,Amount in Indonesian number format
+AP open item,190004882,Amount in Indonesian number format
+AP open item,290004885,Non-standard currency code
+AP open item,190004886,Amount in Indonesian number format
+AP open item,190004898,Amount in Indonesian number format
+AP open item,290004907,Amount in Indonesian number format
+AP open item,190004908,Amount in Indonesian number format
+AP open item,190004922,Non-standard currency code
+AP open item,190004930,Non-standard currency code
+AP open item,190004933,Amount in Indonesian number format
+AP open item,190004945,Non-standard currency code
+AP open item,190004958,Amount in Indonesian number format
+AP open item,190004981,Non-standard currency code
+AP open item,190004989,Amount in Indonesian number format
+AP open item,190004989,Non-standard currency code
+AP open item,190004993,Amount in Indonesian number format
+AP open item,190005006,Non-standard currency code
+AP open item,190005030,Amount in Indonesian number format
+AP open item,190005040,Non-standard currency code
+AP open item,190005065,Amount in Indonesian number format
+AP open item,190005078,Amount in Indonesian number format
+AP open item,290005089,Amount in Indonesian number format
+AP open item,290005103,Amount in Indonesian number format
+AP open item,290005106,Amount in Indonesian number format
+AP open item,190005109,Amount in Indonesian number format
+AP open item,290005115,Amount in Indonesian number format
+AP open item,190005154,Non-standard currency code
+AP open item,290005171,Amount in Indonesian number format
+AP open item,290005188,Amount in Indonesian number format
+AP open item,190005195,Non-standard currency code
+AP open item,290005211,Amount in Indonesian number format
+AP open item,190005218,Non-standard currency code
+AP open item,190005228,Amount in Indonesian number format
+AP open item,290005231,Amount in Indonesian number format
+AP open item,190005244,Amount in Indonesian number format
+AP open item,290005256,Amount in Indonesian number format
+AP open item,190005270,Non-standard currency code
+AP open item,290005284,Amount in Indonesian number format
+AP open item,290005288,Amount in Indonesian number format
+AP open item,190005293,Non-standard currency code
+AP open item,290005304,Amount in Indonesian number format
+AP open item,290005305,Amount in Indonesian number format
+AP open item,190005313,Amount in Indonesian number format
+AP open item,190005318,Amount in Indonesian number format
+AP open item,190005351,Amount in Indonesian number format
+AP open item,190005380,Non-standard currency code
+AP open item,190005390,Amount in Indonesian number format
+AP open item,190005396,Amount in Indonesian number format
+AP open item,190005397,Non-standard currency code
+AP open item,190005401,Amount in Indonesian number format
+AP open item,190005406,Non-standard currency code
+AP open item,190005410,Non-standard currency code
+AP open item,290005417,Amount in Indonesian number format
+AP open item,190005419,Amount in Indonesian number format
+AP open item,290005431,Amount in Indonesian number format
+AP open item,290005431,Non-standard currency code
+AP open item,290005438,Amount in Indonesian number format
+AP open item,290005438,Non-standard currency code
+AP open item,190005444,Amount in Indonesian number format
+AP open item,190005448,Amount in Indonesian number format
+AP open item,190005449,Amount in Indonesian number format
+AP open item,190005452,Non-standard currency code
+AP open item,290005461,Non-standard currency code
+AP open item,290005488,Amount in Indonesian number format
+AP open item,190005500,Amount in Indonesian number format
+AP open item,190005505,Non-standard currency code
+AP open item,290005548,Amount in Indonesian number format
+AP open item,190005552,Non-standard currency code
+AP open item,190005555,Amount in Indonesian number format
+AP open item,190005579,Non-standard currency code
+AP open item,190005603,Non-standard currency code
+AP open item,190005612,Amount in Indonesian number format
+AP open item,190005622,Amount in Indonesian number format
+AP open item,190005624,Amount in Indonesian number format
+AP open item,190005630,Amount in Indonesian number format
+AP open item,290005634,Non-standard currency code
+AP open item,190005643,Amount in Indonesian number format
+AP open item,190005652,Amount in Indonesian number format
+AP open item,190005652,Non-standard currency code
+AP open item,190005653,Non-standard currency code
+AP open item,290005676,Amount in Indonesian number format
+AP open item,190005687,Amount in Indonesian number format
+AP open item,190005708,Non-standard currency code
+AP open item,290005728,Amount in Indonesian number format
+AP open item,290005737,Non-standard currency code
+AP open item,190005739,Amount in Indonesian number format
+AP open item,190005770,Amount in Indonesian number format
+AP open item,190005773,Non-standard currency code
+AP open item,290005793,Amount in Indonesian number format
+AP open item,290005802,Non-standard currency code
+AP open item,190005807,Amount in Indonesian number format
+AP open item,190005813,Amount in Indonesian number format
+AP open item,190005822,Non-standard currency code
+AP open item,290005823,Non-standard currency code
+AP open item,190005838,Amount in Indonesian number format
+AP open item,190005844,Non-standard currency code
+AP open item,190005852,Amount in Indonesian number format
+AP open item,290005879,Amount in Indonesian number format
+AP open item,290005890,Amount in Indonesian number format
+AP open item,290005903,Non-standard currency code
+AP open item,190005912,Non-standard currency code
+AP open item,290005918,Non-standard currency code
+AP open item,190005926,Amount in Indonesian number format
+AP open item,190005933,Non-standard currency code
+AP open item,290005935,Amount in Indonesian number format
+AP open item,190005957,Non-standard currency code
+AP open item,190005962,Non-standard currency code
+AP open item,290005963,Amount in Indonesian number format
+AP open item,190005967,Non-standard currency code
+AP open item,190005971,Non-standard currency code
+AP open item,190005972,Non-standard currency code
+AP open item,190005980,Non-standard currency code
+AP open item,190006004,Amount in Indonesian number format
+AP open item,290006018,Amount in Indonesian number format
+AP open item,190006020,Non-standard currency code
+AP open item,190006024,Non-standard currency code
+AP open item,290006027,Non-standard currency code
+AP open item,290006029,Amount in Indonesian number format
+AP open item,190006030,Amount in Indonesian number format
+AP open item,190006052,Amount in Indonesian number format
+AP open item,190006054,Non-standard currency code
+AP open item,190006061,Non-standard currency code
+AP open item,190006070,Non-standard currency code
+AP open item,190006073,Amount in Indonesian number format
+AP open item,290006078,Non-standard currency code
+AP open item,290006097,Amount in Indonesian number format
+AP open item,290006109,Amount in Indonesian number format
+AP open item,290006121,Amount in Indonesian number format
+AP open item,190006125,Amount in Indonesian number format
+AP open item,190006129,Non-standard currency code
+AP open item,190006148,Non-standard currency code
+AP open item,190006149,Amount in Indonesian number format
+AP open item,290006153,Amount in Indonesian number format
+AP open item,190006157,Non-standard currency code
+AP open item,190006174,Non-standard currency code
+AP open item,290006175,Amount in Indonesian number format
+AP open item,190006182,Amount in Indonesian number format
+AP open item,190003351,Duplicate line in extract
+AP open item,290003189,Duplicate line in extract
+AP open item,190001705,Duplicate line in extract
+AP open item,190001785,Duplicate line in extract
+AP open item,190004852,Duplicate line in extract
+AP open item,190000601,Duplicate line in extract
+AP open item,190006033,Duplicate line in extract
+AP open item,290006008,Duplicate line in extract
+AP open item,290004253,Duplicate line in extract
+AP open item,190005887,Duplicate line in extract
+AP open item,190000342,Duplicate line in extract
+AP open item,290004763,Duplicate line in extract
+AP open item,290002640,Duplicate line in extract
+AP open item,190003245,Duplicate line in extract
+AP open item,190003719,Duplicate line in extract
+AP open item,190004000,Duplicate line in extract
+AP open item,290006065,Duplicate line in extract
+AP open item,190004310,Duplicate line in extract
+AP open item,190002810,Duplicate line in extract
+AP open item,190000472,Duplicate line in extract
+AP open item,190004893,Duplicate line in extract
+AP open item,190005940,Duplicate line in extract
+AP open item,290003729,Duplicate line in extract
+AP open item,190001201,Duplicate line in extract
+AP open item,190001643,Duplicate line in extract
+AP open item,190006000,Duplicate line in extract
+AP open item,190004357,Duplicate line in extract
+AP open item,190005068,Duplicate line in extract
+AP open item,190004843,Duplicate line in extract
+AP open item,190004685,Duplicate line in extract
+AP open item,290001089,Duplicate line in extract
+AP open item,290000195,Duplicate line in extract
+AP open item,190004803,Duplicate line in extract
+AP open item,190002646,Duplicate line in extract
+AP open item,290004487,Duplicate line in extract
+AP open item,190001651,Duplicate line in extract
+AP open item,290003165,Duplicate line in extract
+Employee,100011,Invalid NIK length
+Employee,100012,Department renamed (old name)
+Employee,100015,Name casing / whitespace
+Employee,100021,Terminated before 2025 (out of scope)
+Employee,100023,Terminated before 2025 (out of scope)
+Employee,100025,Invalid NIK length
+Employee,100027,Invalid NIK length
+Employee,100037,Terminated before 2025 (out of scope)
+Employee,100042,Terminated before 2025 (out of scope)
+Employee,100045,Birth date equals hire date
+Employee,100045,Missing bank account
+Employee,100047,Department renamed (old name)
+Employee,100052,Missing bank account
+Employee,100054,Birth date equals hire date
+Employee,100059,Name casing / whitespace
+Employee,100064,Missing NIK
+Employee,100069,Department renamed (old name)
+Employee,100070,Invalid NIK length
+Employee,100071,Terminated before 2025 (out of scope)
+Employee,100072,Invalid NIK length
+Employee,100073,Missing NIK
+Employee,100076,Terminated before 2025 (out of scope)
+Employee,100081,Missing bank account
+Employee,100087,Terminated before 2025 (out of scope)
+Employee,100089,Missing bank account
+Employee,100090,Name casing / whitespace
+Employee,100091,Missing bank account
+Employee,100094,Name casing / whitespace
+Employee,100097,Department renamed (old name)
+Employee,100098,Name casing / whitespace
+Employee,100113,Name casing / whitespace
+Employee,100117,Name casing / whitespace
+Employee,100119,Birth date equals hire date
+Employee,100121,Invalid NIK length
+Employee,100121,Name casing / whitespace
+Employee,100125,Missing NIK
+Employee,100126,Department renamed (old name)
+Employee,100129,Name casing / whitespace
+Employee,100130,Terminated before 2025 (out of scope)
+Employee,100135,Department renamed (old name)
+Employee,100135,Name casing / whitespace
+Employee,100136,Terminated before 2025 (out of scope)
+Employee,100142,Terminated before 2025 (out of scope)
+Employee,100143,Terminated before 2025 (out of scope)
+Employee,100152,Terminated before 2025 (out of scope)
+Employee,100155,Terminated before 2025 (out of scope)
+Employee,100156,Terminated before 2025 (out of scope)
+Employee,100157,Missing NIK
+Employee,100160,Birth date equals hire date
+Employee,100162,Missing NIK
+Employee,100162,Missing bank account
+Employee,100165,Name casing / whitespace
+Employee,100173,Department renamed (old name)
+Employee,100173,Terminated before 2025 (out of scope)
+Employee,100179,Department renamed (old name)
+Employee,100185,Missing NIK
+Employee,100191,Name casing / whitespace
+Employee,100194,Missing bank account
+Employee,100196,Name casing / whitespace
+Employee,100197,Terminated before 2025 (out of scope)
+Employee,100201,Department renamed (old name)
+Employee,100201,Name casing / whitespace
+Employee,100202,Name casing / whitespace
+Employee,100203,Terminated before 2025 (out of scope)
+Employee,100204,Name casing / whitespace
+Employee,100205,Missing bank account
+Employee,100208,Birth date equals hire date
+Employee,100211,Terminated before 2025 (out of scope)
+Employee,100213,Terminated before 2025 (out of scope)
+Employee,100216,Name casing / whitespace
+Employee,100217,Missing NIK
+Employee,100218,Name casing / whitespace
+Employee,100222,Department renamed (old name)
+Employee,100223,Invalid NIK length
+Employee,100224,Terminated before 2025 (out of scope)
+Employee,100226,Name casing / whitespace
+Employee,100231,Name casing / whitespace
+Employee,100235,Missing NIK
+Employee,100240,Department renamed (old name)
+Employee,100240,Terminated before 2025 (out of scope)
+Employee,100242,Missing NIK
+Employee,100248,Terminated before 2025 (out of scope)
+Employee,100249,Name casing / whitespace
+Employee,100250,Terminated before 2025 (out of scope)
+Employee,100257,Missing bank account
+Employee,100259,Terminated before 2025 (out of scope)
+Employee,100263,Department renamed (old name)
+Employee,100263,Missing bank account
+Employee,100264,Department renamed (old name)
+Employee,100264,Name casing / whitespace
+Employee,100264,Terminated before 2025 (out of scope)
+Employee,100265,Terminated before 2025 (out of scope)
+Employee,100266,Terminated before 2025 (out of scope)
+Employee,100268,Invalid NIK length
+Employee,100272,Name casing / whitespace
+Employee,100278,Missing NIK
+Employee,100284,Terminated before 2025 (out of scope)
+Employee,100285,Terminated before 2025 (out of scope)
+Employee,100286,Missing NIK
+Employee,100291,Missing NIK
+Employee,100293,Terminated before 2025 (out of scope)
+Employee,100296,Name casing / whitespace
+Employee,100298,Missing bank account
+Employee,100298,Name casing / whitespace
+Employee,100299,Name casing / whitespace
+Employee,100308,Name casing / whitespace
+Employee,100312,Invalid NIK length
+Employee,100314,Terminated before 2025 (out of scope)
+Employee,100317,Missing bank account
+Employee,100324,Missing NIK
+Employee,100325,Name casing / whitespace
+Employee,100329,Department renamed (old name)
+Employee,100333,Terminated before 2025 (out of scope)
+Employee,100335,Department renamed (old name)
+Employee,100338,Name casing / whitespace
+Employee,100339,Invalid NIK length
+Employee,100342,Terminated before 2025 (out of scope)
+Employee,100344,Terminated before 2025 (out of scope)
+Employee,100347,Department renamed (old name)
+Employee,100356,Department renamed (old name)
+Employee,100357,Department renamed (old name)
+Employee,100358,Missing NIK
+Employee,100369,Terminated before 2025 (out of scope)
+Employee,100381,Name casing / whitespace
+Employee,100381,Terminated before 2025 (out of scope)
+Employee,100383,Department renamed (old name)
+Employee,100385,Birth date equals hire date
+Employee,100390,Terminated before 2025 (out of scope)
+Employee,100401,Terminated before 2025 (out of scope)
+Employee,100407,Missing NIK
+Employee,100409,Missing NIK
+Employee,100409,Birth date equals hire date
+Employee,100410,Department renamed (old name)
+Employee,100411,Name casing / whitespace
+Employee,100413,Terminated before 2025 (out of scope)
+Employee,100414,Missing NIK
+Employee,100415,Terminated before 2025 (out of scope)
+Employee,100434,Name casing / whitespace
+Employee,100438,Birth date equals hire date
+Employee,100441,Name casing / whitespace
+Employee,100442,Birth date equals hire date
+Employee,100443,Missing bank account
+Employee,100454,Birth date equals hire date
+Employee,100455,Department renamed (old name)
+Employee,100456,Missing NIK
+Employee,100456,Name casing / whitespace
+Employee,100457,Name casing / whitespace
+Employee,100459,Terminated before 2025 (out of scope)
+Employee,100462,Terminated before 2025 (out of scope)
+Employee,100466,Missing NIK
+Employee,100467,Department renamed (old name)
+Employee,100468,Department renamed (old name)
+Employee,100471,Name casing / whitespace
+Employee,100471,Terminated before 2025 (out of scope)
+Employee,100472,Missing NIK
+Employee,100473,Terminated before 2025 (out of scope)
+Employee,100474,Terminated before 2025 (out of scope)
+Employee,100475,Department renamed (old name)
+Employee,100477,Terminated before 2025 (out of scope)
+Employee,100484,Missing NIK
+Employee,100484,Name casing / whitespace
+Employee,100485,Terminated before 2025 (out of scope)
+Employee,100489,Terminated before 2025 (out of scope)
+Employee,100494,Name casing / whitespace
+Employee,100496,Terminated before 2025 (out of scope)
+Employee,100505,Department renamed (old name)
+Employee,100510,Terminated before 2025 (out of scope)
+Employee,100512,Missing NIK
+Employee,100518,Missing NIK
+Employee,100520,Department renamed (old name)
+Employee,100522,Terminated before 2025 (out of scope)
+Employee,100524,Department renamed (old name)
+Employee,100525,Name casing / whitespace
+Employee,100529,Invalid NIK length
+Employee,100533,Name casing / whitespace
+Employee,100533,Terminated before 2025 (out of scope)
+Employee,100535,Terminated before 2025 (out of scope)
+Employee,100543,Terminated before 2025 (out of scope)
+Employee,100545,Terminated before 2025 (out of scope)
+Employee,100548,Name casing / whitespace
+Employee,100556,Missing NIK
+Employee,100557,Invalid NIK length
+Employee,100567,Birth date equals hire date
+Employee,100572,Name casing / whitespace
+Employee,100572,Terminated before 2025 (out of scope)
+Employee,100573,Missing NIK
+Employee,100574,Department renamed (old name)
+Employee,100576,Terminated before 2025 (out of scope)
+Employee,100580,Terminated before 2025 (out of scope)
+Employee,100581,Missing NIK
+Employee,100584,Invalid NIK length
+Employee,100594,Missing bank account
+Employee,100604,Department renamed (old name)
+Employee,100610,Name casing / whitespace
+Employee,100612,Missing NIK
+Employee,100620,Name casing / whitespace
+Employee,100621,Terminated before 2025 (out of scope)
+Employee,100622,Terminated before 2025 (out of scope)
+Employee,100624,Name casing / whitespace
+Employee,100628,Terminated before 2025 (out of scope)
+Employee,100630,Missing bank account
+Employee,100637,Birth date equals hire date
+Employee,100645,Name casing / whitespace
+Employee,100647,Department renamed (old name)
+Employee,100647,Terminated before 2025 (out of scope)
+Employee,100648,Name casing / whitespace
+Employee,100651,Terminated before 2025 (out of scope)
+Employee,100653,Invalid NIK length
+Employee,100653,Name casing / whitespace
+Employee,100657,Birth date equals hire date
+Employee,100660,Terminated before 2025 (out of scope)
+Employee,100662,Invalid NIK length
+Employee,100662,Name casing / whitespace
+Employee,100663,Terminated before 2025 (out of scope)
+Employee,100664,Invalid NIK length
+Employee,100675,Missing bank account
+Employee,100675,Terminated before 2025 (out of scope)
+Employee,100680,Missing NIK
+Employee,100681,Terminated before 2025 (out of scope)
+Employee,100685,Invalid NIK length
+Employee,100686,Terminated before 2025 (out of scope)
+Employee,100687,Missing bank account
+Employee,100693,Department renamed (old name)
+Employee,100698,Department renamed (old name)
+Employee,100699,Invalid NIK length
+Employee,100699,Name casing / whitespace
+Employee,100700,Department renamed (old name)
+Employee,100702,Department renamed (old name)
+Employee,100702,Terminated before 2025 (out of scope)
+Employee,100704,Name casing / whitespace
+Employee,100706,Name casing / whitespace
+Employee,100708,Terminated before 2025 (out of scope)
+Employee,100709,Missing NIK
+Employee,100714,Name casing / whitespace
+Employee,100716,Birth date equals hire date
+Employee,100720,Missing NIK
+Employee,100724,Missing NIK
+Employee,100726,Name casing / whitespace
+Employee,100727,Terminated before 2025 (out of scope)
+Employee,100728,Missing bank account
+Employee,100729,Birth date equals hire date
+Employee,100733,Department renamed (old name)
+Employee,100735,Terminated before 2025 (out of scope)
+Employee,100737,Terminated before 2025 (out of scope)
+Employee,100741,Terminated before 2025 (out of scope)
+Employee,100752,Department renamed (old name)
+Employee,100755,Name casing / whitespace
+Employee,100759,Missing NIK
+Employee,100763,Name casing / whitespace
+Employee,100766,Terminated before 2025 (out of scope)
+Employee,100767,Department renamed (old name)
+Employee,100769,Department renamed (old name)
+Employee,100774,Missing bank account
+Employee,100775,Terminated before 2025 (out of scope)
+Employee,100780,Terminated before 2025 (out of scope)
+Employee,100784,Department renamed (old name)
+Employee,100786,Terminated before 2025 (out of scope)
+Employee,100791,Department renamed (old name)
+Employee,100800,Birth date equals hire date
+Employee,100807,Missing NIK
+Employee,100808,Missing NIK
+Employee,100809,Terminated before 2025 (out of scope)
+Employee,100813,Birth date equals hire date
+Employee,100815,Missing bank account
+Employee,100818,Name casing / whitespace
+Employee,100822,Department renamed (old name)
+Employee,100823,Name casing / whitespace
+Employee,100826,Missing NIK
+Employee,100830,Missing bank account
+Employee,100831,Department renamed (old name)
+Employee,100834,Terminated before 2025 (out of scope)
+Employee,100839,Department renamed (old name)
+Employee,100840,Birth date equals hire date
+Employee,100844,Invalid NIK length
+Employee,100849,Terminated before 2025 (out of scope)
+Employee,100851,Name casing / whitespace
+Employee,100854,Department renamed (old name)
+Employee,100857,Terminated before 2025 (out of scope)
+Employee,100868,Name casing / whitespace
+Employee,100869,Name casing / whitespace
+Employee,100871,Terminated before 2025 (out of scope)
+Employee,100873,Name casing / whitespace
+Employee,100877,Name casing / whitespace
+Employee,100879,Invalid NIK length
+Employee,100882,Missing NIK
+Employee,100882,Terminated before 2025 (out of scope)
+Employee,100883,Terminated before 2025 (out of scope)
+Employee,100885,Missing NIK
+Employee,100895,Missing bank account
+Employee,100896,Department renamed (old name)
+Employee,100898,Terminated before 2025 (out of scope)
+Employee,100899,Missing NIK
+Employee,100899,Terminated before 2025 (out of scope)
+Employee,100900,Missing bank account
+Employee,100900,Name casing / whitespace
+Employee,100904,Missing bank account
+Employee,100904,Terminated before 2025 (out of scope)
+Employee,100905,Terminated before 2025 (out of scope)
+Employee,100907,Missing NIK
+Employee,100909,Missing NIK
+Employee,100911,Terminated before 2025 (out of scope)
+Employee,100912,Name casing / whitespace
+Employee,100914,Birth date equals hire date
+Employee,100916,Birth date equals hire date
+Employee,100916,Terminated before 2025 (out of scope)
+Employee,100923,Missing bank account
+Employee,100923,Terminated before 2025 (out of scope)
+Employee,100924,Terminated before 2025 (out of scope)
+Employee,100928,Department renamed (old name)
+Employee,100929,Terminated before 2025 (out of scope)
+Employee,100930,Name casing / whitespace
+Employee,100931,Name casing / whitespace
+Employee,100934,Terminated before 2025 (out of scope)
+Employee,100935,Department renamed (old name)
+Employee,100938,Name casing / whitespace
+Employee,100938,Terminated before 2025 (out of scope)
+Employee,100939,Name casing / whitespace
+Employee,100943,Terminated before 2025 (out of scope)
+Employee,100945,Missing NIK
+Employee,100945,Terminated before 2025 (out of scope)
+Employee,100951,Department renamed (old name)
+Employee,100957,Missing bank account
+Employee,100957,Terminated before 2025 (out of scope)
+Employee,100958,Name casing / whitespace
+Employee,100966,Invalid NIK length
+Employee,100969,Department renamed (old name)
+Employee,100970,Name casing / whitespace
+Employee,100973,Name casing / whitespace
+Employee,100975,Name casing / whitespace
+Employee,100976,Missing NIK
+Employee,100977,Department renamed (old name)
+Employee,100979,Terminated before 2025 (out of scope)
+Employee,100981,Department renamed (old name)
+Employee,100987,Terminated before 2025 (out of scope)
+Employee,100996,Missing bank account
+Employee,101001,Department renamed (old name)
+Employee,101001,Missing bank account
+Employee,101003,Terminated before 2025 (out of scope)
+Employee,101004,Department renamed (old name)
+Employee,101007,Invalid NIK length
+Employee,101007,Terminated before 2025 (out of scope)
+Employee,101008,Name casing / whitespace
+Employee,101016,Birth date equals hire date
+Employee,101022,Name casing / whitespace
+Employee,101028,Department renamed (old name)
+Employee,101028,Missing bank account
+Employee,101041,Department renamed (old name)
+Employee,101042,Terminated before 2025 (out of scope)
+Employee,101044,Name casing / whitespace
+Employee,101045,Department renamed (old name)
+Employee,101045,Name casing / whitespace
+Employee,101047,Terminated before 2025 (out of scope)
+Employee,101048,Department renamed (old name)
+Employee,101050,Name casing / whitespace
+Employee,101050,Terminated before 2025 (out of scope)
+Employee,101052,Name casing / whitespace
+Employee,101053,Department renamed (old name)
+Employee,101058,Department renamed (old name)
+Employee,101062,Terminated before 2025 (out of scope)
+Employee,101063,Name casing / whitespace
+Employee,101064,Department renamed (old name)
+Employee,101067,Invalid NIK length
+Employee,101068,Missing NIK
+Employee,101069,Department renamed (old name)
+Employee,101070,Missing bank account
+Employee,101078,Name casing / whitespace
+Employee,101081,Missing bank account
+Employee,101087,Department renamed (old name)
+Employee,101091,Name casing / whitespace
+Employee,101091,Terminated before 2025 (out of scope)
+Employee,101095,Missing bank account
+Employee,101095,Terminated before 2025 (out of scope)
+Employee,101097,Invalid NIK length
+Employee,101097,Terminated before 2025 (out of scope)
+Employee,101098,Birth date equals hire date
+Employee,101099,Birth date equals hire date
+Employee,101099,Missing bank account
+Employee,101101,Invalid NIK length
+Employee,101104,Missing NIK
+Employee,101105,Missing bank account
+Employee,101106,Missing NIK
+Employee,101112,Terminated before 2025 (out of scope)
+Employee,101116,Terminated before 2025 (out of scope)
+Employee,101119,Missing bank account
+Employee,101119,Terminated before 2025 (out of scope)
+Employee,101120,Department renamed (old name)
+Employee,101120,Missing bank account
+Employee,101124,Missing NIK
+Employee,101127,Name casing / whitespace
+Employee,101129,Birth date equals hire date
+Employee,101129,Terminated before 2025 (out of scope)
+Employee,101133,Name casing / whitespace
+Employee,101139,Department renamed (old name)
+Employee,101141,Name casing / whitespace
+Employee,101142,Terminated before 2025 (out of scope)
+Employee,101150,Missing bank account
+Employee,101152,Name casing / whitespace
+Employee,101153,Terminated before 2025 (out of scope)
+Employee,101158,Missing bank account
+Employee,101158,Terminated before 2025 (out of scope)
+Employee,101162,Missing NIK
+Employee,101165,Terminated before 2025 (out of scope)
+Employee,101166,Name casing / whitespace
+Employee,101167,Name casing / whitespace
+Employee,101171,Missing NIK
+Employee,101174,Invalid NIK length
+Employee,101174,Department renamed (old name)
+Employee,101176,Invalid NIK length
+Employee,101179,Department renamed (old name)
+Employee,101095,Rehired as 120001 (same NIK)
+Employee,100173,Rehired as 120002 (same NIK)
+Employee,100675,Rehired as 120003 (same NIK)
+Employee,100876,Rehired as 120004 (same NIK)
+Employee,100023,Rehired as 120005 (same NIK)
+Employee,100628,Rehired as 120006 (same NIK)
+Employee,100681,Rehired as 120007 (same NIK)
+Employee,100988,Rehired as 120008 (same NIK)
+Employee,101042,Rehired as 120009 (same NIK)
+Employee,100344,Rehired as 120010 (same NIK)
+Employee,100702,Rehired as 120011 (same NIK)
+Employee,100987,Rehired as 120012 (same NIK)
+Employee,100850,Rehired as 120013 (same NIK)
+Employee,100904,Rehired as 120014 (same NIK)
+Employee,100735,Rehired as 120015 (same NIK)
+Employee,100660,Rehired as 120016 (same NIK)
+Employee,100922,Rehired as 120017 (same NIK)
+Employee,100037,Rehired as 120018 (same NIK)
+Employee,101083,Rehired as 120019 (same NIK)
+Employee,100933,Rehired as 120020 (same NIK)
+Employee,100266,Rehired as 120021 (same NIK)
+Employee,100622,Rehired as 120022 (same NIK)
+Supplier,V20001,Bank account with separators
+Supplier,V20002,Missing bank account
+Supplier,V20006,Missing bank account
+Supplier,V20006,Missing payment terms
+Supplier,V20011,Postal code stored as number
+Supplier,V20013,Obsolete (out of scope unless open items)
+Supplier,V20014,Name casing / whitespace
+Supplier,V20016,Obsolete (out of scope unless open items)
+Supplier,V20017,Obsolete (out of scope unless open items)
+Supplier,V20019,Missing tax number (NPWP)
+Supplier,V20019,Bank account with separators
+Supplier,V20019,Obsolete (out of scope unless open items)
+Supplier,V20021,Bank account with separators
+Supplier,V20022,Missing bank account
+Supplier,V20022,Obsolete (out of scope unless open items)
+Supplier,V20024,Obsolete (out of scope unless open items)
+Supplier,V20026,Name casing / whitespace
+Supplier,V20028,Missing postal code
+Supplier,V20028,Name casing / whitespace
+Supplier,V20029,Missing bank account
+Supplier,V20029,Obsolete (out of scope unless open items)
+Supplier,V20032,Bank account with separators
+Supplier,V20032,Name casing / whitespace
+Supplier,V20033,Postal code stored as number
+Supplier,V20036,Bank account with separators
+AP open item,290007149,Zero amount
+AP open item,190007211,Zero amount
+AP open item,190007003,Non-standard currency code
+AP open item,190007023,Non-standard currency code
+AP open item,190007032,Amount in Indonesian number format
+AP open item,190007049,Amount in Indonesian number format
+AP open item,190007053,Amount in Indonesian number format
+AP open item,190007055,Amount in Indonesian number format
+AP open item,190007079,Amount in Indonesian number format
+AP open item,190007091,Non-standard currency code
+AP open item,190007106,Amount in Indonesian number format
+AP open item,290007126,Non-standard currency code
+AP open item,290007127,Amount in Indonesian number format
+AP open item,190007139,Amount in Indonesian number format
+AP open item,190007142,Non-standard currency code
+AP open item,190007145,Amount in Indonesian number format
+AP open item,190007156,Amount in Indonesian number format
+AP open item,290007175,Amount in Indonesian number format
+AP open item,290007187,Non-standard currency code
+AP open item,190007190,Non-standard currency code
+AP open item,190007195,Amount in Indonesian number format
+AP open item,290007199,Non-standard currency code
+AP open item,290007217,Non-standard currency code
+AP open item,190007219,Amount in Indonesian number format
+AP open item,190007232,Amount in Indonesian number format
+AP open item,290007234,Amount in Indonesian number format
+AP open item,290007248,Amount in Indonesian number format
+AP open item,190007250,Non-standard currency code
+AP open item,290007280,Non-standard currency code
+AP open item,190007301,Amount in Indonesian number format
+AP open item,190007305,Non-standard currency code
+AP open item,190007319,Non-standard currency code
+AP open item,190007324,Amount in Indonesian number format
+AP open item,290007328,Non-standard currency code
+AP open item,190007336,Non-standard currency code
+AP open item,190007337,Amount in Indonesian number format
+AP open item,190007343,Non-standard currency code
+AP open item,290007344,Amount in Indonesian number format
+AP open item,190007348,Amount in Indonesian number format
+AP open item,190007351,Non-standard currency code
+AP open item,290007352,Amount in Indonesian number format
+AP open item,290007366,Amount in Indonesian number format
+AP open item,290007379,Amount in Indonesian number format
+AP open item,190007392,Amount in Indonesian number format
+AP open item,290007395,Non-standard currency code
+AP open item,190007397,Non-standard currency code
+AP open item,290007249,Duplicate line in extract
+AP open item,290007054,Duplicate line in extract
+AP open item,190007077,Duplicate line in extract
+Employee,125003,Department renamed (old name)
+Employee,125010,Invalid NIK length
