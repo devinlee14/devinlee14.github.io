@@ -8,9 +8,9 @@ from bs4 import BeautifulSoup, NavigableString
 sys.path.insert(0, str(Path(__file__).parent))
 from i18n_id import ID
 
-TAGS = {"a", "p", "li", "dt", "dd", "h1", "h2", "h3", "span", "small", "strong", "th", "button"}
+TAGS = {"a", "p", "li", "dt", "dd", "h1", "h2", "h3", "h4", "span", "small", "strong", "th", "button"}
 PAGES = ["index.html"] + [f"projects/{p}/index.html" for p in
-         ["sap-data-migration", "procurement-spend-analytics", "hotel-esg-data-pipeline", "ecommerce-customer-analytics", "delivery-experience-rca", "equipment-utilization-rca"]]
+         ["youtube-news-analytics", "sap-data-migration", "procurement-spend-analytics", "hotel-esg-data-pipeline", "ecommerce-customer-analytics", "delivery-experience-rca", "equipment-utilization-rca"]]
 
 def candidates(soup):
     out = []
