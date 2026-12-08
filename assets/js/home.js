@@ -4,6 +4,20 @@
   const base = "assets/data/";
   const axisPct = { ticks: { callback: (v) => v + "%" } };
 
+  whenVisible(document.getElementById("mini-yt"), async () => {
+    const d = await load(base + "youtube-news.json");
+    const t = d.topics.filter((r) => r.topic !== "Other").sort((a, b) => b.median_vpi - a.median_vpi);
+    new Chart(document.getElementById("mini-yt"), {
+      type: "bar",
+      data: { labels: t.map((r) => r.topic), datasets: [{ data: t.map((r) => r.median_vpi), backgroundColor: t.map((r) => (r.median_vpi >= 1 ? c.teal : c.amber)), barThickness: 11 }] },
+      options: {
+        indexAxis: "y",
+        scales: { x: { min: 0, grid: { color: c.grid } }, y: { grid: { display: false }, ticks: { color: "#b0c0cb", font: { size: 10 } } } },
+        plugins: { tooltip: { callbacks: { label: (i) => ` median VPI ${i.raw.toFixed(2)}`, afterLabel: (i) => ` ${(100 * t[i.dataIndex].share).toFixed(1)}% of uploads` } } },
+      },
+    });
+  });
+
   whenVisible(document.getElementById("mini-sap"), async () => {
     const d = await load(base + "sap-migration.json");
     const objs = ["Supplier", "AP open item", "Employee"];

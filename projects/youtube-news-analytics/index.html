@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>YouTube Content Performance Analysis: Indonesian News Channels | Devin Lee</title>
+<meta content="Analysis of 52,000+ public YouTube videos from CNN Indonesia, Metro TV and tvOneNews: content performance, topics, formats, upload timing, keywords, title patterns, competitor benchmarking and editorial recommendations." name="description"/>
+<meta content="#0c1620" name="theme-color"/>
+<link href="../../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link as="font" crossorigin="" href="../../assets/fonts/bricolage-grotesque.woff2" rel="preload" type="font/woff2"/>
+<link href="../../assets/css/style.css" rel="stylesheet"/>
+</head>
+<body class="case">
+<header class="nav">
+<div class="wrap">
+<a aria-label="Home" class="brand" href="../../">DL<span>.</span></a>
+<button aria-controls="nav-links" aria-expanded="false" class="menu-btn">Menu</button>
+<nav aria-label="Main" class="nav-links" id="nav-links">
+<a href="../../#projects">Projects</a>
+<a href="https://github.com/devinlee14/devinlee14.github.io/tree/main/projects/youtube-news-analytics" rel="noopener" target="_blank">Code</a>
+<button aria-label="Ganti bahasa ke Bahasa Indonesia" class="lang-toggle" type="button"><span class="on">EN</span><span>ID</span></button>
+<a class="cta" href="../../#contact">Contact</a>
+</nav>
+</div>
+</header>
+<main>
+<div class="case-hero">
+<div class="wrap">
+<a class="back" href="../../#projects"><svg aria-hidden="true" fill="none" viewbox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>All projects</a>
+<h1 class="fade-in">YouTube content performance analysis: Indonesian TV news channels</h1>
+<p class="lede fade-in">Indonesian TV newsrooms now publish hundreds of YouTube videos a day. Which of them actually earn views, and why? I collected six months of public data for 52,253 videos from CNN Indonesia, Metro TV and tvOneNews through the YouTube Data API, and analysed what drives performance: topic, format and duration, upload time, keywords and the way headlines are written. I then benchmarked the three channels against each other and turned the findings into five recommendations an editorial team can act on next week.</p>
+<dl class="facts fade-in">
+<div><dt>Data</dt><dd>Real public data: 52,253 videos from 3 channels, collected 8 Dec 2026 via the YouTube Data API v3</dd></div>
+<div><dt>Tools</dt><dd>Python (pandas, NumPy), Chart.js</dd></div>
+<div><dt>Methods</dt><dd>API data collection, topic taxonomy, Video Performance Index, keyword lift, fixed-effects regression, competitor benchmarking</dd></div>
+<div><dt>Audience</dt><dd>Editorial and social media teams of a news publisher</dd></div>
+</dl>
+</div>
+</div>
+
+<section aria-label="Key numbers">
+<div class="wrap">
+<div class="kpis">
+<div class="kpi reveal"><b class="num" id="k-videos">52,253</b><span>videos analysed across three national TV news channels</span></div>
+<div class="kpi reveal"><b class="num"><span id="k-conc">65</span>%</b><span>of all views go to the top 10% of videos</span></div>
+<div class="kpi reveal"><b class="num">+<span id="k-person">74</span>%</b><span>more views when the headline names a public figure, all else equal</span></div>
+<div class="kpi accent reveal"><b class="num"><span id="k-long">2.3</span>×</b><span>views for 10–30 minute videos vs the 1–3 minute clips that make up 44% of uploads, all else equal</span></div>
+</div>
+<p class="note reveal">All data is real and public: titles, upload times, durations and the view, like and comment counts that YouTube shows on every video, collected through the official YouTube Data API on 8 December 2026. Watch time, retention, traffic sources and audience demographics are private to each channel and are not part of this analysis (see Limitations). Findings describe associations in the data, not proven cause and effect.</p>
+</div>
+</section>
+
+<section aria-labelledby="questions">
+<div class="wrap">
+<div class="split">
+<div class="prose reveal from-left">
+<h2 id="questions">Business questions</h2>
+<p>An editorial team publishing 70 to 290 videos a day cannot give every clip the same attention. It needs to know where the views come from, so it can put its best people, thumbnails and time slots behind the stories that will travel. I set out to answer six questions:</p>
+<ol class="clean-num">
+<li><strong>Content:</strong> which topics and videos perform best and worst, and why?</li>
+<li><strong>Metrics:</strong> how do views, engagement rate and views per day differ by format and duration?</li>
+<li><strong>Timing:</strong> which days and hours give a video the best start?</li>
+<li><strong>Keywords and titles:</strong> which words and headline patterns appear in top-performing videos?</li>
+<li><strong>Competitors:</strong> how do the three channels differ in topics, formats, frequency and engagement?</li>
+<li><strong>Strategy:</strong> what should the editorial team do differently?</li>
+</ol>
+</div>
+<div class="reveal from-right">
+<ol class="steps">
+<li><div><h3>Collect</h3><p>Python script on the YouTube Data API: each channel's uploads playlist, then video details in batches of 50.</p></div></li>
+<li><div><h3>Clean and enrich</h3><p>Convert to Jakarta time, drop upcoming live streams, classify format by duration, tag topics, public figures and headline patterns.</p></div></li>
+<li><div><h3>Make videos comparable</h3><p>Video Performance Index: each video's views relative to the median video of the same channel in the same week.</p></div></li>
+<li><div><h3>Analyse</h3><p>Performance by topic, format, time slot and keyword; a regression to separate the effect of headline patterns from topic, format and timing.</p></div></li>
+<li><div><h3>Benchmark and recommend</h3><p>Compare the three channels and turn the findings into editorial actions.</p></div></li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="data">
+<div class="wrap">
+<h2 class="reveal" id="data">Data and method</h2>
+<div class="split">
+<div class="prose reveal from-left">
+<p><strong>Collection.</strong> A Python script reads each channel's public uploads playlist through the YouTube Data API and requests the details of every video: title, upload time, duration, views, likes, comments, tags and whether it was a live stream. Collecting all 52,253 videos used about 2,100 of the free 10,000 daily API units.</p>
+<p><strong>One API limit shaped the design.</strong> The API returns at most the 20,000 most recent uploads per channel. Metro TV publishes almost 290 videos a day, so its data only reaches back to late September. For a fair comparison, every cross-channel analysis uses the same window, <strong>1 October to 30 November 2026 (30,880 videos)</strong>, and leaves out the last week, whose videos are still collecting views. CNN Indonesia's full six months are used for the trend analysis.</p>
+<p><strong>A fair performance measure.</strong> Raw views favour big channels and older videos. The <strong>Video Performance Index (VPI)</strong> divides a video's views by the median views of its own channel in the same week. A VPI of 2.0 means twice as many views as a typical video from that channel that week, so a Metro TV clip and a tvOneNews clip can be compared directly.</p>
+<p><strong>Topics.</strong> Headlines are classified into ten topics with a keyword taxonomy in Indonesian, for example <em>tersangka, sidang, KPK</em> for Crime &amp; law and <em>gempa, banjir, karhutla</em> for Disaster &amp; environment. 79% of videos fall into a topic; the rest stay "Other".</p>
+</div>
+<div class="reveal from-right">
+<div class="chart-card">
+<h3>Data collected per channel</h3>
+<p class="sub">Subscribers at collection date; analysis window = 1 Oct–30 Nov 2026</p>
+<div class="table-wrap"><table class="data" id="t-cov"><thead><tr><th>Channel</th><th class="r">Subscribers</th><th class="r">Videos fetched</th><th>Oldest video</th><th class="r">In window</th></tr></thead><tbody></tbody></table></div>
+</div>
+<div class="chart-card" style="margin-top:14px">
+<div class="code-head"><span>analysis.py</span><a href="https://github.com/devinlee14/devinlee14.github.io/blob/main/projects/youtube-news-analytics/src/analysis.py" rel="noopener" target="_blank">Full file on GitHub</a></div>
+<pre class="code"><code><span class="c"># engagement rate and views per day since upload</span>
+v[<span class="s">"engagement"</span>] = (v.likes + v.comments) / v.views
+v[<span class="s">"views_per_day"</span>] = v.views / v.age_days.<span class="f">clip</span>(lower=1)
+
+<span class="c"># Video Performance Index: views vs the median video</span>
+<span class="c"># of the same channel in the same week</span>
+v[<span class="s">"week"</span>] = v.pub.dt.<span class="f">to_period</span>(<span class="s">"W-SUN"</span>).dt.start_time
+v[<span class="s">"vpi"</span>] = v.views / v.<span class="f">groupby</span>([<span class="s">"channel"</span>, <span class="s">"week"</span>]) \
+                       .views.<span class="f">transform</span>(<span class="s">"median"</span>)
+
+<span class="c"># top 10% performers within each channel</span>
+w[<span class="s">"top10"</span>] = w.vpi &gt;= w.<span class="f">groupby</span>(<span class="s">"channel"</span>).vpi \
+                     .<span class="f">transform</span>(<span class="k">lambda</span> s: s.<span class="f">quantile</span>(0.9))</code></pre>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="compete">
+<div class="wrap">
+<h2 class="reveal" id="compete">Three channels, three strategies</h2>
+<div class="split">
+<div class="chart-card reveal from-left">
+<h3>Volume vs typical reach</h3>
+<p class="sub">Oct–Nov 2026. Uploads per day vs median views per video; bubble size = total views</p>
+<div class="chart-box"><canvas id="c-strategy"></canvas></div>
+</div>
+<div class="prose reveal from-right">
+<p><strong>tvOneNews wins on reach.</strong> It earned 4.6 million views a day in October and November, 1.8 times Metro TV and 4.5 times CNN Indonesia, with the highest median views per video (8,300). Its videos are longer, a median of 5.8 minutes, and 23% of them are Crime &amp; law stories.</p>
+<p><strong>Metro TV plays a volume game.</strong> It uploads 288 videos a day, almost twice as many as tvOneNews, mostly 1–3 minute clips and 21% tagged as Shorts. The typical video gets only 2,500 views, the lowest of the three. Volume buys total reach, but each clip is spread thin.</p>
+<p><strong>CNN Indonesia is the most selective.</strong> It uploads 67 videos a day with a mid-range median of 4,400 views. For its 12 million subscribers it earns the fewest daily views per subscriber, 85 per 1,000, against 230 at Metro TV and 280 at tvOneNews. That makes it the channel with the most room to grow.</p>
+<p><strong>All three are hit-driven.</strong> The top 10% of videos earn about two-thirds of each channel's views. The editorial question is not "how many videos", but "which ten stories a day get the full treatment".</p>
+</div>
+</div>
+<div class="chart-card reveal" style="margin-top:18px">
+<h3>Channel benchmark</h3>
+<p class="sub">Analysis window 1 Oct–30 Nov 2026. Engagement rate = (likes + comments) / views</p>
+<div class="table-wrap"><table class="data" id="t-bench"><thead><tr><th>Metric</th><th class="r">CNN Indonesia</th><th class="r">Metro TV</th><th class="r">tvOneNews</th></tr></thead><tbody></tbody></table></div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="topics">
+<div class="wrap">
+<h2 class="reveal" id="topics">Which topics perform</h2>
+<div class="split">
+<div class="chart-card reveal from-left">
+<h3>Performance by topic</h3>
+<p class="sub">Median Video Performance Index (1.0 = typical video of that channel and week). Hover for share of uploads and views.</p>
+<div class="chips" id="topic-ch" style="margin-bottom:12px"></div>
+<div class="chart-box tall"><canvas id="c-topic"></canvas></div>
+</div>
+<div class="prose reveal from-right">
+<p><strong>Crime &amp; law and politics lead.</strong> Crime &amp; law videos get 55% more views than a typical video, and politics 43% more. Together they make up a third of uploads but half of all views. Sports does well too, from a small base.</p>
+<p><strong>Disaster and economy stories under-perform.</strong> They make up 19% of uploads, yet the typical video gets 30% fewer views than average. These stories matter for public service, so the answer is not to drop them but to package them differently. Stories with a person, a consequence or a question in the headline do better (see headline patterns below).</p>
+<p><strong>The same pattern holds after controls.</strong> In the regression, which compares videos from the same channel and week with the same format and time slot, Crime &amp; law videos still earn 60% more views and Disaster &amp; environment 15% fewer than unclassified videos.</p>
+<p><strong>Engagement is low everywhere.</strong> The median engagement rate is 0.3–0.4%: news audiences watch, but rarely like or comment. Longer formats (10–30 minutes) reach 0.5%, the highest of any format.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="format">
+<div class="wrap">
+<h2 class="reveal" id="format">Format and duration</h2>
+<div class="split">
+<div class="prose reveal from-left">
+<p><strong>The most common format performs worst.</strong> 1–3 minute clips make up 44% of all uploads, and 58% at Metro TV. They have the lowest Video Performance Index of any format: 0.80, or 20% below a typical video.</p>
+<p><strong>Longer videos win.</strong> 10–30 minute videos, typically full segments, dialogues and explainers, have a median VPI of 2.19 and land in the top 10% almost a quarter of the time. In the regression they earn 131% more views than a 1–3 minute clip on the same topic, channel, week and time slot. Videos of 30 minutes and more, mostly full broadcasts and live streams, do even better at +179%.</p>
+<p><strong>Very short videos also beat short clips.</strong> Videos under a minute (+43%) do better than 1–3 minute clips. The 1–3 minute clip is too long to work as a vertical Short and too short to tell the full story.</p>
+<p>tvOneNews is the only channel whose main format is 3–10 minutes (61% of uploads), which helps explain its lead in views per video.</p>
+</div>
+<div class="chart-card reveal from-right">
+<h3>Performance by duration</h3>
+<p class="sub">Bars: median VPI. Line: share of uploads. All three channels, Oct–Nov 2026.</p>
+<div class="chart-box"><canvas id="c-format"></canvas></div>
+<h4 class="mini-h" style="margin-top:18px">Format mix by channel</h4>
+<div class="chart-box" style="min-height:170px"><canvas id="c-formatmix"></canvas></div>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="timing">
+<div class="wrap">
+<h2 class="reveal" id="timing">When to publish</h2>
+<div class="split">
+<div class="chart-card reveal from-left">
+<h3>Performance by day and time of upload</h3>
+<p class="sub">Median VPI per weekday and 3-hour block (WIB). Darker = better. Hover for number of uploads.</p>
+<div class="heatmap" id="heat"></div>
+<div class="heat-legend"><span>Below typical</span><i></i><span>Above typical</span></div>
+</div>
+<div class="prose reveal from-right">
+<p><strong>Evening and late night are the best slots.</strong> Videos uploaded between 18:00 and 21:00 WIB perform best. Morning to mid-afternoon uploads (06:00–18:00) earn 22–26% fewer views in the regression, even though that is when most videos are published. Videos posted after 21:00 also do well. Audiences catch up on the day's news after work.</p>
+<p><strong>Weekends outperform weekdays.</strong> Videos uploaded on Saturday and Sunday earn 11–18% more views than Monday uploads, while the three channels publish 12–20% fewer videos at weekends. Less competition from the newsroom's own output, and more free time for viewers.</p>
+<p><strong>Supply does not match demand.</strong> 63% of uploads go out between 06:00 and 18:00, following the TV bulletin schedule as morning and midday segments are clipped for YouTube. That is not when YouTube viewers are most active.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="titles">
+<div class="wrap">
+<h2 class="reveal" id="titles">Keywords and headline patterns</h2>
+<div class="split">
+<div class="chart-card reveal from-left">
+<h3>Effect of headline patterns on views</h3>
+<p class="sub">% difference in views vs headlines without the pattern, controlling for channel, week, topic, format, hour and weekday. Lines = 95% confidence interval.</p>
+<div class="chart-box tall"><canvas id="c-pattern"></canvas></div>
+</div>
+<div class="prose reveal from-right">
+<p>To see which headline choices matter, I compared videos from the same channel and week, on the same topic, format and time slot, with a regression on log views. The effects below are therefore not just "politics videos get more views".</p>
+<p><strong>People drive clicks.</strong> Naming a public figure is the strongest single pattern: <strong>+74% views</strong>. Viewers follow people more than institutions.</p>
+<p><strong>Curiosity and emotion work, with care.</strong> A question mark adds 33%, an exclamation mark 43%, and emotional or curiosity words such as <em>terungkap, blak-blakan, murka</em> 32%. A "Breaking News" label adds 18%.</p>
+<p><strong>Some habits hurt.</strong> ALL-CAPS words cost 11%, and numbers in the headline slightly reduce views (−4%). Headline length makes no measurable difference.</p>
+<p class="small-note">The model explains 17% of the variation in views within a channel-week. Most of what makes a news video travel is the story itself, so these patterns help a good story; they do not rescue a weak one.</p>
+</div>
+</div>
+<div class="grid-2" style="margin-top:18px">
+<div class="chart-card reveal">
+<h3>Keywords over-represented in top videos</h3>
+<p class="sub">Lift = how much more often a word appears in top-10% videos than in all videos. Words in at least 60 videos and on all channels.</p>
+<ul class="bars" id="kw-top" style="margin-top:16px"></ul>
+</div>
+<div class="chart-card reveal">
+<h3>Keywords that rarely reach the top</h3>
+<p class="sub">Words in at least 60 videos with no or very few top-10% videos</p>
+<ul class="bars" id="kw-bottom" style="margin-top:16px"></ul>
+<h4 class="mini-h" style="margin-top:20px">Public figures in headlines</h4>
+<div class="table-wrap"><table class="data" id="t-people"><thead><tr><th>Name in headline</th><th class="r">Videos</th><th class="r">Median VPI</th><th class="r">In top 10%</th></tr></thead><tbody></tbody></table></div>
+</div>
+</div>
+<p class="note reveal" style="margin-top:18px">The strongest keywords are not topics but <strong>story angles</strong>: <em>putusan</em> (ruling), <em>kronologi</em> (chronology), <em>polemik</em> (controversy), <em>gugatan</em> (lawsuit), <em>nasib</em> (fate). Each promises a development or an explanation. Words describing ceremonies, awards and programmes (<em>penghargaan, meriahkan, penguatan, anggaran</em>) almost never reach the top 10%.</p>
+</div>
+</section>
+
+<section aria-labelledby="trend">
+<div class="wrap">
+<h2 class="reveal" id="trend">Six-month trend: CNN Indonesia</h2>
+<div class="split">
+<div class="chart-card reveal from-left">
+<h3>Topic mix of uploads by month</h3>
+<p class="sub">CNN Indonesia, June–November 2026. Share of videos per topic ("Other" not shown).</p>
+<div class="chart-box tall"><canvas id="c-trend"></canvas></div>
+</div>
+<div class="prose reveal from-right">
+<p>CNN Indonesia is the only channel with a full six months of data, which shows how the news agenda moves the content mix.</p>
+<p><strong>The agenda drives the mix.</strong> Disaster &amp; environment coverage jumped from 5% of uploads in July to 20% in August and stayed high until October, during the forest fire and haze season. Politics rose to 16% in November, double its share in June to September.</p>
+<p><strong>Reach grew, engagement fell.</strong> The median video earned about 2,300 views in June to August and about 4,400 from September onwards, while the engagement rate halved from 0.85% to 0.38%. More people are reaching the videos, probably through recommendations rather than subscriptions, but fewer interact. This is a question for the channel's own analytics (traffic sources), which public data cannot answer.</p>
+<div class="table-wrap" style="margin-top:14px"><table class="data" id="t-monthkw"><thead><tr><th>Month</th><th>Most-viewed headline keywords</th></tr></thead><tbody></tbody></table></div>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="top">
+<div class="wrap">
+<h2 class="reveal" id="top">Most-viewed videos, Oct–Nov 2026</h2>
+<div class="chart-card reveal">
+<div class="chips" id="top-ch" style="margin-bottom:14px"></div>
+<div class="table-wrap"><table class="data" id="t-top"><thead><tr><th>Video</th><th>Topic</th><th>Format</th><th class="r">Views</th><th class="r">Engagement</th></tr></thead><tbody></tbody></table></div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="recs">
+<div class="wrap">
+<h2 class="reveal" id="recs">Recommendations for the editorial team</h2>
+<ul class="recs">
+<li class="reveal"><h3>1. Give the daily top ten the full treatment</h3><p>Two-thirds of views come from 10% of videos. Each morning, pick the ten stories most likely to travel (people, legal developments, political controversy) and give them the best thumbnail, a crafted headline and a prime-time slot, instead of spreading effort evenly over 100–300 uploads.</p></li>
+<li class="reveal"><h3>2. Replace 1–3 minute clips with two formats</h3><p>Cut the volume of 1–3 minute clips, the most common and weakest format, and move effort to vertical Shorts under a minute (+43%) and 10–30 minute segments and explainers (+131%). This matters most for Metro TV, where 58% of uploads are 1–3 minute clips.</p></li>
+<li class="reveal"><h3>3. Publish for YouTube's prime time, not TV's</h3><p>Schedule the strongest videos for the evening and the weekend: daytime uploads earn 22–26% fewer views than those posted at 18:00–21:00 WIB, and weekend uploads 11–18% more than Monday's. Daytime TV bulletins can still be clipped, but the best pieces should be held for the evening.</p></li>
+<li class="reveal"><h3>4. Write headlines around people and questions</h3><p>Lead with the person (+74%), use a real question (+33%) or a development word such as <em>putusan</em> or <em>kronologi</em>, and drop ALL-CAPS words (−11%). For disaster and economy stories, the weakest topics, put the affected people and the consequence in the headline.</p></li>
+<li class="reveal"><h3>5. Track VPI weekly and test before scaling</h3><p>Use the Video Performance Index as the weekly team metric, since it is fair across shows and weeks. Validate these findings with A/B tests of thumbnails and titles (YouTube's built-in test feature) and with private analytics such as watch time, retention and traffic source.</p></li>
+</ul>
+</div>
+</section>
+
+<section aria-labelledby="limits">
+<div class="wrap">
+<h2 class="reveal" id="limits">Limitations</h2>
+<div class="split">
+<div class="prose reveal from-left">
+<p><strong>No watch time or retention.</strong> Average view duration, retention, impressions, click-through rate, traffic sources and audience demographics are visible only to the channel owner in YouTube Studio. Views are a proxy for reach, not for how much of a video people watched.</p>
+<p><strong>One snapshot in time.</strong> All counts were taken on 8 December 2026. "Views per day since upload" is an average, not a growth curve. Videos aged 7 to 70 days have similar median views, which suggests news videos earn most of their views within the first week, but measuring real growth needs a second collection. The script can simply be run again a week later.</p>
+<p><strong>API coverage.</strong> The API returns at most 20,000 recent uploads per channel, so Metro TV's data starts on 29 September and tvOneNews's on 31 July. Cross-channel results therefore use October–November only.</p>
+</div>
+<div class="prose reveal from-right">
+<p><strong>Rule-based topics.</strong> Topics come from a keyword taxonomy on headlines, so some videos are misclassified and 21% remain "Other". A trained text classifier or manual labelling of a sample would improve accuracy.</p>
+<p><strong>Association, not causation.</strong> The regression controls for channel, week, topic, format and timing, but not for the story's newsworthiness, the thumbnail, or YouTube's recommendation system. A headline with a public figure may perform better partly because such stories are bigger news. A/B tests are the right way to confirm cause and effect.</p>
+<p><strong>Three channels, two months.</strong> Findings describe national TV news on YouTube in late 2026 and may change with the news cycle. Raw data is not redistributed, in line with the YouTube API terms; the repository contains the collection script and aggregated results, so anyone can reproduce the analysis with their own API key.</p>
+</div>
+</div>
+<a class="next-case reveal" href="../sap-data-migration/">
+<div><small>Next project</small><strong>SAP S/4HANA data migration simulation</strong></div>
+<svg aria-hidden="true" fill="none" viewbox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"></path></svg>
+</a>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Devin Lee</span><a href="https://github.com/devinlee14/devinlee14.github.io/tree/main/projects/youtube-news-analytics" rel="noopener" target="_blank">Code and README on GitHub</a></div></footer>
+<script src="../../assets/vendor/lenis.min.js"></script>
+<script src="../../assets/vendor/chart.umd.min.js"></script>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/youtube-news.js"></script>
+</body>
+</html>

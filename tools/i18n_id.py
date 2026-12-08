@@ -778,3 +778,18 @@ ID.update({
 "Functional consultants": "Functional consultant",
 "Cost centres, bank master, payment terms, reconciliation accounts": "Cost centre, master bank, termin pembayaran, akun rekonsiliasi",
 })
+
+# ---------------------------------------------------------------- YouTube news analytics (home card)
+ID.update({
+"Seven end-to-end projects, from raw data to recommendation. Every number on this site is produced by code you can read and rerun on GitHub.":
+  "Tujuh project end-to-end, dari data mentah sampai rekomendasi. Setiap angka di situs ini dihasilkan oleh kode yang bisa Anda baca dan jalankan ulang di GitHub.",
+"Real data": "Data asli",
+"Content analytics": "Analitik konten",
+"YouTube content performance analysis: Indonesian TV news channels": "Analisis performa konten YouTube: kanal berita TV Indonesia",
+"52,253 public videos from CNN Indonesia, Metro TV and tvOneNews, collected through the YouTube Data API and analysed in Python: which topics, formats, upload times, keywords and headline patterns drive views and engagement, how the three channels' strategies differ, and five recommendations for an editorial team.":
+  "52.253 video publik dari CNN Indonesia, Metro TV, dan tvOneNews, diambil lewat YouTube Data API dan dianalisis dengan Python: topik, format, waktu upload, kata kunci, dan pola judul apa yang mendorong views dan engagement, bagaimana strategi ketiga kanal berbeda, serta lima rekomendasi untuk tim redaksi.",
+"more views when a headline names a public figure, and 2.3× the views for 10–30 minute videos vs 1–3 minute clips, all else equal":
+  "views lebih tinggi saat judul menyebut nama tokoh publik, dan video 10–30 menit mendapat 2,3× views dibanding klip 1–3 menit, dengan faktor lain sama",
+"Performance by topic": "Performa per topik",
+"median VPI, 1.0 = typical video": "median VPI, 1,0 = video pada umumnya",
+})
