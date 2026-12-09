@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script async="" src="https://www.googletagmanager.com/gtm.js?id=GTM-WL9J43KT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Event Tracking with Google Tag Manager and GA4 | Devin Lee</title>
+<meta content="A tracking plan, dataLayer events, Google Tag Manager tags, triggers and variables, and a documented QA process with Tag Assistant and GA4 DebugView, implemented live on this portfolio site." name="description"/>
+<meta content="#0c1620" name="theme-color"/>
+<link href="../../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link as="font" crossorigin="" href="../../assets/fonts/bricolage-grotesque.woff2" rel="preload" type="font/woff2"/>
+<link href="../../assets/css/style.css" rel="stylesheet"/>
+</head>
+<body class="case">
+<header class="nav">
+<div class="wrap">
+<a aria-label="Home" class="brand" href="../../">DL<span>.</span></a>
+<button aria-controls="nav-links" aria-expanded="false" class="menu-btn">Menu</button>
+<nav aria-label="Main" class="nav-links" id="nav-links">
+<a data-id="Project" href="../../#projects">Projects</a>
+<a data-id="Kode" href="https://github.com/devinlee14/devinlee14.github.io/tree/main/projects/gtm-ga4-tracking" rel="noopener" target="_blank">Code</a>
+<button aria-label="Ganti bahasa ke Bahasa Indonesia" class="lang-toggle" type="button"><span class="on">EN</span><span>ID</span></button>
+<a class="cta" data-id="Kontak" href="../../#contact">Contact</a>
+</nav>
+</div>
+</header>
+<main>
+<div class="case-hero">
+<div class="wrap">
+<a class="back" data-id='&lt;svg aria-hidden="true" fill="none" viewbox="0 0 16 16"&gt;&lt;path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"&gt;&lt;/path&gt;&lt;/svg&gt;Semua project' href="../../#projects"><svg aria-hidden="true" fill="none" viewbox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>All projects</a>
+<h1 class="fade-in" data-id="Event tracking dengan Google Tag Manager dan GA4 di situs ini">Event tracking with Google Tag Manager and GA4 on this site</h1>
+<p class="lede fade-in" data-id="Pageview hanya memberi tahu bahwa seseorang datang. Pageview tidak memberi tahu project mana yang dibuka, apakah dibaca sampai habis, atau apakah pengunjung lanjut ke kode atau ke LinkedIn. Saya menyusun tracking plan untuk portfolio ini, mengirim event bernama rapi ke dataLayer, mengatur Google Tag Manager untuk meneruskannya ke Google Analytics 4, dan menguji setiap event di Tag Assistant dan GA4 DebugView sebelum dipublikasikan. Tracking yang dijelaskan di sini sedang berjalan di halaman ini.">A pageview tells you someone arrived. It does not tell you which project they opened, whether they read it to the end, or whether they went on to the code or to LinkedIn. I wrote a tracking plan for this portfolio, pushed clean named events into the dataLayer, configured Google Tag Manager to send them to Google Analytics 4, and tested every event in Tag Assistant and GA4 DebugView before publishing. The tracking you are reading about is running on this page now.</p>
+<dl class="facts fade-in">
+<div><dt>Data</dt><dd data-id="Data event asli dari website ini, dikumpulkan di GA4 sejak 8 Des 2026">Live event data from this website, collected in GA4 since 8 Dec 2026</dd></div>
+<div><dt>Tools</dt><dd>Google Tag Manager, Google Analytics 4, Tag Assistant, GA4 DebugView, JavaScript</dd></div>
+<div><dt data-id="Metode">Methods</dt><dd data-id="Tracking plan, event dataLayer, tag, trigger dan variable, pengujian preview, validasi data, custom dimension">Tracking plan, dataLayer events, tags, triggers and variables, preview testing, data validation, custom dimensions</dd></div>
+<div><dt data-id="Pengguna">Audience</dt><dd data-id="Pengunjung situs ini; set-up yang sama cocok untuk website konten atau media mana pun">Visitors to this site; the same set-up fits any content or media website</dd></div>
+</dl>
+</div>
+</div>
+<section aria-label="Key numbers">
+<div class="wrap">
+<div class="kpis">
+<div class="kpi reveal"><b class="num">5</b><span data-id="custom event dilacak: empat jenis klik ditambah scroll depth">custom events tracked: four kinds of click plus scroll depth</span></div>
+<div class="kpi reveal"><b class="num">11</b><span data-id="komponen GTM: 3 tag, 2 trigger, dan 6 variable, dipublikasikan sebagai satu versi">GTM components: 3 tags, 2 triggers and 6 variables, published as one version</span></div>
+<div class="kpi accent reveal"><b class="num">10/10</b><span data-id="test case lolos di Tag Assistant, GA4 DebugView, dan di situs live">test cases passed in Tag Assistant, GA4 DebugView and on the live site</span></div>
+<div class="kpi reveal"><b class="num">6</b><span data-id="parameter event didaftarkan sebagai custom dimension GA4 untuk pelaporan">event parameters registered as GA4 custom dimensions for reporting</span></div>
+</div>
+<p class="note reveal" data-id='Tracking aktif sejak 8 Desember 2026. Halaman ini mendokumentasikan implementasi dan pengujiannya, bukan jumlah pengunjung: sebagian besar trafik hari pertama berasal dari pengujian saya sendiri, dan perlu beberapa minggu kunjungan nyata sebelum analisis trafik bermakna (lihat &lt;a href="#limits"&gt;Keterbatasan&lt;/a&gt;).'>Tracking has been live since 8 December 2026. This page documents the implementation and its testing, not visitor numbers: most of the first day's traffic was my own testing, and a few weeks of real visits are needed before traffic analysis means anything (see <a href="#limits">Limitations</a>).</p>
+</div>
+</section>
+<section aria-labelledby="questions">
+<div class="wrap">
+<div class="split">
+<div class="prose reveal from-left">
+<h2 data-id="Apa yang harus dijawab oleh tracking" id="questions">What the tracking should answer</h2>
+<p data-id="Portfolio adalah produk kecil dengan satu tugas: membawa pembaca dari halaman utama ke bukti kerja. Data bawaan GA4 menghitung page view, sesi, dan klik keluar, tetapi tidak bisa mengatakan kartu project mana yang diklik atau seberapa jauh studi kasus dibaca. Saya menyusun tracking plan berdasarkan empat pertanyaan:">A portfolio is a small product with one job: getting a reader from the home page to the evidence. Default GA4 data counts page views, sessions and outbound clicks, but it cannot say which project card was clicked or how far a case study was read. I wrote the tracking plan around four questions:</p>
+<ol class="clean-num">
+<li data-id="&lt;strong&gt;Minat:&lt;/strong&gt; project mana yang dibuka pengunjung, dan dari bagian halaman mana?"><strong>Interest:</strong> which projects do visitors open, and from where on the page?</li>
+<li data-id="&lt;strong&gt;Kedalaman:&lt;/strong&gt; apakah mereka membaca studi kasus sampai habis, atau pergi setelah layar pertama?"><strong>Depth:</strong> do they read a case study to the end, or leave after the first screen?</li>
+<li data-id="&lt;strong&gt;Tindakan:&lt;/strong&gt; apakah mereka lanjut ke kode, LinkedIn, atau email?"><strong>Action:</strong> do they go on to the code, LinkedIn or email?</li>
+<li data-id="&lt;strong&gt;Bahasa:&lt;/strong&gt; berapa banyak pengunjung yang mengganti bahasa ke Bahasa Indonesia?"><strong>Language:</strong> how many visitors switch the site to Bahasa Indonesia?</li>
+</ol>
+</div>
+<div class="reveal from-right">
+<ol class="steps">
+<li><div><h3 data-id="Rencanakan">Plan</h3><p data-id="Daftar event, parameter, dan aturan penamaan sebelum menulis kode.">List the events, their parameters and naming rules before writing any code.</p></div></li>
+<li><div><h3 data-id="Pasang">Instrument</h3><p data-id="Script kecil mengirim event bernama ke dataLayer saat pengunjung mengklik.">A small script pushes named events into the dataLayer when a visitor clicks.</p></div></li>
+<li><div><h3 data-id="Atur">Configure</h3><p data-id="Variable GTM membaca parameter, trigger mendengarkan event, tag mengirimnya ke GA4.">GTM variables read the parameters, triggers listen for the events, tags send them to GA4.</p></div></li>
+<li><div><h3 data-id="Uji">Test</h3><p data-id="Sepuluh test case di GTM Preview, Tag Assistant, dan GA4 DebugView sebelum apa pun live.">Ten test cases in GTM Preview, Tag Assistant and GA4 DebugView before anything goes live.</p></div></li>
+<li><div><h3 data-id="Publikasikan dan laporkan">Publish and report</h3><p data-id="Publikasikan versi container dan daftarkan parameter sebagai custom dimension.">Publish the container version and register the parameters as custom dimensions.</p></div></li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section aria-labelledby="how">
+<div class="wrap">
+<h2 class="reveal" data-id="Alur data" id="how">How the data flows</h2>
+<div class="flow reveal">
+<div class="flow-step"><small>1. Website</small><strong>dataLayer.push</strong><p data-id="Halaman mengumumkan apa yang terjadi: &lt;code&gt;view_code&lt;/code&gt;, dengan &lt;code&gt;project_id&lt;/code&gt;.">The page announces what happened: <code>view_code</code>, with <code>project_id</code>.</p></div>
+<div class="flow-step"><small data-id="2. Trigger GTM">2. GTM trigger</small><strong data-id="Kapan bertindak">When to act</strong><p data-id="Trigger custom event mencocokkan keempat nama event.">A custom-event trigger matches the four event names.</p></div>
+<div class="flow-step"><small data-id="3. Variable GTM">3. GTM variables</small><strong data-id="Apa yang dikirim">What to send</strong><p data-id="Data Layer Variable membaca &lt;code&gt;project_id&lt;/code&gt;, &lt;code&gt;link_location&lt;/code&gt;, dan lainnya.">Data Layer Variables read <code>project_id</code>, <code>link_location</code> and others.</p></div>
+<div class="flow-step"><small data-id="4. Tag GTM">4. GTM tag</small><strong data-id="Ke mana dikirim">Where to send</strong><p data-id="Tag GA4 Event mengirim event beserta parameternya ke GA4.">A GA4 Event tag sends the event and its parameters to GA4.</p></div>
+<div class="flow-step"><small>5. GA4</small><strong data-id="Laporan">Report</strong><p data-id="DebugView, Realtime, dan laporan, dengan parameter sebagai custom dimension.">DebugView, Realtime and reports, with parameters as custom dimensions.</p></div>
+</div>
+<div class="split" style="margin-top:28px">
+<div class="prose reveal from-left">
+<p data-id="&lt;strong&gt;Kenapa dataLayer, bukan click trigger GTM.&lt;/strong&gt; GTM bisa melacak klik sendiri dengan mencocokkan class CSS atau teks link, tetapi cara itu diam-diam rusak saat desain atau kata-kata halaman berubah, dan situs ini punya dua bahasa. Sebagai gantinya, situs mengirim event dengan nama tetap dan nilai yang bersih, dan GTM hanya memutuskan apa yang dilakukan dengannya. Website mengatakan &lt;em&gt;apa yang terjadi&lt;/em&gt;; GTM memutuskan &lt;em&gt;ke mana datanya pergi&lt;/em&gt;."><strong>Why a dataLayer instead of GTM's click triggers.</strong> GTM can track clicks on its own by matching CSS classes or link text, but that breaks quietly the next time the page design or wording changes, and this site has two languages. Instead, the site pushes events with stable names and clean values, and GTM only decides what to do with them. The website says <em>what happened</em>; GTM decides <em>where it goes</em>.</p>
+<p data-id="&lt;strong&gt;Tag, trigger, variable.&lt;/strong&gt; &lt;em&gt;Tag&lt;/em&gt; adalah apa yang dikirim, &lt;em&gt;trigger&lt;/em&gt; adalah kapan dikirim, dan &lt;em&gt;variable&lt;/em&gt; adalah nilai yang dibutuhkan tag atau trigger. Google tag memuat GA4 di setiap halaman. Satu tag GA4 Event menangani keempat event klik, karena nama event-nya memakai variable bawaan &lt;code&gt;{{Event}}&lt;/code&gt;, sehingga event baru cukup ditambah lewat dataLayer dan satu nama lagi di trigger."><strong>Tag, trigger, variable.</strong> A <em>tag</em> is what gets sent, a <em>trigger</em> is when it gets sent, and a <em>variable</em> is a value the tag or trigger needs. The Google tag loads GA4 on every page. One GA4 Event tag handles all four click events, because its event name is the built-in <code>{{Event}}</code> variable, so a new event only needs a dataLayer push and one more name in the trigger.</p>
+</div>
+<div class="prose reveal from-right">
+<p data-id="&lt;strong&gt;Scroll depth tanpa kode.&lt;/strong&gt; Trigger Scroll Depth bawaan GTM aktif di 25%, 50%, dan 75% halaman. Event-nya saya beri nama &lt;code&gt;scroll_depth&lt;/code&gt;, bukan &lt;code&gt;scroll&lt;/code&gt;, karena GA4 sudah mengirim event &lt;code&gt;scroll&lt;/code&gt; sendiri di 90%. Nama yang berbeda mencegah keduanya tercampur, dan bersama-sama keduanya membentuk funnel membaca empat tahap: 25, 50, 75, dan 90%."><strong>Scroll depth without code.</strong> GTM's built-in Scroll Depth trigger fires at 25%, 50% and 75% of the page. I named the event <code>scroll_depth</code>, not <code>scroll</code>, because GA4 already sends its own <code>scroll</code> event at 90%. Different names keep the two from mixing, and together they give a four-step reading funnel: 25, 50, 75 and 90%.</p>
+<p data-id="&lt;strong&gt;Tanpa data pribadi.&lt;/strong&gt; Klik pada link email mengirim &lt;code&gt;link_type = email&lt;/code&gt; tetapi tidak pernah alamatnya, karena aturan GA4 melarang data pribadi di dalam event. Fitur redaksi email GA4 juga aktif, dan footer halaman utama memberi tahu pengunjung bahwa situs ini memakai Google Analytics."><strong>No personal data.</strong> Clicks on the email link send <code>link_type = email</code> but never the address, because GA4's terms forbid personal data in events. GA4's email redaction is also switched on, and the footer of the home page tells visitors that the site uses Google Analytics.</p>
+</div>
+</div>
+</div>
+</section>
+<section aria-labelledby="plan">
+<div class="wrap">
+<h2 class="reveal" id="plan">Tracking plan</h2>
+<div class="chart-card reveal">
+<h3 data-id="Custom event yang dikirim lewat GTM">Custom events sent through GTM</h3>
+<p class="sub" data-id="Nama mengikuti aturan GA4: snake_case huruf kecil, kata kerja atau objek di depan, di bawah 40 karakter, parameter dipakai ulang antar event.">Names follow GA4's rules: lower-case snake_case, verb or object first, under 40 characters, parameters reused across events.</p>
+<div class="table-wrap wide-table"><table class="data"><thead><tr><th>Event</th><th data-id="Aktif saat pengunjung">Fires when a visitor</th><th data-id="Parameter">Parameters</th><th data-id="Contoh dari pengujian">Example from testing</th></tr></thead><tbody>
+<tr><td><code>select_project</code></td><td data-id='membuka studi kasus dari kartu project, judul, atau link "project berikutnya"'>opens a case study from a project card, title or "next project" link</td><td>project_id, link_location, page_project</td><td>project_id = youtube-news-analytics</td></tr>
+<tr><td><code>view_code</code></td><td data-id="membuka folder kode sebuah project di GitHub">opens a project's code folder on GitHub</td><td>project_id, link_location, page_project</td><td>project_id = sap-data-migration, link_location = nav</td></tr>
+<tr><td><code>social_click</code></td><td data-id="mengklik LinkedIn, profil GitHub, atau link email">clicks LinkedIn, the GitHub profile or the email link</td><td>link_type, link_url, link_location, page_project</td><td>link_type = linkedin, link_location = hero</td></tr>
+<tr><td><code>language_change</code></td><td data-id="mengganti bahasa situs antara Inggris dan Bahasa Indonesia">switches the site between English and Bahasa Indonesia</td><td>language, page_project</td><td>language = id</td></tr>
+<tr><td><code>scroll_depth</code></td><td data-id="scroll melewati 25%, 50%, atau 75% halaman">scrolls past 25%, 50% or 75% of a page</td><td>percent_scrolled</td><td>percent_scrolled = 50</td></tr>
+</tbody></table></div>
+</div>
+<div class="grid-2" style="margin-top:18px">
+<div class="chart-card reveal from-left">
+<h3 data-id="Parameter">Parameters</h3>
+<div class="table-wrap" style="margin-top:12px"><table class="data"><thead><tr><th>Parameter</th><th data-id="Arti">Meaning</th></tr></thead><tbody>
+<tr><td><code>project_id</code></td><td data-id="Nama folder project, sama di kedua bahasa">The project's folder name, the same in both languages</td></tr>
+<tr><td><code>link_location</code></td><td data-id="Posisi link: nav, hero, projects, contact, next_case, atau footer">Where the link sits: nav, hero, projects, contact, next_case or footer</td></tr>
+<tr><td><code>link_type</code></td><td data-id="linkedin, github, atau email">linkedin, github or email</td></tr>
+<tr><td><code>link_url</code></td><td data-id="URL tujuan, tidak pernah dikirim untuk email">Destination URL, never sent for email</td></tr>
+<tr><td><code>language</code></td><td data-id="Bahasa yang dipilih: en atau id">The language chosen: en or id</td></tr>
+<tr><td><code>page_project</code></td><td data-id="Halaman tempat klik terjadi: home atau sebuah project">The page where the click happened: home or a project</td></tr>
+</tbody></table></div>
+</div>
+<div class="chart-card reveal from-right">
+<div class="code-head"><span>tracking.js</span><a data-id="File lengkap di GitHub" href="https://github.com/devinlee14/devinlee14.github.io/blob/main/assets/js/tracking.js" rel="noopener" target="_blank">Full file on GitHub</a></div>
+<pre class="code"><code><span class="c">// one listener for every link on the page</span>
+document.<span class="f">addEventListener</span>(<span class="s">"click"</span>, (e) =&gt; {
+  <span class="k">const</span> a = e.target.<span class="f">closest</span>(<span class="s">"a[href]"</span>);
+  <span class="k">if</span> (!a) <span class="k">return</span>;
+  <span class="k">const</span> base = { page_project: here,
+                 link_location: <span class="f">locationOf</span>(a) };
+
+  <span class="k">if</span> (a.href.<span class="f">startsWith</span>(<span class="s">"mailto:"</span>)) {
+    <span class="c">// the address itself is never sent</span>
+    <span class="f">push</span>({ event: <span class="s">"social_click"</span>,
+           link_type: <span class="s">"email"</span>, ...base });
+  } <span class="k">else if</span> (a.href.<span class="f">includes</span>(REPO + <span class="s">"/tree/main/projects/"</span>)) {
+    <span class="f">push</span>({ event: <span class="s">"view_code"</span>,
+           project_id: <span class="f">slugFrom</span>(a.href), ...base });
+  }
+  <span class="c">// ... linkedin, github, select_project</span>
+}, <span class="k">true</span>);</code></pre>
+</div>
+</div>
+</div>
+</section>
+<section aria-labelledby="gtm">
+<div class="wrap">
+<h2 class="reveal" data-id="Konfigurasi GTM" id="gtm">GTM configuration</h2>
+<div class="chart-card reveal">
+<h3 data-id="Container GTM-WL9J43KT, versi 2">Container GTM-WL9J43KT, version 2</h3>
+<p class="sub" data-id="Dipublikasikan 8 Des 2026. Konfigurasi lengkap ada di repository sebagai file JSON yang bisa di-import.">Published 8 Dec 2026. The full configuration is in the repository as an importable JSON file.</p>
+<div class="table-wrap wide-table"><table class="data"><thead><tr><th data-id="Jenis">Type</th><th data-id="Nama">Name</th><th data-id="Pengaturan">Set-up</th></tr></thead><tbody>
+<tr><td>Tag</td><td>GA4 - Google tag</td><td data-id="Google tag G-10JWDPE8YG, aktif di Initialization - All Pages">Google tag G-10JWDPE8YG, fires on Initialization - All Pages</td></tr>
+<tr><td>Tag</td><td>GA4 - portfolio clicks</td><td data-id="GA4 Event, nama = {{Event}}, enam parameter dari variable">GA4 Event, name = {{Event}}, six parameters from the variables</td></tr>
+<tr><td>Tag</td><td>GA4 - scroll depth</td><td data-id="GA4 Event, nama = scroll_depth, percent_scrolled = {{Scroll Depth Threshold}}">GA4 Event, name = scroll_depth, percent_scrolled = {{Scroll Depth Threshold}}</td></tr>
+<tr><td>Trigger</td><td>CE - portfolio clicks</td><td>Custom Event, regex ^(select_project|view_code|social_click|language_change)$</td></tr>
+<tr><td>Trigger</td><td>Scroll - 25/50/75</td><td data-id="Scroll Depth, vertikal, 25, 50, dan 75 persen">Scroll Depth, vertical, 25, 50 and 75 percent</td></tr>
+<tr><td>Variable</td><td data-id="DLV - project_id, dan lima lainnya">DLV - project_id, and five more</td><td data-id="Data Layer Variable, satu per parameter">Data Layer Variables, one per parameter</td></tr>
+</tbody></table></div>
+</div>
+<div class="grid-2" style="margin-top:18px;align-items:start">
+<figure class="shot reveal from-left"><img alt="GTM version 2 summary: 3 tags, 2 triggers, 14 variables" loading="lazy" src="img/gtm-version-published.jpg"/><figcaption data-id="Versi yang dipublikasikan di GTM: 3 tag, 2 trigger, dan 14 variable (6 buatan saya ditambah 8 bawaan).">The published version in GTM: 3 tags, 2 triggers and 14 variables (6 of mine plus 8 built-in).</figcaption></figure>
+<div class="prose reveal from-right"><p data-id="Container saya buat sebagai file JSON dan dimuat lewat fitur Import Container di GTM, sehingga konfigurasinya tercatat di version control bersama kode situs dan bisa ditinjau, dipulihkan, atau dipakai ulang di situs lain." style="margin-top:14px">I built the container as a JSON file and loaded it with GTM's Import Container, so the configuration is under version control next to the site's code and can be reviewed, restored or reused on another site.</p></div>
+</div>
+</div>
+</section>
+<section aria-labelledby="qa">
+<div class="wrap">
+<h2 class="reveal" data-id="Pengujian dan validasi data" id="qa">Testing and data validation</h2>
+<div class="split">
+<div class="prose reveal from-left">
+<p data-id="Tidak ada yang dipublikasikan sebelum setiap event dicek tiga kali: tag yang benar aktif di &lt;strong&gt;GTM Preview&lt;/strong&gt;, hit membawa parameter yang benar di &lt;strong&gt;Tag Assistant&lt;/strong&gt;, dan GA4 menerimanya di &lt;strong&gt;DebugView&lt;/strong&gt;. Setelah dipublikasikan, saya mengecek situs live sekali lagi dari browser yang bersih.">Nothing was published until each event had been checked three times: that the right tag fired in <strong>GTM Preview</strong>, that the hit carried the right parameters in <strong>Tag Assistant</strong>, and that GA4 received it in <strong>DebugView</strong>. After publishing, I checked the live site again from a clean browser.</p>
+<p data-id='&lt;strong&gt;Sesi pengujian.&lt;/strong&gt; Di mode Preview saya scroll tiga halaman sampai bawah, mengganti bahasa, membuka dua project, mengklik link profil, dan membuka satu folder kode. Tag Assistant mencatat setiap pesan, dan setiap tag hanya aktif pada trigger-nya sendiri: pada pesan &lt;code&gt;view_code&lt;/code&gt;, hanya &lt;em&gt;GA4 - portfolio clicks&lt;/em&gt; yang aktif, sementara tag scroll dan Google tag tetap di "Not fired", sesuai harapan.'><strong>The test session.</strong> In Preview mode I scrolled three pages to the bottom, switched the language, opened two projects, clicked the profile links and opened a code folder. Tag Assistant recorded every message, and each tag fired only on its own trigger: on the <code>view_code</code> message, only <em>GA4 - portfolio clicks</em> fired, while the scroll and Google tags stayed in "Not fired", as they should.</p>
+</div>
+<div class="chart-card reveal from-right">
+<h3 data-id="Event yang diterima di GA4 DebugView">Events received in GA4 DebugView</h3>
+<p class="sub" data-id="Sesi pengujian, 8 Des 2026, 10 event teratas. Teal = dikirim tag GTM saya, abu-abu = dikirim otomatis oleh GA4.">Test session, 8 Dec 2026, top 10 events. Teal = sent by my GTM tags, grey = sent automatically by GA4.</p>
+<div class="chart-box"><canvas aria-label="Bar chart of events received in GA4 DebugView" id="c-debug"></canvas></div>
+</div>
+</div>
+<div class="chart-card reveal" style="margin-top:18px">
+<h3 data-id="Test case">Test cases</h3>
+<div class="table-wrap wide-table" style="margin-top:12px"><table class="data"><thead><tr><th>#</th><th data-id="Uji">Test</th><th data-id="Harapan">Expected</th><th data-id="Hasil">Result</th></tr></thead><tbody>
+<tr><td>1</td><td data-id="Container termuat di setiap halaman">Container loads on every page</td><td data-id="Google tag aktif sekali per pemuatan halaman">Google tag fires once per page load</td><td data-id="Lolos: aktif 4 kali pada 4 pemuatan halaman">Pass: fired 4 times on 4 page loads</td></tr>
+<tr><td>2</td><td data-id="Scroll satu halaman sampai bawah">Scroll a page to the bottom</td><td data-id="3 hit scroll_depth (25, 50, 75%)">3 scroll_depth hits (25, 50, 75%)</td><td data-id="Lolos: 9 hit pada 3 halaman yang di-scroll">Pass: 9 hits on 3 scrolled pages</td></tr>
+<tr><td>3</td><td data-id="Buka project dari halaman utama">Open a project from the home page</td><td data-id="select_project dengan project_id">select_project with project_id</td><td data-id="Lolos: 2 dari 2 klik tercatat">Pass: 2 of 2 clicks recorded</td></tr>
+<tr><td>4</td><td data-id="Buka kode sebuah project">Open a project's code</td><td data-id="view_code dengan project_id dan link_location">view_code with project_id and link_location</td><td data-id="Lolos: sap-data-migration, nav">Pass: sap-data-migration, nav</td></tr>
+<tr><td>5</td><td data-id="Klik link profil (LinkedIn atau GitHub)">Click a profile link (LinkedIn or GitHub)</td><td data-id="social_click dengan link_type dan link_url">social_click with link_type and link_url</td><td data-id="Lolos: 2 klik tercatat">Pass: 2 clicks recorded</td></tr>
+<tr><td>6</td><td data-id="Ganti bahasa">Switch the language</td><td data-id="language_change dengan bahasa baru">language_change with the new language</td><td data-id="Lolos: language = id">Pass: language = id</td></tr>
+<tr><td>7</td><td data-id="Klik link email">Click the email link</td><td data-id="social_click tanpa alamat email">social_click without the address</td><td data-id="Lolos: tidak ada link_url di dataLayer">Pass: no link_url in the dataLayer</td></tr>
+<tr><td>8</td><td data-id="Tag hanya aktif pada trigger-nya sendiri">Tags fire only on their own trigger</td><td data-id='Tag lain "Not fired" di setiap pesan'>Other tags "Not fired" on each message</td><td data-id="Lolos">Pass</td></tr>
+<tr><td>9</td><td data-id="Hit sampai di GA4 dengan parameter">Hits reach GA4 with parameters</td><td data-id="Event dan parameter muncul di DebugView">Events and parameters in DebugView</td><td data-id="Lolos: 49 event diterima">Pass: 49 events received</td></tr>
+<tr><td>10</td><td data-id="Situs live setelah dipublikasikan">Live site after publishing</td><td data-id="Hit terkirim tanpa mode Preview">Hits sent without Preview mode</td><td data-id="Lolos: page_view, scroll_depth, scroll, dan language_change terkirim">Pass: page_view, scroll_depth, scroll and language_change sent</td></tr>
+</tbody></table></div>
+</div>
+<div class="grid-2" style="margin-top:18px;align-items:start">
+<figure class="shot reveal from-left"><img alt="Tag Assistant hit details for view_code with project_id and link_location" loading="lazy" src="img/tag-assistant-view-code-hit.jpg"/><figcaption data-id="Hit &lt;code&gt;view_code&lt;/code&gt; yang dikirim ke GA4, dengan &lt;code&gt;ep.project_id&lt;/code&gt;, &lt;code&gt;ep.link_location&lt;/code&gt;, dan &lt;code&gt;ep.page_project&lt;/code&gt;.">The <code>view_code</code> hit sent to GA4, with <code>ep.project_id</code>, <code>ep.link_location</code> and <code>ep.page_project</code>.</figcaption></figure>
+<figure class="shot reveal from-right"><img alt="GA4 DebugView showing scroll_depth, language_change, social_click and select_project events" loading="lazy" src="img/ga4-debugview.jpg"/><figcaption data-id="GA4 DebugView selama sesi pengujian: custom event masuk berdampingan dengan event otomatis GA4.">GA4 DebugView during the test session: the custom events arriving next to GA4's automatic ones.</figcaption></figure>
+</div>
+<figure class="shot reveal" style="margin-top:18px"><img alt="Tag Assistant summary with three tags fired and none not fired" loading="lazy" src="img/tag-assistant-summary.jpg"/><figcaption data-id="Tag Assistant setelah sesi pengujian: semua pesan di kiri, ketiga tag aktif, tidak ada yang tidak aktif.">Tag Assistant after the test session: every message on the left, all three tags fired, none left unfired.</figcaption></figure>
+</div>
+</section>
+<section aria-labelledby="findings">
+<div class="wrap">
+<h2 class="reveal" data-id="Temuan dari pengujian" id="findings">What testing found</h2>
+<ul class="recs">
+<li class="reveal"><h3 data-id="1. Klik keluar terhitung dua kali">1. Outbound clicks were counted twice</h3><p data-id="Enhanced measurement GA4 sudah mengirim event &lt;code&gt;click&lt;/code&gt; umum untuk setiap link ke situs lain. Karena itu satu klik ke GitHub masuk dua kali: sebagai &lt;code&gt;click&lt;/code&gt; dan sebagai &lt;code&gt;view_code&lt;/code&gt; atau &lt;code&gt;social_click&lt;/code&gt;. Keduanya saya pertahankan karena event otomatis berguna sebagai pembanding gratis, tetapi laporan memakai custom event, yang menyebut project dan bagian halamannya. Di situs yang mementingkan angka total, saya akan mematikan outbound clicks di enhanced measurement.">GA4's enhanced measurement already sends a generic <code>click</code> event for every link to another site. A click on GitHub therefore arrives twice: as <code>click</code> and as <code>view_code</code> or <code>social_click</code>. I kept both, because the automatic event is a free cross-check, but reports use the custom events, which say which project and which part of the page. On a site where totals matter, I would switch off outbound clicks in enhanced measurement.</p></li>
+<li class="reveal"><h3 data-id="2. Parameter tidak terlihat sebelum didaftarkan">2. Parameters are invisible until registered</h3><p data-id="GA4 langsung menerima parameter seperti &lt;code&gt;project_id&lt;/code&gt; dan menampilkannya di DebugView, tetapi laporan standar dan Looker Studio baru bisa memakainya setelah didaftarkan sebagai custom dimension, dan pendaftaran tidak berlaku surut. Keenamnya saya daftarkan di hari peluncuran, jadi tidak ada data laporan yang hilang.">GA4 receives parameters like <code>project_id</code> straight away and shows them in DebugView, but standard reports and Looker Studio cannot use them until they are registered as custom dimensions, and registration is not retroactive. I registered all six on the day of launch, so no reporting data is lost.</p></li>
+<li class="reveal"><h3 data-id="3. Mode Preview bisa menahan data live">3. Preview mode can hide live data</h3><p data-id="Setelah pengujian, browser yang sama tetap memuat situs dalam mode debug selama tab Tag Assistant terbuka, dan menahan hit live. Pengecekan live baru berhasil dari browser yang bersih. Pelajaran untuk checklist pengujian: klik Finish di Tag Assistant sebelum mengecek Realtime, atau uji data live di profil browser terpisah.">After testing, the same browser kept loading the site in debug mode while the Tag Assistant tab was open, and held back the live hits. The live check only worked from a clean browser. Lesson for the test checklist: click Finish in Tag Assistant before checking Realtime, or test live data in a separate browser profile.</p></li>
+<li class="reveal"><h3 data-id="4. Label lokasi perlu dicek di halamannya">4. Location labels need a page-level check</h3><p data-id='Satu hit &lt;code&gt;view_code&lt;/code&gt; datang dengan &lt;code&gt;link_location = nav&lt;/code&gt;, bukan "projects" seperti yang saya duga. Ternyata benar: di halaman project, link kode ada di menu atas. Mencocokkan nilai dengan halamannya, bukan dengan dugaan saya, yang membuat parameter ini bisa dipercaya di laporan.'>A <code>view_code</code> hit came back with <code>link_location = nav</code> instead of the expected "projects". It was correct: on project pages the code link sits in the top menu. Checking a value against the page, not against my expectation, is what makes the parameter trustworthy in reports.</p></li>
+</ul>
+</div>
+</section>
+<section aria-labelledby="next">
+<div class="wrap">
+<h2 class="reveal" data-id="Langkah berikutnya" id="next">Next steps</h2>
+<div class="split">
+<div class="prose reveal from-left">
+<p data-id="&lt;strong&gt;Key event.&lt;/strong&gt; Tandai &lt;code&gt;social_click&lt;/code&gt; dan &lt;code&gt;view_code&lt;/code&gt; sebagai key event di GA4, supaya situs punya conversion rate: porsi kunjungan yang berakhir dengan kontak atau melihat kode."><strong>Key events.</strong> Mark <code>social_click</code> and <code>view_code</code> as key events in GA4, so the site has a conversion rate: the share of visits that end in a contact or a look at the code.</p>
+<p data-id="&lt;strong&gt;Dashboard.&lt;/strong&gt; Setelah beberapa minggu kunjungan, laporan Looker Studio di atas GA4: kunjungan per sumber, project yang paling sering dibuka, kedalaman membaca per studi kasus, dan konversi per landing page."><strong>Dashboard.</strong> After a few weeks of visits, a Looker Studio report on GA4: visits by source, the most opened projects, reading depth per case study and conversion by landing page.</p>
+</div>
+<div class="prose reveal from-right">
+<p data-id="&lt;strong&gt;Event mentah di BigQuery.&lt;/strong&gt; Fitur BigQuery export gratis di GA4 menulis setiap event ke tabel dengan skema yang sama seperti Firebase Analytics, sehingga data event bisa divalidasi dan dianalisis dengan SQL, melampaui apa yang ditampilkan antarmuka GA4."><strong>Raw events in BigQuery.</strong> GA4's free BigQuery export writes every event to a table with the same schema as Firebase Analytics, so the event data can be validated and analysed with SQL, beyond what the GA4 interface shows.</p>
+<p data-id="&lt;strong&gt;Consent mode.&lt;/strong&gt; Untuk situs dengan pengunjung dari Uni Eropa, tambahkan banner persetujuan dan Google Consent Mode, supaya tag menunggu pilihan pengunjung sebelum memasang cookie analitik."><strong>Consent mode.</strong> For a site with visitors from the EU, add a consent banner and Google Consent Mode, so tags wait for the visitor's choice before setting analytics cookies.</p>
+</div>
+</div>
+</div>
+</section>
+<section aria-labelledby="limits">
+<div class="wrap">
+<h2 class="reveal" data-id="Keterbatasan" id="limits">Limitations</h2>
+<div class="split">
+<div class="prose reveal from-left">
+<p data-id="&lt;strong&gt;Data belum cukup untuk dianalisis.&lt;/strong&gt; Tracking dimulai 8 Desember 2026, dan sebagian besar event hari pertama berasal dari pengujian saya sendiri. Halaman ini menunjukkan bahwa data terkumpul dengan benar, bukan apa yang dilakukan pengunjung; itu butuh trafik nyata selama beberapa minggu."><strong>Too little data for analysis yet.</strong> Tracking started on 8 December 2026, and most of the first day's events came from my own testing. The page shows that the data is collected correctly, not what visitors do; that needs weeks of real traffic.</p>
+<p data-id="&lt;strong&gt;Kunjungan saya sendiri ikut terhitung.&lt;/strong&gt; GA4 bisa mengecualikan trafik internal berdasarkan alamat IP, tetapi IP koneksi saya berubah-ubah, jadi kunjungan saya belum tersaring. Pengecualian berbasis browser, atau penyaringan per perangkat di BigQuery, akan menyelesaikan ini."><strong>My own visits are counted.</strong> GA4 can exclude internal traffic by IP address, but my connection has a changing IP, so my visits are not filtered yet. A browser-based exclusion, or filtering by device in BigQuery, would fix this.</p>
+</div>
+<div class="prose reveal from-right">
+<p data-id="&lt;strong&gt;Ad blocker membuat angka lebih kecil.&lt;/strong&gt; Pengunjung yang memblokir Google Analytics sama sekali tidak terhitung, jadi setiap angka adalah batas bawah. Ini wajar untuk tracking di sisi browser dan paling berpengaruh untuk pembaca yang teknis."><strong>Ad blockers undercount.</strong> Visitors who block Google Analytics are not counted at all, so every number will be a lower bound. This is normal for client-side tracking and matters most for a technical audience.</p>
+<p data-id="&lt;strong&gt;Belum ada banner persetujuan.&lt;/strong&gt; Situs ini memberi tahu pengunjung bahwa ia memakai Google Analytics, tetapi tidak meminta persetujuan sebelum memasang cookie. Itu masih wajar untuk situs pribadi, tetapi tidak untuk pembaca di Uni Eropa (lihat Langkah berikutnya)."><strong>No consent banner.</strong> The site tells visitors it uses Google Analytics but does not ask for consent before setting cookies. That is acceptable for a personal site but not for an EU audience (see Next steps).</p>
+</div>
+</div>
+<a class="next-case reveal" href="../youtube-news-analytics/">
+<div><small data-id="Project berikutnya">Next project</small><strong data-id="Analisis performa konten YouTube: kanal berita TV Indonesia">YouTube content performance analysis: Indonesian TV news channels</strong></div>
+<svg aria-hidden="true" fill="none" viewbox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"></path></svg>
+</a>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Devin Lee</span><a data-id="Kode dan README di GitHub" href="https://github.com/devinlee14/devinlee14.github.io/tree/main/projects/gtm-ga4-tracking" rel="noopener" target="_blank">Code and README on GitHub</a></div></footer>
+<script src="../../assets/vendor/lenis.min.js"></script>
+<script src="../../assets/vendor/chart.umd.min.js"></script>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/tracking.js"></script>
+<script src="../../assets/js/gtm-ga4.js"></script>
+</body>
+</html>

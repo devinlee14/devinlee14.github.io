@@ -8,15 +8,15 @@ from bs4 import BeautifulSoup, NavigableString
 sys.path.insert(0, str(Path(__file__).parent))
 from i18n_id import ID
 
-TAGS = {"a", "p", "li", "dt", "dd", "h1", "h2", "h3", "h4", "span", "small", "strong", "th", "button"}
+TAGS = {"a", "p", "li", "dt", "dd", "h1", "h2", "h3", "h4", "span", "small", "strong", "th", "td", "figcaption", "button"}
 PAGES = ["index.html"] + [f"projects/{p}/index.html" for p in
-         ["youtube-news-analytics", "sap-data-migration", "procurement-spend-analytics", "hotel-esg-data-pipeline", "ecommerce-customer-analytics", "delivery-experience-rca", "equipment-utilization-rca"]]
+         ["gtm-ga4-tracking", "youtube-news-analytics", "sap-data-migration", "procurement-spend-analytics", "hotel-esg-data-pipeline", "ecommerce-customer-analytics", "delivery-experience-rca", "equipment-utilization-rca"]]
 
 def candidates(soup):
     out = []
     for el in soup.body.find_all(True):
         if el.name not in TAGS: continue
-        if el.find_parent(["pre", "script", "svg"]) or (el.find_parent("table") and el.name != "th"): continue
+        if el.find_parent(["pre", "script", "svg"]) or (el.find_parent("table") and el.name not in ("th", "td")): continue
         if el.find(["p", "li", "ul", "ol", "div", "h1", "h2", "h3", "dl"]): continue
         if any(getattr(p, "attrs", {}).get("data-cand") for p in el.parents): continue
         txt = el.get_text("", strip=False)

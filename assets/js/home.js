@@ -4,6 +4,19 @@
   const base = "assets/data/";
   const axisPct = { ticks: { callback: (v) => v + "%" } };
 
+  whenVisible(document.getElementById("mini-gtm"), () => {
+    const ev = [["scroll_depth", 12, 1], ["click", 7, 0], ["page_view", 7, 0], ["language_change", 5, 1], ["social_click", 5, 1], ["scroll", 4, 0], ["user_engagement", 4, 0], ["select_project", 2, 1]];
+    new Chart(document.getElementById("mini-gtm"), {
+      type: "bar",
+      data: { labels: ev.map((e) => e[0]), datasets: [{ data: ev.map((e) => e[1]), backgroundColor: ev.map((e) => (e[2] ? c.teal : "#56697a")), barThickness: 11 }] },
+      options: {
+        indexAxis: "y",
+        scales: { x: { min: 0, grid: { color: c.grid }, ticks: { precision: 0 } }, y: { grid: { display: false }, ticks: { color: "#b0c0cb", font: { size: 10 } } } },
+        plugins: { tooltip: { callbacks: { label: (i) => ` ${i.raw} events`, afterLabel: (i) => (ev[i.dataIndex][2] ? " sent by my GTM tags" : " sent automatically by GA4") } } },
+      },
+    });
+  });
+
   whenVisible(document.getElementById("mini-yt"), async () => {
     const d = await load(base + "youtube-news.json");
     const t = d.topics.filter((r) => r.topic !== "Other").sort((a, b) => b.median_vpi - a.median_vpi);

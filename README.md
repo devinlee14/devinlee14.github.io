@@ -6,6 +6,7 @@ Data analyst in Jakarta with 3+ years in operational, commercial and performance
 
 | Project | Data | What it shows |
 |---|---|---|
+| [Event tracking with Google Tag Manager & GA4](projects/gtm-ga4-tracking) | Live, this website (GA4 since 8 Dec 2026) | Tracking plan, dataLayer events, GTM container (3 tags, 2 triggers, 6 variables), GA4 custom dimensions, QA in GTM Preview, Tag Assistant and DebugView. **10/10 test cases passed; config versioned as an importable JSON.** |
 | [YouTube content performance analysis: Indonesian TV news channels](projects/youtube-news-analytics) | Real, 52,253 public videos (YouTube Data API) | Python: API data collection, topic taxonomy, Video Performance Index, upload timing, keyword lift, headline-pattern regression with fixed effects, competitor benchmarking. **+74% views with a named public figure; 2.3× views for 10–30 min videos vs 1–3 min clips.** |
 | [SAP S/4HANA data migration simulation](projects/sap-data-migration) | Simulated, 9,326 legacy records | Python + SQL: profiling, mapping workbook, cleansing and dedup, two mock loads, count/amount/record-level reconciliation, issue register, cutover plan. **41% → 97% migrated; IDR 50.4 bn silent error caught by reconciliation.** |
 | [Heavy equipment spare parts procurement analytics](projects/procurement-spend-analytics) | Simulated, USD 51M spend | SQL + Python: spend and ABC analysis, supplier scorecard (OTIF, lead-time variability, rejects), cost of urgent and off-contract buying, 3-way match, safety stock. **~USD 522k/year savings identified.** |
